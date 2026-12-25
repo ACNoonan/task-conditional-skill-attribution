@@ -1,0 +1,56 @@
+cff-version: 1.2.0
+message: "If you use this preprint, reproduction package, or dataset, please cite it."
+title: "Task-Conditional Skill Attribution: Content Lift, Length Rulers, Saturation, and Noise Calibration Across Four Language Model Families"
+type: article
+version: "v1"
+date-released: "2026-12-25"
+doi: "10.5281/zenodo.25642556"
+url: "https://zenodo.org/records/25642556"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25642556"
+    description: "Zenodo v1 preprint (2026-12-25)"
+  - type: doi
+    value: "10.5281/zenodo.25642555"
+    description: "Zenodo concept DOI (all versions)"
+abstract: >-
+  Pre-registered four-family evaluation (36,480 controlled Phase 2 rollouts plus
+  2,416 discarded screening rollouts, zero failed calls) and analytic audit of
+  masking-based skill attribution across Anthropic claude-haiku-5.5, OpenAI
+  gpt-6-luna, Qwen qwen4-35b-a3b, and Google gemma-4-31b-it on 80 unseen
+  OSS-Fuzz failing build logs with 26 diagnostic skills. Establishes length-controlled
+  content lift (+21.9 to +30.9 pp) alongside opposite-signed prompt-formatting
+  abstention drift (+11.75 pp Haiku vs. Gemma contrast), concave library
+  saturation (3/4 models) over superadditivity, a free per-task noise plug-in
+  (E2p) correcting ASSAY's 2.04x-3.75x Eq. 2 variance over-subtraction, and
+  cross-family reproducible task-conditional churn and transfer (ICC 0.029-0.117;
+  cross-lab skill-mean r = 0.46-0.79).
+authors:
+  - family-names: Noonan
+    given-names: Adam
+    orcid: "https://orcid.org/0009-0000-7506-6395"
+license: MIT
+repository-code: "https://github.com/ACNoonan/task-conditional-skill-attribution"
+keywords:
+  - agent skills
+  - causal attribution
+  - variance components
+  - intraclass correlation
+  - pre-registration
+references:
+  - type: article
+    title: "My Fuzzers Won't Build: An Empirical Study of Fuzzing Build Failures"
+    authors:
+      - family-names: Nourry
+        given-names: Olivier
+      - family-names: Kashiwa
+        given-names: Yutaro
+      - family-names: Shang
+        given-names: Weiyi
+      - family-names: Shu
+        given-names: Honglin
+      - family-names: Kamei
+        given-names: Yasutaka
+    doi: 10.1145/3688842
+    year: 2025
+    notes: "Source of the 677-log OSS-Fuzz corpus and 21 verbatim root-cause labels. Apache-2.0."

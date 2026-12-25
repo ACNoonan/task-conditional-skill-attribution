@@ -1,0 +1,26 @@
+{
+  "tau_retire=0.10": {
+    "se_of_row_mean": 0.07487767802667672,
+    "sigma": 0.29,
+    "M_tasks": 15,
+    "threshold_in_se": 1.335511498692213
+  },
+  "true_effect=0.00": {
+    "p_retired": 0.8182910056077042
+  },
+  "true_effect=0.05": {
+    "p_retired": 0.7252809359290652
+  },
+  "true_effect=0.10": {
+    "p_retired": 0.49621897671588083
+  },
+  "true_effect=0.15": {
+    "p_retired": 0.25172402080538225
+  },
+  "true_effect=0.20": {
+    "p_retired": 0.0908236891312223
+  },
+  "true_effect=0.30": {
+    "p_retired": 0.0037809773324554707
+  }
+}

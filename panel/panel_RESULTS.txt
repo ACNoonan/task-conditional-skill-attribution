@@ -1,0 +1,63 @@
+
+======================================================================================================
+  SA-10 4-MODEL PANEL RESULTS  (M=80 shared fresh tasks, total spend $8.25)
+======================================================================================================
+
+  --- haiku55 (anthropic/claude-haiku-5.5)  preconditions 7/7  spend $3.25 ---
+    s=0:0.189  s=6:0.356  s=13:0.429  s=20:0.469  s=26:0.476  L-CTRL_13:0.254  L-CTRL_26:0.258
+    Delta_raw=+28.75pp [+19.25, +38.38]  Delta_adj=+21.88pp [+13.12, +31.25]  Delta_len26=+6.88pp
+    Curv prop=-0.4102 [-0.6003, -0.2286]  logit=-2.1110 [-3.3340, -1.1895]  L1 frac_raw=0.6153434662237615
+    Arm2: P1_orc=+0.472  P2_null=0.674  E1/E4=3.31x  E2p/E4=1.00x  Var(C)/E4=1.584  sa2_z=+6.64
+      curated     mean_C=+0.0083 (z=+2.43)  ICC(E4)=0.0000 [0.0, 1.0]
+      induced     mean_C=+0.0118 (z=+5.11)  ICC(E4)=0.0689 [0.013768768947718276, 1.0]
+      procedural  mean_C=+0.0057 (z=+1.28)  ICC(E4)=n/a [0.0, 1.0]
+      all         mean_C=+0.0099 (z=+5.64)  ICC(E4)=0.0495 [0.009811257697056559, 1.0]
+    GATES: G4-SATURATING  |  A1-MEASURABLE-PARTS
+
+  --- gpt6luna (openai/gpt-6-luna)  preconditions 7/7  spend $1.90 ---
+    s=0:0.163  s=6:0.319  s=13:0.398  s=20:0.451  s=26:0.489  L-CTRL_13:0.173  L-CTRL_26:0.180
+    Delta_raw=+32.63pp [+22.87, +42.37]  Delta_adj=+30.87pp [+21.38, +40.75]  Delta_len26=+1.75pp
+    Curv prop=-0.3055 [-0.4778, -0.1442]  logit=-1.8398 [-2.8871, -1.0166]  L1 frac_raw=0.5725744557392782
+    Arm2: P1_orc=+0.819  P2_null=1.024  E1/E4=3.75x  E2p/E4=1.01x  Var(C)/E4=1.587  sa2_z=+3.92
+      curated     mean_C=+0.0117 (z=+3.69)  ICC(E4)=0.0000 [0.0, 1.0]
+      induced     mean_C=+0.0126 (z=+5.83)  ICC(E4)=0.0398 [0.0021138553286856126, 1.0]
+      procedural  mean_C=+0.0013 (z=+0.31)  ICC(E4)=1.0000 [0.0, 1.0]
+      all         mean_C=+0.0106 (z=+6.47)  ICC(E4)=0.0292 [0.005012388197135907, 1.0]
+    GATES: G4-SATURATING  |  A1-MEASURABLE-PARTS
+
+  --- qwen4 (qwen/qwen4-35b-a3b)  preconditions 7/7  spend $0.68 ---
+    s=0:0.133  s=6:0.244  s=13:0.346  s=20:0.422  s=26:0.461  L-CTRL_13:0.177  L-CTRL_26:0.160
+    Delta_raw=+32.88pp [+23.62, +42.62]  Delta_adj=+30.12pp [+21.50, +38.88]  Delta_len26=+2.75pp
+    Curv prop=-0.2001 [-0.3192, -0.0813]  logit=-1.5779 [-2.5573, -0.8049]  L1 frac_raw=1.2005010776310527
+    Arm2: P1_orc=+0.639  P2_null=1.125  E1/E4=2.04x  E2p/E4=1.00x  Var(C)/E4=1.501  sa2_z=+13.28
+      curated     mean_C=+0.0186 (z=+4.37)  ICC(E4)=0.0187 [0.0, 1.0]
+      induced     mean_C=+0.0231 (z=+7.96)  ICC(E4)=0.1161 [0.02459106229227856, 1.0]
+      procedural  mean_C=+0.0010 (z=+0.19)  ICC(E4)=0.4896 [0.22370903345355267, 1.0]
+      all         mean_C=+0.0185 (z=+8.39)  ICC(E4)=0.1172 [0.03774770636096362, 1.0]
+    GATES: G4-SATURATING  |  A1-MEASURABLE-PARTS
+
+  --- gemma4 (google/gemma-4-31b-it)  preconditions 7/7  spend $2.14 ---
+    s=0:0.284  s=6:0.318  s=13:0.425  s=20:0.498  s=26:0.543  L-CTRL_13:0.252  L-CTRL_26:0.235
+    Delta_raw=+25.87pp [+17.12, +34.88]  Delta_adj=+30.75pp [+20.88, +40.75]  Delta_len26=-4.87pp
+    Curv prop=-0.0171 [-0.1203, +0.0893]  logit=-0.1648 [-0.6683, +0.3162]  L1 frac_raw=1.0951523701275268
+    Arm2: P1_orc=+0.611  P2_null=1.011  E1/E4=3.27x  E2p/E4=1.00x  Var(C)/E4=1.669  sa2_z=+10.45
+      curated     mean_C=+0.0158 (z=+4.70)  ICC(E4)=0.0000 [0.0, 1.0]
+      induced     mean_C=+0.0182 (z=+7.89)  ICC(E4)=0.0836 [0.03183051941981818, 1.0]
+      procedural  mean_C=+0.0063 (z=+1.40)  ICC(E4)=1.0000 [0.0, 1.0]
+      all         mean_C=+0.0157 (z=+8.98)  ICC(E4)=0.0674 [0.027481969233715306, 1.0]
+    GATES: G3-ADDITIVE  |  A1-MEASURABLE-PARTS
+
+  --- PANEL POOLED (mean across 4 models, M=80 tasks) ---
+    Delta_raw=+30.03pp [+22.53, +37.63]
+    Delta_adj=+28.41pp [+21.03, +35.94]
+    Delta_len26=+1.62pp [-0.97, +4.25]
+    Curv prop=-0.2332 [-0.3326423087622575, -0.1366128638390615]  logit=-1.3498 [-1.8432190774308546, -0.8926976915940963]
+
+  --- CROSS-MODEL CONCORDANCE ---
+    bare_acc_spearman       : {'haiku55_vs_gpt6luna': 0.4211, 'haiku55_vs_qwen4': 0.2955, 'haiku55_vs_gemma4': 0.3762, 'gpt6luna_vs_qwen4': 0.4972, 'gpt6luna_vs_gemma4': 0.5632, 'qwen4_vs_gemma4': 0.4365}
+    lift_adj_pearson        : {'haiku55_vs_gpt6luna': 0.4596, 'haiku55_vs_qwen4': 0.351, 'haiku55_vs_gemma4': 0.3567, 'gpt6luna_vs_qwen4': 0.6999, 'gpt6luna_vs_gemma4': 0.5826, 'qwen4_vs_gemma4': 0.5225}
+    skill_mean_C_spearman   : {'haiku55_vs_gpt6luna': 0.6157, 'haiku55_vs_qwen4': 0.3559, 'haiku55_vs_gemma4': 0.613, 'gpt6luna_vs_qwen4': 0.5897, 'gpt6luna_vs_gemma4': 0.6479, 'qwen4_vs_gemma4': 0.7039}
+    skill_mean_C_pearson    : {'haiku55_vs_gpt6luna': 0.668, 'haiku55_vs_qwen4': 0.4637, 'haiku55_vs_gemma4': 0.7674, 'gpt6luna_vs_qwen4': 0.6801, 'gpt6luna_vs_gemma4': 0.7918, 'qwen4_vs_gemma4': 0.7847}
+    cell_C_pearson          : {'haiku55_vs_gpt6luna': 0.4586, 'haiku55_vs_qwen4': 0.3621, 'haiku55_vs_gemma4': 0.5136, 'gpt6luna_vs_qwen4': 0.5018, 'gpt6luna_vs_gemma4': 0.5656, 'qwen4_vs_gemma4': 0.5368}
+
+  wrote result_sa10.json

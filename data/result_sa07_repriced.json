@@ -1,0 +1,201 @@
+{
+ "measured": {
+  "n_masks": 57,
+  "n_tasks": 24,
+  "p_task": [
+   1.0,
+   0.9824561403508771,
+   0.8245614035087719,
+   0.5087719298245614,
+   0.5263157894736842,
+   0.0,
+   0.0,
+   0.7368421052631579,
+   0.5087719298245614,
+   0.9649122807017544,
+   0.8421052631578947,
+   0.8771929824561403,
+   0.03508771929824561,
+   1.0,
+   0.7192982456140351,
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.47368421052631576,
+   1.0,
+   1.0,
+   0.7894736842105263,
+   0.5614035087719298
+  ],
+  "mean_p1mp": 0.09487534626038781,
+  "pooled_p": 0.597953216374269,
+  "pooled_p1mp": 0.24040516740193563,
+  "deflation_variance": 2.635036496350365
+ },
+ "validation": {
+  "deflated_sigma": 0.08159607242886564,
+  "sa08_E4": 0.08252187511285386,
+  "ratio": 0.988781124002307,
+  "passed": true
+ },
+ "table9_repriced": {
+  "12": {
+   "published": 0.29,
+   "realistic": 0.17865068284782584
+  },
+  "20": {
+   "published": 0.225,
+   "realistic": 0.1386082884164166
+  },
+  "30": {
+   "published": 0.183,
+   "realistic": 0.11273474124535217
+  },
+  "50": {
+   "published": 0.142,
+   "realistic": 0.08747723091169403
+  }
+ },
+ "design_table": {
+  "K=12 M=15": {
+   "rollouts": 180,
+   "bound": {
+    "sigma_eps": 0.2946278254943948,
+    "coverage": 0.38499999999999995,
+    "recovers": false
+   },
+   "realistic": {
+    "sigma_eps": 0.18150159382946104,
+    "coverage": 0.7225,
+    "recovers": false
+   }
+  },
+  "K=12 M=50": {
+   "rollouts": 600,
+   "bound": {
+    "sigma_eps": 0.2946278254943948,
+    "coverage": 0.6766666666666667,
+    "recovers": false
+   },
+   "realistic": {
+    "sigma_eps": 0.18150159382946104,
+    "coverage": 0.9308333333333333,
+    "recovers": true
+   }
+  },
+  "K=24 M=15": {
+   "rollouts": 360,
+   "bound": {
+    "sigma_eps": 0.20833333333333334,
+    "coverage": 0.6333333333333333,
+    "recovers": false
+   },
+   "realistic": {
+    "sigma_eps": 0.12834100779297833,
+    "coverage": 0.9008333333333334,
+    "recovers": true
+   }
+  },
+  "K=24 M=50": {
+   "rollouts": 1200,
+   "bound": {
+    "sigma_eps": 0.20833333333333334,
+    "coverage": 0.8833333333333333,
+    "recovers": true
+   },
+   "realistic": {
+    "sigma_eps": 0.12834100779297833,
+    "coverage": 0.9841666666666667,
+    "recovers": true
+   }
+  },
+  "K=30 M=15": {
+   "rollouts": 450,
+   "bound": {
+    "sigma_eps": 0.18633899812498247,
+    "coverage": 0.7033333333333333,
+    "recovers": false
+   },
+   "realistic": {
+    "sigma_eps": 0.11479168709037192,
+    "coverage": 0.9466666666666667,
+    "recovers": true
+   }
+  },
+  "K=30 M=50": {
+   "rollouts": 1500,
+   "bound": {
+    "sigma_eps": 0.18633899812498247,
+    "coverage": 0.9233333333333333,
+    "recovers": true
+   },
+   "realistic": {
+    "sigma_eps": 0.11479168709037192,
+    "coverage": 0.9916666666666666,
+    "recovers": true
+   }
+  },
+  "K=60 M=15": {
+   "rollouts": 900,
+   "bound": {
+    "sigma_eps": 0.13176156917368248,
+    "coverage": 0.9049999999999999,
+    "recovers": true
+   },
+   "realistic": {
+    "sigma_eps": 0.08116998036544626,
+    "coverage": 0.9824999999999999,
+    "recovers": true
+   }
+  },
+  "K=60 M=50": {
+   "rollouts": 3000,
+   "bound": {
+    "sigma_eps": 0.13176156917368248,
+    "coverage": 0.9858333333333333,
+    "recovers": true
+   },
+   "realistic": {
+    "sigma_eps": 0.08116998036544626,
+    "coverage": 0.995,
+    "recovers": true
+   }
+  },
+  "K=120 M=15": {
+   "rollouts": 1800,
+   "bound": {
+    "sigma_eps": 0.09316949906249124,
+    "coverage": 0.9775,
+    "recovers": true
+   },
+   "realistic": {
+    "sigma_eps": 0.05739584354518596,
+    "coverage": 0.9908333333333333,
+    "recovers": true
+   }
+  },
+  "K=120 M=50": {
+   "rollouts": 6000,
+   "bound": {
+    "sigma_eps": 0.09316949906249124,
+    "coverage": 0.9941666666666666,
+    "recovers": true
+   },
+   "realistic": {
+    "sigma_eps": 0.05739584354518596,
+    "coverage": 0.9958333333333335,
+    "recovers": true
+   }
+  }
+ },
+ "cheapest_bound": [
+  900,
+  "K=60 M=15"
+ ],
+ "cheapest_realistic": [
+  360,
+  "K=24 M=15"
+ ],
+ "scope": "deflation measured on 24 OSS-Fuzz build-failure logs with one model; a benchmark whose tasks sit near p=0.5 would see no deflation and Eq. 2's bound would be tight for it"
+}
