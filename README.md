@@ -4,6 +4,7 @@
 *Task-Conditional Skill Attribution: Content Lift, Noise Calibration, On-Demand Collapse, and Live Causal Routing Across Single-Turn and Multi-Turn Agents* (Adam Noonan, 2026)
 
 - **Zenodo Concept DOI (all versions):** [https://doi.org/10.5281/zenodo.25642555](https://doi.org/10.5281/zenodo.25642555)
+- **Zenodo Preprint v2 (OSS-Fuzz + AppWorld):** [https://doi.org/10.5281/zenodo.25666531](https://doi.org/10.5281/zenodo.25666531)
 - **Zenodo Preprint v1 (OSS-Fuzz only):** [https://doi.org/10.5281/zenodo.25642556](https://doi.org/10.5281/zenodo.25642556)
 - **Paper PDF (Version 2 — OSS-Fuzz + AppWorld):** [`paper/skill-attribution-paper.pdf`](./paper/skill-attribution-paper.pdf)
 

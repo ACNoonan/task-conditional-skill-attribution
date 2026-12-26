@@ -11,24 +11,29 @@ identifiers:
     value: "10.5281/zenodo.25642555"
     description: "Zenodo concept DOI (all versions)"
   - type: doi
+    value: "10.5281/zenodo.25666531"
+    description: "Zenodo v2 preprint (OSS-Fuzz + AppWorld, 2026-12-26)"
+  - type: doi
     value: "10.5281/zenodo.25642556"
     description: "Zenodo v1 preprint (single-turn OSS-Fuzz, 2026-12-25)"
 abstract: >-
-  Analytic audit and two pre-registered multi-family studies totaling 48,436
-  clean rollouts (zero API errors, 36/36 preconditions passed) across six
-  models from four labs and two capability tiers (Anthropic claude-haiku-5.5
-  and claude-sonnet-5.6, OpenAI gpt-6-luna and gpt-6.1-terra, Qwen
-  qwen4-35b-a3b, and Google gemma-4-31b-it) on single-turn OSS-Fuzz build-log
-  classification (38,896 rollouts) and multi-turn AppWorld Python-REPL coding
-  (9,540 trajectories across 87 independent scenarios). Establishes
-  length-controlled content lift across both regimes, single-turn saturation vs
-  multi-turn linear scaling, dual-mode on-demand progressive disclosure collapse
-  on 4/6 models including frontier gpt-6.1-terra, free E2p masking-noise
-  calibration matching Monte Carlo E4 to 0.997x-1.014x across 8/8 runs,
-  structural inversion from domain-specific to procedural dominance in
-  multi-turn coding, live causal routing beating TF-IDF embeddings by +19.44 pp
-  and on-demand loading by +24.44 pp on 45 unseen scenarios, and live proxy
-  failure (-21.11 pp) under model-specific sign flips on Gemma 4.
+  Coding-agent harnesses and specifications such as SKILL.md and AGENTS.md
+  (used in Claude Code, Codex, and Cursor) instruct teams to store API quirks,
+  error-log patterns, and coding checklists as reusable text skills. We audit
+  masking-based skill attribution mathematically and run two pre-registered
+  studies totaling 48,436 clean rollouts across six models from four labs:
+  single-turn build-log classification on OSS-Fuzz and multi-turn interactive
+  Python coding on AppWorld. Real skill text beats token-matched decoy text by
+  22 to 31 percentage points in build-log classification and by 19 to 64 points
+  in multi-turn coding, cutting cost per solved task by 2.6x to 5.5x. Standard
+  masking formulas over-subtract variance by up to 3.75x and erase task
+  differences; a free per-task variance plug-in (E2p) matches exact null
+  calibration within 1.4% on all eight masking runs. On-demand loading
+  collapses on 4 of 6 models, including frontier gpt-6.1-terra (-23.3 pp
+  despite loading 6.77 skills). On unseen AppWorld tasks, calibrated causal
+  routing beats keyword retrieval by 19.4 pp because keyword matching drops
+  general workflow habits, and self-calibrated routing beats both full
+  injection (+18.9 pp) and proxy routing (+21.1 pp) on sign-flipped Gemma 4.
 authors:
   - family-names: Noonan
     given-names: Adam
