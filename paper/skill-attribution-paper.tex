@@ -46,8 +46,8 @@ Zenodo concept DOI: \href{https://doi.org/10.5281/zenodo.25642555}{10.5281/zenod
 
 \begin{abstract}
 \noindent
-Suppose you keep a library of written instructions (``skills'') for an AI agent: API quirks, error-log patterns, or coding checklists.
-A team has four main ways to deliver those skills: paste the whole library into every prompt, let the agent load skills on demand, retrieve skills by keyword similarity, or measure which skills change task outcomes.
+Coding-agent harnesses and specifications such as \texttt{SKILL.md} and \texttt{AGENTS.md} (used in Claude Code, Codex, and Cursor) instruct teams to store API quirks, error-log patterns, and coding checklists as reusable text ``skills.''
+Production setups deliver those skills by pasting the whole library into every prompt, exposing a directory for on-demand loading, or retrieving skills by keyword similarity, without measuring which skills change task outcomes.
 We audit masking-based skill attribution mathematically and run two pre-registered studies totaling 48,436 clean rollouts across six models from four labs: single-turn build-log classification on OSS-Fuzz and multi-turn interactive Python coding on AppWorld.
 
 A skill has no single fixed value.
@@ -63,7 +63,8 @@ Skill values transfer across aligned models, yet fail when a skill flips sign: o
 
 \subsection{A birthday task and two kinds of instructions}\label{sec:example}
 
-Suppose an AI coding agent receives a routine personal-assistant request from AppWorld:
+Coding-agent harnesses such as Claude Code, Codex, and Cursor, along with specifications such as \texttt{SKILL.md} and \texttt{AGENTS.md}, advise teams to package API quirks, failure signatures, and coding checklists in editable text files called \emph{skills} instead of updating model weights.
+Consider a routine personal-assistant request from AppWorld:
 
 \begin{quote}\small
 \emph{``Today is my son's birthday. Venmo him twice the money I sent him on his last birthday, privately, with a description note, `Happy Birthday'. Then leave him a phone text message, `Happy Birthday son! Give a call when you are free.'\,''}
@@ -71,7 +72,6 @@ Suppose an AI coding agent receives a routine personal-assistant request from Ap
 
 \noindent
 To solve this request in a Python REPL connected to personal apps, the agent must look up contacts, search past Venmo payments, check date rules, send a payment, send a text message, and report completion cleanly.
-An agent can read a library of editable text instructions, called \emph{skills}, inside its prompt instead of updating model weights.
 
 A skill library typically holds two kinds of text.
 The first kind is a \emph{lookup card}: a narrow fact tied to one app or error signature, such as how to log into Phone with a phone number and into Venmo or Spotify with an email address (\texttt{app-01-auth-credentials}), or what one compiler message means in a failing build log.
@@ -120,7 +120,7 @@ Section~\ref{sec:limits} states the scope limits and open questions.
 
 \subsection{Estimating per-skill value and task dependence}
 
-Suppose a library contains $L$ skills tested across $M$ tasks using $K$ binary inclusion masks $X \in \{0, 1\}^{K \times L}$.
+Consider a library of $L$ skills tested across $M$ tasks using $K$ binary inclusion masks $X \in \{0, 1\}^{K \times L}$.
 In each mask, a fraction $f \in (0, 1)$ of skills are included ($f = 0.5$ in both studies below), so skill $j$ appears in $K_+$ masks and is absent in $K_- = K - K_+$ masks.
 Let $Y_{m,i} \in \{0, 1\}$ record whether the agent solved task $i$ under mask $m$.
 Following \citet{wang2026assay}, the empirical marginal causal contribution of skill $j$ on task $i$ is the difference in solve rate when skill $j$ is turned on versus off:
