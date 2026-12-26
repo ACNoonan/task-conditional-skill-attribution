@@ -1,0 +1,42 @@
+SA-11 offline recomputation | episodes=9540 | cost=$78.54 | preconditions=8/8
+
+=== Preconditions (Table 5) ===
+  P0: PASS | {'coverage': 1.0, 'got': {'p1': 2760, 'p2': 3360, 'p3': 2880, 'p3b': 540}, 'planned': {'p1': 2760, 'p2': 3360, 'p3': 2880, 'p3b': 540}, 'error_records': 0}
+  P1: PASS | {'attr_x_holdout': 0, 'attr_x_strong': 0, 'any_x_train': 0}
+  P2: PASS | {'qwen4': 0.0667, 'gpt6luna': 0.0917, 'haiku55': 0.025, 'gemma4': 0.0583}
+  P3: PASS | {'attr': '30/30', 'holdout': '45/45', 'strong_l3': '30/30'}
+  P4: PASS | {'min_col_sum': 12, 'max_col_sum': 12, 'max_abs_r': 0.1667}
+  P5: PASS | {'qwen4': 0.9745, 'gpt6luna': 0.9552, 'haiku55': 1.0527, 'gemma4': 0.9644}
+  P6: PASS | {'chains_valid': True, 'unique_p3_full16_orders': 90}
+  P7: PASS | {'checked': 360, 'mismatches': 0}
+
+=== Phase 1: Always-On ladder, L-CTRL, On-Demand (Table 6, M_attr=30) ===
+  qwen4      | s0= 8.9% s4=30.0% s8=26.7% s12=46.7% s16=72.2% | LC16= 7.8% | OD16=33.3% (ld=1.87) | d_adj=+64.4pp G3-ADDITIVE/OD1-OD-COLLAPSE
+  gpt6luna   | s0=41.1% s4=40.0% s8=48.9% s12=58.9% s16=55.6% | LC16=36.7% | OD16=52.2% (ld=3.77) | d_adj=+18.9pp G3-ADDITIVE/OD2-OD-PARITY
+  haiku55    | s0=40.0% s4=48.9% s8=63.3% s12=72.2% s16=76.7% | LC16=40.0% | OD16=27.8% (ld=1.68) | d_adj=+36.7pp G3-ADDITIVE/OD1-OD-COLLAPSE
+  gemma4     | s0=17.8% s4=36.7% s8=33.3% s12=33.3% s16=46.7% | LC16=26.7% | OD16=16.7% (ld=0.06) | d_adj=+20.0pp G3-ADDITIVE/OD1-OD-COLLAPSE
+
+=== Phase 2: Noise calibration & ICC_skill (Table 7, K=24, M_attr=30) ===
+  qwen4      | E1/E4=1.439x E2p/E4=1.013x | ICC(E1)=1.000 ICC(E4)=0.783 | Var/E4=1.264 sa2_z=+22.88 | proc=+0.1028 (z=+6.62) spec=+0.0120 (z=+1.34) | A1-MEASURABLE-PARTS
+  gpt6luna   | E1/E4=1.357x E2p/E4=1.012x | ICC(E1)=1.000 ICC(E4)=0.385 | Var/E4=1.152 sa2_z=+6.17 | proc=+0.0472 (z=+2.95) spec=+0.0222 (z=+2.41) | A1-MEASURABLE-PARTS
+  haiku55    | E1/E4=1.434x E2p/E4=1.012x | ICC(E1)=1.000 ICC(E4)=1.000 | Var/E4=1.104 sa2_z=+14.89 | proc=+0.0847 (z=+5.44) spec=+0.0181 (z=+2.01) | A3-NO-MEASURABLE-STRUCTURE
+  gemma4     | E1/E4=1.394x E2p/E4=1.014x | ICC(E1)=1.000 ICC(E4)=0.631 | Var/E4=1.221 sa2_z=+10.58 | proc=+0.0833 (z=+5.28) spec=-0.0190 (z=-2.08) | A1-MEASURABLE-PARTS
+
+=== Phase 3: Live 8-arm held-out tournament (Table 8, M_test=45 unseen test_normal) ===
+  Pooled arm TGC: {'BARE': 21.7, 'LCTRL_16': 24.4, 'FULL_16': 50.3, 'ONDEMAND_16': 26.9, 'GLOBAL_TOP_6': 50.8, 'EMBED_ROUTED_6': 31.9, 'CAUSAL_SELF_6': 51.4, 'CAUSAL_PROXY_6': 46.7}
+  Pooled CAUSAL_SELF_6_minus_FULL_16         :  +1.11pp CI95=[-4.72, 7.22]
+  Pooled CAUSAL_SELF_6_minus_EMBED_ROUTED_6  : +19.44pp CI95=[12.22, 26.67]
+  Pooled CAUSAL_SELF_6_minus_ONDEMAND_16     : +24.44pp CI95=[19.44, 29.44]
+  Pooled FULL_16_minus_LCTRL_16              : +25.83pp CI95=[19.44, 32.22]
+  qwen4      (R2-ROUTED-MATCHES-FULL-CHEAPER): BARE=5.6% LCTRL_16=5.6% ONDEMAND_16=17.8% EMBED_ROUTED_6=27.8% CAUSAL_PROXY_6=41.1% FULL_16=53.3% GLOBAL_TOP_6=41.1% CAUSAL_SELF_6=42.2%
+  gpt6luna   (R2-ROUTED-MATCHES-FULL-CHEAPER): BARE=27.8% LCTRL_16=43.3% ONDEMAND_16=46.7% EMBED_ROUTED_6=37.8% CAUSAL_PROXY_6=50.0% FULL_16=44.4% GLOBAL_TOP_6=52.2% CAUSAL_SELF_6=48.9%
+  haiku55    (R2-ROUTED-MATCHES-FULL-CHEAPER): BARE=43.3% LCTRL_16=32.2% ONDEMAND_16=25.6% EMBED_ROUTED_6=51.1% CAUSAL_PROXY_6=67.8% FULL_16=73.3% GLOBAL_TOP_6=56.7% CAUSAL_SELF_6=65.6%
+  gemma4     (R1-CAUSAL-BEATS-ALL): BARE=10.0% LCTRL_16=16.7% ONDEMAND_16=17.8% EMBED_ROUTED_6=11.1% CAUSAL_PROXY_6=27.8% FULL_16=30.0% GLOBAL_TOP_6=53.3% CAUSAL_SELF_6=48.9%
+
+=== Phase 3b: Frontier L3 + OOD test_challenge (Table 9, 30 hard L3 scenarios) ===
+  gpt61terra [overall_30              ]: BARE= 80.0% LC16= 75.0% FULL= 71.7% OD= 48.3% (ld=6.77) EMB= 73.3% PRX= 73.3%
+  gpt61terra [in_dist_test_normal_L3_18]: BARE= 75.0% LC16= 69.4% FULL= 69.4% OD= 50.0% (ld=6.94) EMB= 72.2% PRX= 77.8%
+  gpt61terra [ood_test_challenge_L3_12]: BARE= 87.5% LC16= 83.3% FULL= 75.0% OD= 45.8% (ld=6.50) EMB= 75.0% PRX= 66.7%
+  sonnet56   [overall_30              ]: BARE= 90.0% LC16= 86.7% FULL= 93.3% OD= 90.0% (ld=4.73) EMB= 86.7% PRX= 90.0%
+  sonnet56   [in_dist_test_normal_L3_18]: BARE= 83.3% LC16= 83.3% FULL= 88.9% OD= 88.9% (ld=4.72) EMB= 77.8% PRX= 83.3%
+  sonnet56   [ood_test_challenge_L3_12]: BARE=100.0% LC16= 91.7% FULL=100.0% OD= 91.7% (ld=4.75) EMB=100.0% PRX=100.0%

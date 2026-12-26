@@ -1,0 +1,26 @@
+{
+  "seed": 20262224,
+  "n_draws": 2000,
+  "power_delta_adj": {
+    "attr_M30_r3_lift15pp": 0.581,
+    "attr_M30_r3_lift20pp": 0.806,
+    "holdout_M45_r2_lift12pp": 0.4455,
+    "holdout_M45_r2_lift15pp": 0.626,
+    "strongL3_M30_r2_lift15pp": 0.478,
+    "strongL3_M30_r1_lift20pp": 0.428
+  },
+  "power_curvature": {
+    "concave_sa10_strength_c=-0.20": 0.4175,
+    "concave_moderate_c=-0.15": 0.245
+  },
+  "planted_null_gate": {
+    "bar_abs_mean_C": 0.13,
+    "per_model_2null_false_void_rate": 0.0,
+    "panel_4model_8null_false_void_rate": 0.0
+  },
+  "power_arm3_routing": {
+    "route_vs_ondemand_15pp": 0.5435,
+    "route_vs_full_10pp": 0.318,
+    "route_vs_full_12pp": 0.3975
+  }
+}

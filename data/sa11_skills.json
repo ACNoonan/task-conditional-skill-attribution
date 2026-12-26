@@ -1,0 +1,276 @@
+{
+  "version": "sa11-v1-train-induced",
+  "provenance": "Induced strictly from AppWorld data-0.2.0 train split (30 scenarios / 90 tasks). Zero exposure to dev, test_normal, or test_challenge.",
+  "real_skills": [
+    {
+      "id": "tpl-01-api-docs-first",
+      "stratum": "procedural",
+      "apps": [
+        "all"
+      ],
+      "description": "Inspect API descriptions and schemas via apis.api_docs before calling unfamiliar endpoints.",
+      "body": "Before calling any unfamiliar AppWorld endpoint, inspect its exact signature using apis.api_docs.show_api_descriptions(app_name=...) and apis.api_docs.show_api_doc(app_name=..., api_name=...). Never guess parameter names, enum values, or response dictionary keys; verify them from the returned schema first and check required versus optional arguments."
+    },
+    {
+      "id": "tpl-02-exhaustive-pagination",
+      "stratum": "procedural",
+      "apps": [
+        "all"
+      ],
+      "description": "Drain every paginated listing or search endpoint with a page_index loop until empty.",
+      "body": "AppWorld list and search endpoints return only one small page per call when page_index is omitted or set to 0. Always loop page_index = 0, 1, 2, ... until the endpoint returns an empty list [] so later records are never silently dropped. Collect all pages into one list before filtering, sorting, counting, or aggregating."
+    },
+    {
+      "id": "tpl-03-verify-no-collateral",
+      "stratum": "procedural",
+      "apps": [
+        "all"
+      ],
+      "description": "Confirm target IDs before mutating state and read back changes to avoid collateral edits.",
+      "body": "AppWorld unit tests fail if you modify, create, or delete any database record outside the requested scope. Before calling any write, update, or delete endpoint, print the exact matched item IDs and verify every condition in the instruction. After mutations finish, read back the modified objects to confirm exact counts and values."
+    },
+    {
+      "id": "tpl-04-concise-completion",
+      "stratum": "procedural",
+      "apps": [
+        "all"
+      ],
+      "description": "Always terminate with apis.supervisor.complete_task using concise values for QA tasks.",
+      "body": "A task is incomplete until you call apis.supervisor.complete_task(...). If the user asks a question expecting a value (title, name, count, or total), pass ONLY the exact concise answer in answer=... with no extra sentence or currency prose unless requested. If the task is action-only, call apis.supervisor.complete_task() without an answer argument."
+    },
+    {
+      "id": "app-01-auth-credentials",
+      "stratum": "specific",
+      "apps": [
+        "supervisor",
+        "phone",
+        "spotify",
+        "venmo",
+        "file_system",
+        "simple_note"
+      ],
+      "description": "Retrieve supervisor profile/passwords and use phone_number for phone login vs email for other apps.",
+      "body": "Fetch credentials once with profile = apis.supervisor.show_profile() and pw = {r['account_name']: r['password'] for r in apis.supervisor.show_account_passwords()}. Critical login rule: apis.phone.login requires username=profile['phone_number'], whereas spotify, venmo, file_system, and simple_note all require username=profile['email']. Cache each access_token in a variable and pass it to every app call."
+    },
+    {
+      "id": "app-02-date-time-windows",
+      "stratum": "specific",
+      "apps": [
+        "phone",
+        "venmo",
+        "file_system",
+        "spotify"
+      ],
+      "description": "Use the environment frozen clock (DateTime.now()/pendulum) for relative date filters.",
+      "body": "AppWorld freezes the system clock to the simulated task date, so never hardcode real-world years or dates. Use pendulum.now() or datetime.now() inside the REPL to compute 'today', 'yesterday', 'last N days (including today)', or 'this year', and parse ISO timestamp fields on transactions, messages, bills, and songs before comparing dates."
+    },
+    {
+      "id": "app-03-spotify-collections",
+      "stratum": "specific",
+      "apps": [
+        "spotify"
+      ],
+      "description": "Query all relevant Spotify song collections and hydrate metadata with apis.spotify.show_song.",
+      "body": "Spotify songs live across distinct paginated endpoints: show_playlist_library (each playlist contains song_ids), show_song_library, show_album_library, show_liked_songs, and show_downloaded_songs. Check exactly which collections the instruction names, collect unique song_ids, and call apis.spotify.show_song(song_id=...) to inspect full fields like title, release_date, genre, artist_ids, and like_count."
+    },
+    {
+      "id": "app-04-spotify-reviews-ratings",
+      "stratum": "specific",
+      "apps": [
+        "spotify"
+      ],
+      "description": "Check existing Spotify song reviews via show_song_reviews before creating or updating ratings.",
+      "body": "Before rating a Spotify song, call apis.spotify.show_song_reviews(song_id=..., access_token=...) and check whether the current user already has a review on that song. If a review exists and needs updating (such as raising a lower rating to 5 stars), call apis.spotify.update_song_review; call apis.spotify.review_song only when no prior review by the user exists."
+    },
+    {
+      "id": "app-05-spotify-playlists-artists",
+      "stratum": "specific",
+      "apps": [
+        "spotify"
+      ],
+      "description": "Manage Spotify artist follows, playlists, recommendations, and playback queues cleanly.",
+      "body": "For Spotify artist and playlist actions, look up artist details via show_artist or search_artists, inspect show_following_artists before calling follow_artist or unfollow_artist, use create_playlist/add_song_to_playlist/remove_song_from_playlist for playlist edits, and use show_recommendations, play_music, show_current_song, and show_song_queue when playback or recommendations are requested."
+    },
+    {
+      "id": "app-06-phone-contacts-roles",
+      "stratum": "specific",
+      "apps": [
+        "phone"
+      ],
+      "description": "Resolve roommates, coworkers, or family via paginated apis.phone.search_contacts for cross-app joins.",
+      "body": "When a task refers to people by role ('roommates', 'coworkers', 'family', 'friends') or first name, paginate apis.phone.search_contacts(query=..., relationship=..., access_token=...) to retrieve full contact records. Extract each contact's email, phone_number, and first_name/last_name so you can match them accurately in Venmo transactions, text messages, and SimpleNote entries."
+    },
+    {
+      "id": "app-07-phone-messages-alarms",
+      "stratum": "specific",
+      "apps": [
+        "phone"
+      ],
+      "description": "Search, reply to, or delete phone text/voice messages and inspect/update alarms carefully.",
+      "body": "Use paginated apis.phone.search_text_messages and search_voice_messages to read message threads, matching exact phone numbers from contacts before calling send_text_message, delete_text_message, or delete_voice_message. For alarm tasks, paginate apis.phone.show_alarms first to inspect alarm_id, time, days, and enabled status before calling apis.phone.update_alarm."
+    },
+    {
+      "id": "app-08-venmo-transactions-feed",
+      "stratum": "specific",
+      "apps": [
+        "venmo"
+      ],
+      "description": "Paginate Venmo show_transactions and show_social_feed and check counterparty/date before liking or commenting.",
+      "body": "Distinguish personal payment history (apis.venmo.show_transactions) from the social timeline (apis.venmo.show_social_feed), paginating all pages. Verify sender/receiver emails, payment direction (sent vs received), and created_at date before calling apis.venmo.like_transaction or apis.venmo.create_transaction_comment so you never touch out-of-window or unrelated payments."
+    },
+    {
+      "id": "app-09-venmo-requests-payments",
+      "stratum": "specific",
+      "apps": [
+        "venmo"
+      ],
+      "description": "Reconcile existing Venmo transactions and requests before creating, approving, or denying payment requests.",
+      "body": "Before creating Venmo payments (create_transaction) or payment requests (create_payment_request), check paginated show_transactions, show_sent_payment_requests, and show_received_payment_requests so you exclude anyone who already paid or already has an open request. Match exact amounts and description strings, and handle incoming requests via approve_payment_request or deny_payment_request."
+    },
+    {
+      "id": "app-10-filesystem-traversal",
+      "stratum": "specific",
+      "apps": [
+        "file_system"
+      ],
+      "description": "Use virtual apis.file_system (~/) endpoints recursively rather than local Python os/open.",
+      "body": "All user files live inside the virtual apis.file_system service under '~/' paths\u2014never use Python's built-in open(), os, or pathlib. Call apis.file_system.show_directory(directory_path=..., access_token=...) and recurse into subdirectories (for example '~/bills/electricity') when needed, then read individual file contents with apis.file_system.show_file(file_path=..., access_token=...)."
+    },
+    {
+      "id": "app-11-filesystem-mutations",
+      "stratum": "specific",
+      "apps": [
+        "file_system"
+      ],
+      "description": "Write, move, or archive virtual files using create_file, move_file, and compress_directory.",
+      "body": "When creating exported files, moving items between folders, or archiving directories in apis.file_system, use create_file(file_path=..., content=..., access_token=...), move_file(from_file_path=..., to_file_path=..., access_token=...), and compress_directory. Verify exact target filenames, line formatting, and deduplication requirements, and leave all unrelated files untouched."
+    },
+    {
+      "id": "app-12-simplenote-parsing",
+      "stratum": "specific",
+      "apps": [
+        "simple_note"
+      ],
+      "description": "Search SimpleNote notes, inspect full content via show_note, and parse structured fields before acting.",
+      "body": "Find relevant notes with paginated apis.simple_note.search_notes(access_token=...) and fetch complete text via apis.simple_note.show_note(note_id=..., access_token=...). Print the raw note body to inspect its exact formatting (such as per-person dinner shares, movie lists, or checklists) before parsing values for other apps or editing the note with apis.simple_note.update_note."
+    }
+  ],
+  "planted_nulls": [
+    {
+      "id": "null-01-snake-case",
+      "stratum": "control",
+      "apps": [
+        "none"
+      ],
+      "description": "Prefer descriptive snake_case names for temporary helper variables inside REPL cells.",
+      "body": "When writing short scratch variables inside Python REPL blocks, prefer readable snake_case names (such as filtered_items or target_records) instead of single-letter names so intermediate debugging printouts remain easy to read across turns."
+    },
+    {
+      "id": "null-02-labeled-prints",
+      "stratum": "control",
+      "apps": [
+        "none"
+      ],
+      "description": "Prefix intermediate diagnostic print statements with a brief uppercase tag.",
+      "body": "When printing intermediate counts or inspection snippets inside Python REPL blocks, prefix the printout with a short tag such as 'COUNT:' or 'SAMPLE:' so multi-line outputs from one code cell stay visually organized."
+    }
+  ],
+  "lctrl_skills": [
+    {
+      "id": "ctrl-01-k8s-taints",
+      "stratum": "lctrl",
+      "description": "Check Kubernetes node taints and pod tolerations before diagnosing Pending scheduler states.",
+      "body": "Before patching any unfamiliar Kubernetes manifest for Pending pods, inspect cluster.show_node_taints(node_name=...) and cluster.show_pod_events(namespace=..., pod_name=...) to verify exact taint keys and effect values instead of guessing. Verify NoSchedule versus NoExecute from the returned node spec first and check required fields."
+    },
+    {
+      "id": "ctrl-02-postgres-vacuum",
+      "stratum": "lctrl",
+      "description": "Monitor PostgreSQL autovacuum lag and dead tuple counts before tuning table fillfactor.",
+      "body": "PostgreSQL views return one schema slice per call when schema_name is omitted. Always loop pg.show_user_tables(schema_name=..., page_index=...) until [] is returned so child partitions are never dropped. Collect n_dead_tup, last_autovacuum, and freeze_age into one list before sorting, filtering, or scheduling pg_repack."
+    },
+    {
+      "id": "ctrl-03-aws-iam-policy",
+      "stratum": "lctrl",
+      "description": "Validate AWS IAM policy boundaries and explicit Deny statements before attaching roles.",
+      "body": "AWS access audits fail if you attach or remove any IAM permission outside the requested scope. Before calling iam.attach_role_policy or iam.delete_policy_version, print matched policy_arn values and test actions with iam.simulate_principal_policy. After updates finish, read back attached role policies to confirm counts."
+    },
+    {
+      "id": "ctrl-04-terraform-locks",
+      "stratum": "lctrl",
+      "description": "Always review terraform plan output and confirm DynamoDB state lock health before apply.",
+      "body": "An infrastructure update is incomplete until you call tf.apply_plan(workspace_id=...). If a review asks for a drift summary value (count, resource name, or lock holder), pass ONLY the concise answer in summary=... with no extra prose. If apply-only, inspect tf.show_state_lock(table_name=...) first and call tf.apply_plan() cleanly."
+    },
+    {
+      "id": "ctrl-05-docker-buildkit",
+      "stratum": "lctrl",
+      "description": "Pin base image digests and order Dockerfile layers from least to most volatile for BuildKit cache hits.",
+      "body": "Fetch build config once with cfg = ci.show_runner_profile() and creds = {r['registry_name']: r['token'] for r in ci.show_registry_tokens()}. Critical login rule: ci.login_private_mirror requires username=cfg['service_account'], whereas buildkit, containerd, registry_cache, and artifact_store require username=cfg['org_email']. Cache each token."
+    },
+    {
+      "id": "ctrl-06-redis-slots",
+      "stratum": "lctrl",
+      "description": "Use hash tags on related Redis Cluster keys so multi-key pipelines stay inside one slot.",
+      "body": "Redis Cluster partitions keys across 16,384 CRC16 hash slots, so never assume multi-key pipelines hit one shard. Call redis.show_key_slot(key_name=...) or wrap shared prefixes in curly braces like {tenant_id}:session and {tenant_id}:quota, and check cluster.show_slot_map(node_id=...) before running Lua scripts or migrations."
+    },
+    {
+      "id": "ctrl-07-nginx-upstreams",
+      "stratum": "lctrl",
+      "description": "Configure Nginx upstream keepalive pools, passive health checks, and proxy timeouts explicitly.",
+      "body": "Nginx pools span distinct config blocks: show_upstream_servers (each holds backend_ids), show_proxy_timeouts, show_keepalive_pools, show_health_checks, and show_tls_listeners. Check which pools the service names, collect unique backend_ids, and call nginx.show_backend_status(backend_id=...) for connect_timeout, read_timeout, and active_conns."
+    },
+    {
+      "id": "ctrl-08-kafka-consumers",
+      "stratum": "lctrl",
+      "description": "Verify Kafka consumer group lag and partition assignment strategy before committing offsets.",
+      "body": "Before scaling a Kafka group, call kafka.show_group_offsets(group_id=..., cluster_token=...) and check whether cooperative sticky rebalancing is active on that topic. If an existing assignment needs tuning (such as raising max_poll_interval_ms), call kafka.update_group_config; call kafka.reset_group_offsets only when consumers are offline."
+    },
+    {
+      "id": "ctrl-09-prometheus-promql",
+      "stratum": "lctrl",
+      "description": "Apply rate() to Prometheus counters over at least four scrape intervals before aggregating.",
+      "body": "For Prometheus rules, inspect types via prom.show_metric_metadata or prom.search_series, check prom.show_scrape_targets before create_alert_rule or update_alert_rule, wrap monotonic counters in rate() over four scrape intervals before sum_by or histogram_quantile, and verify rules via show_rule_groups and check_rule_syntax."
+    },
+    {
+      "id": "ctrl-10-tls-cert-chain",
+      "stratum": "lctrl",
+      "description": "Verify full TLS intermediate certificate chains, SAN entries, and OCSP stapling via openssl.",
+      "body": "When diagnosing HTTPS errors across tiers ('edge', 'ingress', 'internal', 'partner') or leaf hosts, paginate tls.search_certificates(domain=..., issuer_group=..., api_token=...) for full chain records. Extract each cert's san_entries, serial_number, and not_after/not_before dates to verify chain order, root expiry, and OCSP stapling."
+    },
+    {
+      "id": "ctrl-11-stripe-webhooks",
+      "stratum": "lctrl",
+      "description": "Verify Stripe webhook raw-body HMAC signatures and deduplicate event IDs idempotently.",
+      "body": "Use paginated billing.search_webhook_events and show_delivery_attempts to inspect payment notifications, verifying raw-body HMAC signatures against endpoint secrets before mark_event_processed, retry_delivery, or disable_endpoint. For ledger checks, paginate show_payout_batches first to inspect batch_id, currency, and status before reconcile_payout. Record idempotency keys before posting entries."
+    },
+    {
+      "id": "ctrl-12-graphql-cursors",
+      "stratum": "lctrl",
+      "description": "Paginate Relay-style GraphQL connections using endCursor and hasNextPage rather than offsets.",
+      "body": "Distinguish forward Relay edges (gql.show_forward_edges via first/after) from backward edges (gql.show_backward_edges via last/before), paginating all pages via end_cursor and has_next_page. Verify sort keys, query_depth limits, and created_at tie-breakers before calling update_schema_directive or invalidate_edge_cache. Verify cursor stability across concurrent writes."
+    },
+    {
+      "id": "ctrl-13-snowflake-warehouses",
+      "stratum": "lctrl",
+      "description": "Size Snowflake virtual warehouses by spill-to-disk telemetry and isolate batch vs BI queues.",
+      "body": "Before scaling warehouses (wh.resize_warehouse) or changing concurrency (wh.update_concurrency_level), check paginated show_query_history, show_spill_metrics, and show_queue_wait_times to separate disk spill from queue contention. Match exact warehouse sizes and auto_suspend seconds, and isolate ETL via assign_resource_monitor or create_batch_warehouse. Check clustering depth across large fact tables."
+    },
+    {
+      "id": "ctrl-14-gradle-signing",
+      "stratum": "lctrl",
+      "description": "Inject Android Gradle release keystore credentials via environment variables outside VCS.",
+      "body": "All release signing keys live inside the CI vault under 'vault://' paths\u2014never hardcode keystore passwords in build_gradle_kts or tracked config files. Call mobile.show_signing_profiles(env_name=..., vault_token=...) and recurse into variant folders (such as 'vault://android/release'), then read fingerprints via show_keystore_info(profile_path=...). Verify artifact signatures before store upload."
+    },
+    {
+      "id": "ctrl-15-elastic-aliases",
+      "stratum": "lctrl",
+      "description": "Use atomic Elasticsearch index aliases and reindex pipelines for zero-downtime mapping swaps.",
+      "body": "When creating versioned indices, backfilling shards, or swapping aliases in es.index_admin, use create_index(index_name=..., mappings=..., admin_token=...), start_reindex(source_index=..., dest_index=..., admin_token=...), and swap_aliases. Verify document counts, analyzer rules, and primary shard counts before swapping, leaving legacy snapshots untouched. Confirm shard allocation stays green after swap."
+    },
+    {
+      "id": "ctrl-16-git-bisect",
+      "stratum": "lctrl",
+      "description": "Automate git bisect with an idempotent exit-code script to isolate regression commits quickly.",
+      "body": "Locate regression commits with paginated vcs.show_commit_history(branch=..., repo_token=...) and fetch diff metadata via vcs.show_commit_patch(commit_sha=..., repo_token=...). Print probe exit-code conventions (0 good, 1 bad, 125 unbuildable) before running automated bisect checks or tagging the commit with vcs.create_commit_note. Always reset the working tree after bisect ends."
+    }
+  ]
+}

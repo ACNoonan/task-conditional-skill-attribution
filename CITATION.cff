@@ -1,30 +1,34 @@
 cff-version: 1.2.0
 message: "If you use this preprint, reproduction package, or dataset, please cite it."
-title: "Task-Conditional Skill Attribution: Content Lift, Length Rulers, Saturation, and Noise Calibration Across Four Language Model Families"
+title: "Task-Conditional Skill Attribution: Content Lift, Noise Calibration, On-Demand Collapse, and Live Causal Routing Across Single-Turn and Multi-Turn Agents"
 type: article
-version: "v1"
-date-released: "2026-12-25"
-doi: "10.5281/zenodo.25642556"
-url: "https://zenodo.org/records/25642556"
+version: "v2"
+date-released: "2026-12-26"
+doi: "10.5281/zenodo.25642555"
+url: "https://doi.org/10.5281/zenodo.25642555"
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.25642556"
-    description: "Zenodo v1 preprint (2026-12-25)"
   - type: doi
     value: "10.5281/zenodo.25642555"
     description: "Zenodo concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.25642556"
+    description: "Zenodo v1 preprint (single-turn OSS-Fuzz, 2026-12-25)"
 abstract: >-
-  Pre-registered four-family evaluation (36,480 controlled Phase 2 rollouts plus
-  2,416 discarded screening rollouts, zero failed calls) and analytic audit of
-  masking-based skill attribution across Anthropic claude-haiku-5.5, OpenAI
-  gpt-6-luna, Qwen qwen4-35b-a3b, and Google gemma-4-31b-it on 80 unseen
-  OSS-Fuzz failing build logs with 26 diagnostic skills. Establishes length-controlled
-  content lift (+21.9 to +30.9 pp) alongside opposite-signed prompt-formatting
-  abstention drift (+11.75 pp Haiku vs. Gemma contrast), concave library
-  saturation (3/4 models) over superadditivity, a free per-task noise plug-in
-  (E2p) correcting ASSAY's 2.04x-3.75x Eq. 2 variance over-subtraction, and
-  cross-family reproducible task-conditional churn and transfer (ICC 0.029-0.117;
-  cross-lab skill-mean r = 0.46-0.79).
+  Analytic audit and two pre-registered multi-family studies totaling 48,436
+  clean rollouts (zero API errors, 36/36 preconditions passed) across six
+  models from four labs and two capability tiers (Anthropic claude-haiku-5.5
+  and claude-sonnet-5.6, OpenAI gpt-6-luna and gpt-6.1-terra, Qwen
+  qwen4-35b-a3b, and Google gemma-4-31b-it) on single-turn OSS-Fuzz build-log
+  classification (38,896 rollouts) and multi-turn AppWorld Python-REPL coding
+  (9,540 trajectories across 87 independent scenarios). Establishes
+  length-controlled content lift across both regimes, single-turn saturation vs
+  multi-turn linear scaling, dual-mode on-demand progressive disclosure collapse
+  on 4/6 models including frontier gpt-6.1-terra, free E2p masking-noise
+  calibration matching Monte Carlo E4 to 0.997x-1.014x across 8/8 runs,
+  structural inversion from domain-specific to procedural dominance in
+  multi-turn coding, live causal routing beating TF-IDF embeddings by +19.44 pp
+  and on-demand loading by +24.44 pp on 45 unseen scenarios, and live proxy
+  failure (-21.11 pp) under model-specific sign flips on Gemma 4.
 authors:
   - family-names: Noonan
     given-names: Adam
@@ -36,6 +40,8 @@ keywords:
   - causal attribution
   - variance components
   - intraclass correlation
+  - multi-turn agents
+  - causal routing
   - pre-registration
 references:
   - type: article
@@ -54,3 +60,26 @@ references:
     doi: 10.1145/3688842
     year: 2025
     notes: "Source of the 677-log OSS-Fuzz corpus and 21 verbatim root-cause labels. Apache-2.0."
+  - type: conference-paper
+    title: "AppWorld: A Controllable World of Apps and People for Benchmarking Interactive Coding Agents"
+    authors:
+      - family-names: Trivedi
+        given-names: Harsh
+      - family-names: Khot
+        given-names: Tushar
+      - family-names: Hartmann
+        given-names: Mareike
+      - family-names: Manku
+        given-names: Ruskin
+      - family-names: Dong
+        given-names: Vinty
+      - family-names: Li
+        given-names: Edward
+      - family-names: Gupta
+        given-names: Shashank
+      - family-names: Sabharwal
+        given-names: Ashish
+      - family-names: Balasubramanian
+        given-names: Niranjan
+    year: 2024
+    notes: "Interactive Python-REPL benchmark (ACL 2024, arXiv:2407.18901). Apache-2.0."

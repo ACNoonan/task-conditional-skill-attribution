@@ -1,0 +1,2455 @@
+{
+  "version": "sa11-substrate-v1",
+  "seed": 20261225,
+  "counts": {
+    "attr_pool": 30,
+    "attr_from_dev": 19,
+    "attr_from_test_normal": 11,
+    "holdout_normal": 45,
+    "strong_l3_pool": 30,
+    "strong_l3_in_dist": 18,
+    "strong_l3_ood_challenge": 12,
+    "reliability_tasks": 15
+  },
+  "attr_pool": [
+    {
+      "task_id": "0d8a4ee_1",
+      "scenario_id": "0d8a4ee",
+      "origin_split": "dev",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "Send the following phone message to my parents and siblings, who do not have a venmo account, \"Please get on venmo.\".",
+      "embed_top6": [
+        "app-07-phone-messages-alarms",
+        "app-01-auth-credentials",
+        "app-09-venmo-requests-payments",
+        "app-06-phone-contacts-roles",
+        "app-08-venmo-transactions-feed",
+        "app-02-date-time-windows"
+      ]
+    },
+    {
+      "task_id": "23cf851_1",
+      "scenario_id": "23cf851",
+      "origin_split": "dev",
+      "difficulty": 1,
+      "is_qa": true,
+      "instruction": "How many likes did all Venmo transactions, I sent this month, have in total?",
+      "embed_top6": [
+        "app-08-venmo-transactions-feed",
+        "app-09-venmo-requests-payments",
+        "tpl-04-concise-completion",
+        "app-06-phone-contacts-roles",
+        "app-01-auth-credentials",
+        "app-02-date-time-windows"
+      ]
+    },
+    {
+      "task_id": "37a8675_1",
+      "scenario_id": "37a8675",
+      "origin_split": "dev",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "Send $91 privately on Venmo to the person with this phone number 2192158297.",
+      "embed_top6": [
+        "app-01-auth-credentials",
+        "app-06-phone-contacts-roles",
+        "app-07-phone-messages-alarms",
+        "app-08-venmo-transactions-feed",
+        "app-12-simplenote-parsing",
+        "app-02-date-time-windows"
+      ]
+    },
+    {
+      "task_id": "383cbac_1",
+      "scenario_id": "383cbac",
+      "origin_split": "dev",
+      "difficulty": 1,
+      "is_qa": true,
+      "instruction": "I went on dinner with my coworkers yesterday at Azure Harbor Bistro. My manager paid for food and everyone venmoed them. Everyones' transactions except mine should be on my social feed. My share was $38. How much did my manager pay for the others, including me, yesterday?",
+      "embed_top6": [
+        "app-08-venmo-transactions-feed",
+        "app-02-date-time-windows",
+        "app-06-phone-contacts-roles",
+        "app-09-venmo-requests-payments",
+        "app-04-spotify-reviews-ratings",
+        "app-12-simplenote-parsing"
+      ]
+    },
+    {
+      "task_id": "396c5a2_1",
+      "scenario_id": "396c5a2",
+      "origin_split": "dev",
+      "difficulty": 1,
+      "is_qa": false,
+      "instruction": "Add all the songs from Lily Moon that have been played over 980 times to my Spotify player queue.",
+      "embed_top6": [
+        "app-05-spotify-playlists-artists",
+        "app-03-spotify-collections",
+        "app-04-spotify-reviews-ratings",
+        "app-02-date-time-windows",
+        "app-01-auth-credentials",
+        "app-07-phone-messages-alarms"
+      ]
+    },
+    {
+      "task_id": "3ab5b8b_1",
+      "scenario_id": "3ab5b8b",
+      "origin_split": "dev",
+      "difficulty": 1,
+      "is_qa": false,
+      "instruction": "Download all the songs from my Spotify playlists that I have liked.",
+      "embed_top6": [
+        "app-03-spotify-collections",
+        "app-05-spotify-playlists-artists",
+        "app-04-spotify-reviews-ratings",
+        "app-02-date-time-windows",
+        "app-01-auth-credentials",
+        "app-06-phone-contacts-roles"
+      ]
+    },
+    {
+      "task_id": "4ec8de5_1",
+      "scenario_id": "4ec8de5",
+      "origin_split": "dev",
+      "difficulty": 1,
+      "is_qa": true,
+      "instruction": "How many songs from across my spotify song and album libraries were released in this or last year?",
+      "embed_top6": [
+        "app-03-spotify-collections",
+        "app-04-spotify-reviews-ratings",
+        "app-02-date-time-windows",
+        "app-05-spotify-playlists-artists",
+        "app-06-phone-contacts-roles",
+        "app-01-auth-credentials"
+      ]
+    },
+    {
+      "task_id": "4fab96f_1",
+      "scenario_id": "4fab96f",
+      "origin_split": "dev",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "Send a reminder on Venmo for all my payment requests to my roommates which have not been approved or denied for 30 or more days.",
+      "embed_top6": [
+        "app-09-venmo-requests-payments",
+        "app-08-venmo-transactions-feed",
+        "app-06-phone-contacts-roles",
+        "app-07-phone-messages-alarms",
+        "app-02-date-time-windows",
+        "app-04-spotify-reviews-ratings"
+      ]
+    },
+    {
+      "task_id": "50e1ac9_1",
+      "scenario_id": "50e1ac9",
+      "origin_split": "dev",
+      "difficulty": 2,
+      "is_qa": true,
+      "instruction": "Give me a comma-separated list of top 4 most played r&b song titles from across my Spotify song, album and playlist libraries.",
+      "embed_top6": [
+        "app-03-spotify-collections",
+        "app-05-spotify-playlists-artists",
+        "app-04-spotify-reviews-ratings",
+        "app-08-venmo-transactions-feed",
+        "app-01-auth-credentials",
+        "app-02-date-time-windows"
+      ]
+    },
+    {
+      "task_id": "530b157_1",
+      "scenario_id": "530b157",
+      "origin_split": "dev",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "Kristin paid for my grocery recently as my payment cards were not working at the time. Send them the owed money with a description note \"Groceries\" as per my phone text conversation, and then send them a phone text message, \"It is done.\".",
+      "embed_top6": [
+        "app-07-phone-messages-alarms",
+        "app-12-simplenote-parsing",
+        "app-06-phone-contacts-roles",
+        "app-09-venmo-requests-payments",
+        "app-01-auth-credentials",
+        "app-08-venmo-transactions-feed"
+      ]
+    },
+    {
+      "task_id": "57c3486_1",
+      "scenario_id": "57c3486",
+      "origin_split": "dev",
+      "difficulty": 1,
+      "is_qa": false,
+      "instruction": "Like all the songs from the artists I follow on Spotify.",
+      "embed_top6": [
+        "app-05-spotify-playlists-artists",
+        "app-03-spotify-collections",
+        "app-04-spotify-reviews-ratings",
+        "app-02-date-time-windows",
+        "app-08-venmo-transactions-feed",
+        "app-01-auth-credentials"
+      ]
+    },
+    {
+      "task_id": "6171bbc_1",
+      "scenario_id": "6171bbc",
+      "origin_split": "dev",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "Make me a Spotify playlist called \"My Most Played Album Songs\" containing only the most-played song from each album in my album library.",
+      "embed_top6": [
+        "app-03-spotify-collections",
+        "app-05-spotify-playlists-artists",
+        "app-04-spotify-reviews-ratings",
+        "app-01-auth-credentials",
+        "app-02-date-time-windows",
+        "tpl-03-verify-no-collateral"
+      ]
+    },
+    {
+      "task_id": "68ee2c9_1",
+      "scenario_id": "68ee2c9",
+      "origin_split": "dev",
+      "difficulty": 1,
+      "is_qa": false,
+      "instruction": "In my file system, add the prefix \"YYYY-MM-DD_\" to all file names in the ~/downloads/ directory, based on their creation dates, and then move all files not from this year to ~/trash/.",
+      "embed_top6": [
+        "app-11-filesystem-mutations",
+        "app-10-filesystem-traversal",
+        "app-02-date-time-windows",
+        "app-01-auth-credentials",
+        "tpl-03-verify-no-collateral",
+        "app-05-spotify-playlists-artists"
+      ]
+    },
+    {
+      "task_id": "6bdbc26_1",
+      "scenario_id": "6bdbc26",
+      "origin_split": "dev",
+      "difficulty": 1,
+      "is_qa": true,
+      "instruction": "How many people follow the artist of the currently playing song on Spotify?",
+      "embed_top6": [
+        "app-05-spotify-playlists-artists",
+        "app-04-spotify-reviews-ratings",
+        "app-03-spotify-collections",
+        "app-06-phone-contacts-roles",
+        "app-08-venmo-transactions-feed",
+        "app-02-date-time-windows"
+      ]
+    },
+    {
+      "task_id": "6c2c621_1",
+      "scenario_id": "6c2c621",
+      "origin_split": "dev",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "Export all my Simple Note notes to \"~/backups/simple_note/\" directory in my file system. The files should be named according to the note title, replacing white space with \"_\", and the extension should be \".md\".",
+      "embed_top6": [
+        "app-12-simplenote-parsing",
+        "app-11-filesystem-mutations",
+        "app-10-filesystem-traversal",
+        "app-01-auth-credentials",
+        "tpl-04-concise-completion",
+        "app-02-date-time-windows"
+      ]
+    },
+    {
+      "task_id": "b119b1f_1",
+      "scenario_id": "b119b1f",
+      "origin_split": "dev",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "Keep going to the previous song on Spotify until you reach a song by Luna Starlight.",
+      "embed_top6": [
+        "app-04-spotify-reviews-ratings",
+        "app-03-spotify-collections",
+        "app-05-spotify-playlists-artists",
+        "tpl-02-exhaustive-pagination",
+        "app-02-date-time-windows",
+        "app-06-phone-contacts-roles"
+      ]
+    },
+    {
+      "task_id": "d4e9306_1",
+      "scenario_id": "d4e9306",
+      "origin_split": "dev",
+      "difficulty": 1,
+      "is_qa": false,
+      "instruction": "Follow artists of all the songs and albums I have ever liked on Spotify.",
+      "embed_top6": [
+        "app-05-spotify-playlists-artists",
+        "app-03-spotify-collections",
+        "app-04-spotify-reviews-ratings",
+        "app-02-date-time-windows",
+        "app-08-venmo-transactions-feed",
+        "app-01-auth-credentials"
+      ]
+    },
+    {
+      "task_id": "df61dc5_1",
+      "scenario_id": "df61dc5",
+      "origin_split": "dev",
+      "difficulty": 1,
+      "is_qa": false,
+      "instruction": "Like all the venmo transactions of the ongoing year to and from my roommates.",
+      "embed_top6": [
+        "app-08-venmo-transactions-feed",
+        "app-06-phone-contacts-roles",
+        "app-02-date-time-windows",
+        "app-09-venmo-requests-payments",
+        "app-03-spotify-collections",
+        "app-01-auth-credentials"
+      ]
+    },
+    {
+      "task_id": "fac291d_1",
+      "scenario_id": "fac291d",
+      "origin_split": "dev",
+      "difficulty": 2,
+      "is_qa": true,
+      "instruction": "How many unique songs are there across my Spotify song library, albums library and all playlists?",
+      "embed_top6": [
+        "app-03-spotify-collections",
+        "app-05-spotify-playlists-artists",
+        "app-04-spotify-reviews-ratings",
+        "app-02-date-time-windows",
+        "app-01-auth-credentials",
+        "app-06-phone-contacts-roles"
+      ]
+    },
+    {
+      "task_id": "5a83b05_1",
+      "scenario_id": "5a83b05",
+      "origin_split": "test_normal",
+      "difficulty": 1,
+      "is_qa": false,
+      "instruction": "Delete all .pdf files from my file system ~/downloads folder.",
+      "embed_top6": [
+        "app-11-filesystem-mutations",
+        "app-10-filesystem-traversal",
+        "app-07-phone-messages-alarms",
+        "tpl-03-verify-no-collateral",
+        "app-01-auth-credentials",
+        "app-02-date-time-windows"
+      ]
+    },
+    {
+      "task_id": "a30375d_1",
+      "scenario_id": "a30375d",
+      "origin_split": "test_normal",
+      "difficulty": 1,
+      "is_qa": true,
+      "instruction": "Give me a random funny quote from my SimpleNote note about it. Just the quote, nothing else.",
+      "embed_top6": [
+        "app-12-simplenote-parsing",
+        "app-01-auth-credentials",
+        "app-06-phone-contacts-roles",
+        "app-02-date-time-windows",
+        "app-03-spotify-collections",
+        "app-04-spotify-reviews-ratings"
+      ]
+    },
+    {
+      "task_id": "dac78d9_1",
+      "scenario_id": "dac78d9",
+      "origin_split": "test_normal",
+      "difficulty": 1,
+      "is_qa": true,
+      "instruction": "How many venmo friends have I made since the start of January this year?",
+      "embed_top6": [
+        "app-08-venmo-transactions-feed",
+        "app-06-phone-contacts-roles",
+        "app-02-date-time-windows",
+        "app-09-venmo-requests-payments",
+        "app-01-auth-credentials",
+        "app-03-spotify-collections"
+      ]
+    },
+    {
+      "task_id": "31dc501_1",
+      "scenario_id": "31dc501",
+      "origin_split": "test_normal",
+      "difficulty": 1,
+      "is_qa": false,
+      "instruction": "Set my weekday wake up alarm snooze to 5 minutes.",
+      "embed_top6": [
+        "app-07-phone-messages-alarms",
+        "tpl-02-exhaustive-pagination",
+        "app-05-spotify-playlists-artists",
+        "tpl-03-verify-no-collateral",
+        "app-02-date-time-windows",
+        "app-06-phone-contacts-roles"
+      ]
+    },
+    {
+      "task_id": "9ef798c_1",
+      "scenario_id": "9ef798c",
+      "origin_split": "test_normal",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "Chelsea and I have been carpooling to work this month. They have requested money for it on venmo. Accept it.",
+      "embed_top6": [
+        "app-01-auth-credentials",
+        "app-08-venmo-transactions-feed",
+        "app-02-date-time-windows",
+        "app-09-venmo-requests-payments",
+        "tpl-03-verify-no-collateral",
+        "app-04-spotify-reviews-ratings"
+      ]
+    },
+    {
+      "task_id": "d6ac34d_1",
+      "scenario_id": "d6ac34d",
+      "origin_split": "test_normal",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "Add a new habit tracking log note for today in my Simple Note account. It should be the same as yesterday, except I had a good posture today.",
+      "embed_top6": [
+        "app-12-simplenote-parsing",
+        "app-01-auth-credentials",
+        "app-02-date-time-windows",
+        "app-05-spotify-playlists-artists",
+        "app-04-spotify-reviews-ratings",
+        "tpl-03-verify-no-collateral"
+      ]
+    },
+    {
+      "task_id": "325d6ec_1",
+      "scenario_id": "325d6ec",
+      "origin_split": "test_normal",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "Keep going to the previous song on Spotify until you reach a song I have already liked.",
+      "embed_top6": [
+        "app-04-spotify-reviews-ratings",
+        "app-03-spotify-collections",
+        "app-05-spotify-playlists-artists",
+        "tpl-02-exhaustive-pagination",
+        "app-09-venmo-requests-payments",
+        "app-02-date-time-windows"
+      ]
+    },
+    {
+      "task_id": "d194965_1",
+      "scenario_id": "d194965",
+      "origin_split": "test_normal",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "I jotted down some songs in Simple Note recently. Make a playlist titled \"Random Songs\" out of it.",
+      "embed_top6": [
+        "app-12-simplenote-parsing",
+        "app-03-spotify-collections",
+        "app-01-auth-credentials",
+        "app-08-venmo-transactions-feed",
+        "app-05-spotify-playlists-artists",
+        "app-02-date-time-windows"
+      ]
+    },
+    {
+      "task_id": "986aa4e_1",
+      "scenario_id": "986aa4e",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I am going on a trip to Beijing with some of my roommates. We are managing its planning on a Todoist project for it. One of the tasks in it is about preparing a Spotify playlist. I have made the playlist and shared it with others on the project. But they have made some suggestions in comments. Please incorporate them, leave a final comment, \"Incorporated changes.\", and mark it complete.",
+      "embed_top6": [
+        "tpl-04-concise-completion",
+        "app-05-spotify-playlists-artists",
+        "app-01-auth-credentials",
+        "app-06-phone-contacts-roles",
+        "app-03-spotify-collections",
+        "app-04-spotify-reviews-ratings"
+      ]
+    },
+    {
+      "task_id": "90adc3f_1",
+      "scenario_id": "90adc3f",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I made venmo payment requests to some of my friends yesterday evening. Unfortunately, I have made a mistake in calculation. Each of them owes me $5 less than the requested amount. So delete those requests and make new ones with everything else the same, but with the corrected amount.",
+      "embed_top6": [
+        "app-09-venmo-requests-payments",
+        "app-08-venmo-transactions-feed",
+        "app-06-phone-contacts-roles",
+        "tpl-03-verify-no-collateral",
+        "app-07-phone-messages-alarms",
+        "app-02-date-time-windows"
+      ]
+    },
+    {
+      "task_id": "83a7951_1",
+      "scenario_id": "83a7951",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I owed people some money. They put the associated expenses on Splitwise yesterday. I paid some of them up on Venmo today. Please record payments on Splitwise for each in their respective groups. Each payment should have a note, \"Sent on Venmo, see receipt.\", and an attached Venmo receipt of it as a proof.",
+      "embed_top6": [
+        "app-09-venmo-requests-payments",
+        "app-08-venmo-transactions-feed",
+        "app-02-date-time-windows",
+        "app-01-auth-credentials",
+        "app-06-phone-contacts-roles",
+        "app-12-simplenote-parsing"
+      ]
+    }
+  ],
+  "holdout_normal": [
+    {
+      "task_id": "fd1f8fa_1",
+      "scenario_id": "fd1f8fa",
+      "origin_split": "test_normal",
+      "difficulty": 1,
+      "is_qa": false,
+      "instruction": "Remove all the songs that I have liked from my Spotify queue, and then start the player.",
+      "embed_top6": [
+        "app-03-spotify-collections",
+        "app-05-spotify-playlists-artists",
+        "app-04-spotify-reviews-ratings",
+        "app-10-filesystem-traversal",
+        "app-02-date-time-windows",
+        "app-01-auth-credentials"
+      ]
+    },
+    {
+      "task_id": "29a7b7e_1",
+      "scenario_id": "29a7b7e",
+      "origin_split": "test_normal",
+      "difficulty": 1,
+      "is_qa": false,
+      "instruction": "My work meeting files are available in the \"~/documents/work/meetings/\" directory in my file system. Currently, they are organized as \"<date>__<file_name>.<extension>\". Reorganize them in this format, \"<file_name>/<date>.<extension>\".",
+      "embed_top6": [
+        "app-11-filesystem-mutations",
+        "app-10-filesystem-traversal",
+        "app-01-auth-credentials",
+        "app-06-phone-contacts-roles",
+        "app-02-date-time-windows",
+        "tpl-01-api-docs-first"
+      ]
+    },
+    {
+      "task_id": "13547f5_1",
+      "scenario_id": "13547f5",
+      "origin_split": "test_normal",
+      "difficulty": 1,
+      "is_qa": false,
+      "instruction": "Send a phone voice message to my all roommates, \"I have taken out the trash.\".",
+      "embed_top6": [
+        "app-07-phone-messages-alarms",
+        "app-06-phone-contacts-roles",
+        "app-01-auth-credentials",
+        "app-08-venmo-transactions-feed",
+        "tpl-03-verify-no-collateral",
+        "app-02-date-time-windows"
+      ]
+    },
+    {
+      "task_id": "024c982_1",
+      "scenario_id": "024c982",
+      "origin_split": "test_normal",
+      "difficulty": 1,
+      "is_qa": false,
+      "instruction": "Request $13 publicly on Venmo from my friend, Stacy, with a note, \"For yesterday's meal\".",
+      "embed_top6": [
+        "app-09-venmo-requests-payments",
+        "app-12-simplenote-parsing",
+        "app-02-date-time-windows",
+        "app-08-venmo-transactions-feed",
+        "app-01-auth-credentials",
+        "app-04-spotify-reviews-ratings"
+      ]
+    },
+    {
+      "task_id": "afc4005_1",
+      "scenario_id": "afc4005",
+      "origin_split": "test_normal",
+      "difficulty": 1,
+      "is_qa": true,
+      "instruction": "How long is my workout duration today, in minutes, as per my plan in Simple Note?",
+      "embed_top6": [
+        "app-12-simplenote-parsing",
+        "app-01-auth-credentials",
+        "tpl-04-concise-completion",
+        "app-02-date-time-windows",
+        "tpl-02-exhaustive-pagination",
+        "app-04-spotify-reviews-ratings"
+      ]
+    },
+    {
+      "task_id": "552869a_1",
+      "scenario_id": "552869a",
+      "origin_split": "test_normal",
+      "difficulty": 1,
+      "is_qa": true,
+      "instruction": "How much have I paid in phone bill on venmo this year so far?",
+      "embed_top6": [
+        "app-06-phone-contacts-roles",
+        "app-01-auth-credentials",
+        "app-09-venmo-requests-payments",
+        "app-02-date-time-windows",
+        "app-08-venmo-transactions-feed",
+        "app-07-phone-messages-alarms"
+      ]
+    },
+    {
+      "task_id": "cef9191_1",
+      "scenario_id": "cef9191",
+      "origin_split": "test_normal",
+      "difficulty": 1,
+      "is_qa": true,
+      "instruction": "Who is the most followed artist I follow on Spotify?",
+      "embed_top6": [
+        "app-05-spotify-playlists-artists",
+        "app-04-spotify-reviews-ratings",
+        "app-03-spotify-collections",
+        "tpl-04-concise-completion",
+        "app-09-venmo-requests-payments",
+        "tpl-02-exhaustive-pagination"
+      ]
+    },
+    {
+      "task_id": "09b0ee6_1",
+      "scenario_id": "09b0ee6",
+      "origin_split": "test_normal",
+      "difficulty": 1,
+      "is_qa": true,
+      "instruction": "Give me 6 comma-separated artist names with the most songs in my Spotify playlists. If the same song is present in multiple playlists, count it once.",
+      "embed_top6": [
+        "app-05-spotify-playlists-artists",
+        "app-03-spotify-collections",
+        "app-04-spotify-reviews-ratings",
+        "tpl-04-concise-completion",
+        "app-01-auth-credentials",
+        "tpl-03-verify-no-collateral"
+      ]
+    },
+    {
+      "task_id": "59fae45_1",
+      "scenario_id": "59fae45",
+      "origin_split": "test_normal",
+      "difficulty": 1,
+      "is_qa": false,
+      "instruction": "Update all my Spotify playlist titles with the most common song genre in that playlist in this format: \"<original_title> | <most_common_genre>\". Replace <original_title> and <most_common_genre> with the actual values.",
+      "embed_top6": [
+        "app-03-spotify-collections",
+        "app-05-spotify-playlists-artists",
+        "app-04-spotify-reviews-ratings",
+        "tpl-04-concise-completion",
+        "tpl-03-verify-no-collateral",
+        "app-01-auth-credentials"
+      ]
+    },
+    {
+      "task_id": "f3f60f0_1",
+      "scenario_id": "f3f60f0",
+      "origin_split": "test_normal",
+      "difficulty": 1,
+      "is_qa": false,
+      "instruction": "Like all the songs and albums in my Spotify song and album library, respectively, that I have not liked yet.",
+      "embed_top6": [
+        "app-03-spotify-collections",
+        "app-04-spotify-reviews-ratings",
+        "app-05-spotify-playlists-artists",
+        "app-01-auth-credentials",
+        "app-02-date-time-windows",
+        "app-08-venmo-transactions-feed"
+      ]
+    },
+    {
+      "task_id": "166f4ff_1",
+      "scenario_id": "166f4ff",
+      "origin_split": "test_normal",
+      "difficulty": 1,
+      "is_qa": true,
+      "instruction": "How much money have I been requested on Venmo in the last 7 days (including today)? ",
+      "embed_top6": [
+        "app-02-date-time-windows",
+        "app-06-phone-contacts-roles",
+        "app-08-venmo-transactions-feed",
+        "tpl-03-verify-no-collateral",
+        "app-01-auth-credentials",
+        "app-09-venmo-requests-payments"
+      ]
+    },
+    {
+      "task_id": "21abae1_1",
+      "scenario_id": "21abae1",
+      "origin_split": "test_normal",
+      "difficulty": 1,
+      "is_qa": true,
+      "instruction": "How much money have I sent to others on venmo this month so far?",
+      "embed_top6": [
+        "app-08-venmo-transactions-feed",
+        "app-09-venmo-requests-payments",
+        "app-02-date-time-windows",
+        "app-06-phone-contacts-roles",
+        "app-04-spotify-reviews-ratings",
+        "tpl-02-exhaustive-pagination"
+      ]
+    },
+    {
+      "task_id": "425a494_1",
+      "scenario_id": "425a494",
+      "origin_split": "test_normal",
+      "difficulty": 1,
+      "is_qa": true,
+      "instruction": "Songs of which genre have I liked the most in my Spotify song library?",
+      "embed_top6": [
+        "app-03-spotify-collections",
+        "app-04-spotify-reviews-ratings",
+        "app-05-spotify-playlists-artists",
+        "app-01-auth-credentials",
+        "app-08-venmo-transactions-feed",
+        "app-02-date-time-windows"
+      ]
+    },
+    {
+      "task_id": "1150ed6_1",
+      "scenario_id": "1150ed6",
+      "origin_split": "test_normal",
+      "difficulty": 1,
+      "is_qa": false,
+      "instruction": "Play any song released in 2022 from my Spotify song library.",
+      "embed_top6": [
+        "app-03-spotify-collections",
+        "app-04-spotify-reviews-ratings",
+        "app-05-spotify-playlists-artists",
+        "app-01-auth-credentials",
+        "tpl-03-verify-no-collateral",
+        "tpl-04-concise-completion"
+      ]
+    },
+    {
+      "task_id": "7847649_1",
+      "scenario_id": "7847649",
+      "origin_split": "test_normal",
+      "difficulty": 1,
+      "is_qa": true,
+      "instruction": "How many activities are completed in my bucket list as per my SimpleNote note?",
+      "embed_top6": [
+        "app-12-simplenote-parsing",
+        "app-01-auth-credentials",
+        "app-06-phone-contacts-roles",
+        "tpl-02-exhaustive-pagination",
+        "app-04-spotify-reviews-ratings",
+        "tpl-03-verify-no-collateral"
+      ]
+    },
+    {
+      "task_id": "b6d1104_1",
+      "scenario_id": "b6d1104",
+      "origin_split": "test_normal",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "I maintain a log of my monthly venmo expense in SimpleNote note. Update it with an entry for this month.",
+      "embed_top6": [
+        "app-12-simplenote-parsing",
+        "app-01-auth-credentials",
+        "app-08-venmo-transactions-feed",
+        "app-06-phone-contacts-roles",
+        "app-09-venmo-requests-payments",
+        "tpl-04-concise-completion"
+      ]
+    },
+    {
+      "task_id": "270f1ff_1",
+      "scenario_id": "270f1ff",
+      "origin_split": "test_normal",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "Today is my son's birthday. Venmo him twice the money I sent him on his last birthday, privately, with a description note, \"Happy Birthday\". Then leave him a phone text message, \"Happy Birthday son! Give a call when you are free.\".",
+      "embed_top6": [
+        "app-07-phone-messages-alarms",
+        "app-02-date-time-windows",
+        "app-06-phone-contacts-roles",
+        "app-12-simplenote-parsing",
+        "app-09-venmo-requests-payments",
+        "app-01-auth-credentials"
+      ]
+    },
+    {
+      "task_id": "ff58e36_1",
+      "scenario_id": "ff58e36",
+      "origin_split": "test_normal",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "Add all my friends and roommates as friends on venmo, if they are not already.",
+      "embed_top6": [
+        "app-06-phone-contacts-roles",
+        "app-04-spotify-reviews-ratings",
+        "app-09-venmo-requests-payments",
+        "app-08-venmo-transactions-feed",
+        "tpl-04-concise-completion",
+        "app-05-spotify-playlists-artists"
+      ]
+    },
+    {
+      "task_id": "0d01c76_1",
+      "scenario_id": "0d01c76",
+      "origin_split": "test_normal",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "Import markdown notes in the \"~/documents/personal/notes/\" directory of my file system to my Simple Note account. Each markdown file should become a separate note in the Simple Note account. The title of each note should be taken from the name of the source file (excluding the directory path and file extension), replacing underscores in it with blank spaces.",
+      "embed_top6": [
+        "app-12-simplenote-parsing",
+        "app-01-auth-credentials",
+        "app-10-filesystem-traversal",
+        "app-11-filesystem-mutations",
+        "app-08-venmo-transactions-feed",
+        "app-06-phone-contacts-roles"
+      ]
+    },
+    {
+      "task_id": "c77c005_1",
+      "scenario_id": "c77c005",
+      "origin_split": "test_normal",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "Befriend on Venmo anyone I have sent or received money from this month and unfriend everyone else.",
+      "embed_top6": [
+        "app-09-venmo-requests-payments",
+        "app-08-venmo-transactions-feed",
+        "app-02-date-time-windows",
+        "app-04-spotify-reviews-ratings",
+        "app-06-phone-contacts-roles",
+        "app-01-auth-credentials"
+      ]
+    },
+    {
+      "task_id": "3aa1a22_1",
+      "scenario_id": "3aa1a22",
+      "origin_split": "test_normal",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "I got some Splitwise group invitations over phone text messages yesterday. If their number is in my phone contact book, accept it, otherwise delete those messages.",
+      "embed_top6": [
+        "app-07-phone-messages-alarms",
+        "app-06-phone-contacts-roles",
+        "app-01-auth-credentials",
+        "tpl-04-concise-completion",
+        "tpl-03-verify-no-collateral",
+        "app-02-date-time-windows"
+      ]
+    },
+    {
+      "task_id": "8749218_1",
+      "scenario_id": "8749218",
+      "origin_split": "test_normal",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "Reset my Spotify queue with all of its recommended songs, shuffle it, and play it.",
+      "embed_top6": [
+        "app-05-spotify-playlists-artists",
+        "app-03-spotify-collections",
+        "app-01-auth-credentials",
+        "app-04-spotify-reviews-ratings",
+        "app-08-venmo-transactions-feed",
+        "tpl-01-api-docs-first"
+      ]
+    },
+    {
+      "task_id": "522e5e5_1",
+      "scenario_id": "522e5e5",
+      "origin_split": "test_normal",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "Befriend on Venmo anyone I have sent or received money from this month.",
+      "embed_top6": [
+        "app-09-venmo-requests-payments",
+        "app-08-venmo-transactions-feed",
+        "app-02-date-time-windows",
+        "app-04-spotify-reviews-ratings",
+        "app-06-phone-contacts-roles",
+        "app-01-auth-credentials"
+      ]
+    },
+    {
+      "task_id": "ccf4b82_1",
+      "scenario_id": "ccf4b82",
+      "origin_split": "test_normal",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "Approve all pending venmo payment requests I have received in this month, and withdraw the remaining venmo balance, if any, to my card ending in 8907.",
+      "embed_top6": [
+        "app-09-venmo-requests-payments",
+        "app-08-venmo-transactions-feed",
+        "app-01-auth-credentials",
+        "app-06-phone-contacts-roles",
+        "tpl-04-concise-completion",
+        "tpl-03-verify-no-collateral"
+      ]
+    },
+    {
+      "task_id": "ffe6d5e_1",
+      "scenario_id": "ffe6d5e",
+      "origin_split": "test_normal",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "My wife has asked me what I'd like for dinner on phone. Reply her with any one of my favorite recipes' name from my Simple Note account. Just the name, nothing else.",
+      "embed_top6": [
+        "app-01-auth-credentials",
+        "app-12-simplenote-parsing",
+        "app-06-phone-contacts-roles",
+        "app-07-phone-messages-alarms",
+        "tpl-01-api-docs-first",
+        "tpl-02-exhaustive-pagination"
+      ]
+    },
+    {
+      "task_id": "3d9a636_1",
+      "scenario_id": "3d9a636",
+      "origin_split": "test_normal",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "Reset friends on venmo to be the same as my friends in my phone. Befriend and unfriend as needed.",
+      "embed_top6": [
+        "app-06-phone-contacts-roles",
+        "app-01-auth-credentials",
+        "app-04-spotify-reviews-ratings",
+        "app-07-phone-messages-alarms",
+        "app-12-simplenote-parsing",
+        "app-08-venmo-transactions-feed"
+      ]
+    },
+    {
+      "task_id": "634f342_1",
+      "scenario_id": "634f342",
+      "origin_split": "test_normal",
+      "difficulty": 2,
+      "is_qa": false,
+      "instruction": "Go through all my Spotify playlists and remove all the songs from them that are in \"~/documents/personal/old_songs.txt\" from my file system and put them in a new playlist named \"Archived Songs\".",
+      "embed_top6": [
+        "app-03-spotify-collections",
+        "app-05-spotify-playlists-artists",
+        "app-10-filesystem-traversal",
+        "app-11-filesystem-mutations",
+        "app-01-auth-credentials",
+        "app-02-date-time-windows"
+      ]
+    },
+    {
+      "task_id": "3b8fb7a_1",
+      "scenario_id": "3b8fb7a",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I went on a trip with friends to Maui recently. I have maintained a note of money I owe to others and others owe me from the trip in simple note. Make private venmo payments or requests accordingly. In the payments/requests, add a note, \"For Maui trip\".",
+      "embed_top6": [
+        "app-09-venmo-requests-payments",
+        "app-12-simplenote-parsing",
+        "app-01-auth-credentials",
+        "app-08-venmo-transactions-feed",
+        "app-06-phone-contacts-roles",
+        "app-02-date-time-windows"
+      ]
+    },
+    {
+      "task_id": "0de03ea_1",
+      "scenario_id": "0de03ea",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I am going for a 15-minute drive without internet. Play an album from my Spotify library that already has enough downloaded songs for it, so I do not have to repeat.",
+      "embed_top6": [
+        "app-03-spotify-collections",
+        "app-04-spotify-reviews-ratings",
+        "app-09-venmo-requests-payments",
+        "app-05-spotify-playlists-artists",
+        "tpl-04-concise-completion",
+        "app-01-auth-credentials"
+      ]
+    },
+    {
+      "task_id": "9016950_1",
+      "scenario_id": "9016950",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I need my parents to have a venmo account. Last time I checked none had one. Make an account for whoever that does not have it yet, using their email address and A}2Gm4r as password. Then send them a phone text message, \"I have created a venmo account for you. Please activate it, you should have received an email for it. I've set your password to be A}2Gm4r. Change it soon too.\".",
+      "embed_top6": [
+        "app-01-auth-credentials",
+        "app-07-phone-messages-alarms",
+        "app-06-phone-contacts-roles",
+        "tpl-02-exhaustive-pagination",
+        "app-08-venmo-transactions-feed",
+        "app-09-venmo-requests-payments"
+      ]
+    },
+    {
+      "task_id": "6b6ca61_1",
+      "scenario_id": "6b6ca61",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I have a list of people I owe money to, including amounts and descriptions, in owe_list.csv. For each person, (1) If they have a Venmo account, send the money privately with the specified amount and description. (2) If not, create an individual (non-grouped) Splitwise expense with the same details so I remember to pay them later. For Splitwise expenses, attach the PDF receipt as well. They are in the same folder as the CSV file.",
+      "embed_top6": [
+        "app-09-venmo-requests-payments",
+        "app-01-auth-credentials",
+        "app-06-phone-contacts-roles",
+        "app-11-filesystem-mutations",
+        "app-10-filesystem-traversal",
+        "app-08-venmo-transactions-feed"
+      ]
+    },
+    {
+      "task_id": "2c544f9_1",
+      "scenario_id": "2c544f9",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "Send $250 on venmo to Catherine.",
+      "embed_top6": [
+        "app-08-venmo-transactions-feed",
+        "app-07-phone-messages-alarms",
+        "app-02-date-time-windows",
+        "app-09-venmo-requests-payments",
+        "app-04-spotify-reviews-ratings",
+        "app-06-phone-contacts-roles"
+      ]
+    },
+    {
+      "task_id": "2d9f728_1",
+      "scenario_id": "2d9f728",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "My roommates and I went for a dinner yesterday. I paid for the taxi back and forth (total $60) and Nancy paid for everyone's food (total $128). Both food and commute are supposed to be shared equally among all. Make necessary payment requests with a note \"For Taxi\", and a payment to Nancy with a note \"For Food\", on venmo.",
+      "embed_top6": [
+        "app-09-venmo-requests-payments",
+        "app-12-simplenote-parsing",
+        "app-08-venmo-transactions-feed",
+        "app-06-phone-contacts-roles",
+        "tpl-03-verify-no-collateral",
+        "app-02-date-time-windows"
+      ]
+    },
+    {
+      "task_id": "f323bae_1",
+      "scenario_id": "f323bae",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I maintain my habit tracking logs in Simple Note. Export it in \"~/downloads/habit_tracker.csv\" in my file system. Its first header column should be \"date\" and the rest should be correspond to the habits I track as per my logs. The rows for date column should be in yyyy-mm-dd format and the rest should be yes or no as per my logs. The rows should be sorted in ascending order of the date from top to bottom, and habit columns as per their order in logs.",
+      "embed_top6": [
+        "app-12-simplenote-parsing",
+        "app-01-auth-credentials",
+        "app-10-filesystem-traversal",
+        "app-02-date-time-windows",
+        "app-11-filesystem-mutations",
+        "app-08-venmo-transactions-feed"
+      ]
+    },
+    {
+      "task_id": "d18139b_1",
+      "scenario_id": "d18139b",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "Approve all venmo payment requests from my roommates from this calendar month.",
+      "embed_top6": [
+        "app-09-venmo-requests-payments",
+        "app-08-venmo-transactions-feed",
+        "app-06-phone-contacts-roles",
+        "app-01-auth-credentials",
+        "app-02-date-time-windows",
+        "app-03-spotify-collections"
+      ]
+    },
+    {
+      "task_id": "8ce6779_1",
+      "scenario_id": "8ce6779",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "At my job, we manage the tasks on todoist. But I am changing job soon, so for each task that is assigned to me and is incomplete yet, I have asked who can take it from me. See the discussion in comments and reassign based on it. Then, leave a comment there, \"Thank you <person_first_name>!\". Here <person_first_name> is the first name of the person who is reassigned the task. If no one has agreed to take the task, leave it as is.",
+      "embed_top6": [
+        "tpl-04-concise-completion",
+        "app-06-phone-contacts-roles",
+        "tpl-02-exhaustive-pagination",
+        "tpl-01-api-docs-first",
+        "app-04-spotify-reviews-ratings",
+        "app-01-auth-credentials"
+      ]
+    },
+    {
+      "task_id": "f861c32_1",
+      "scenario_id": "f861c32",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "Send $30 to each of my roommates via venmo with a note, \"For Drinks\". Refill venmo balance if you need to.",
+      "embed_top6": [
+        "app-08-venmo-transactions-feed",
+        "app-06-phone-contacts-roles",
+        "app-12-simplenote-parsing",
+        "app-01-auth-credentials",
+        "app-09-venmo-requests-payments",
+        "app-07-phone-messages-alarms"
+      ]
+    },
+    {
+      "task_id": "0a9d82a_1",
+      "scenario_id": "0a9d82a",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": true,
+      "instruction": "What is my longest practiced-good-posture habit streak, in number of days, as per my Simple Note habit tracking logs?",
+      "embed_top6": [
+        "app-12-simplenote-parsing",
+        "app-01-auth-credentials",
+        "tpl-04-concise-completion",
+        "tpl-02-exhaustive-pagination",
+        "app-06-phone-contacts-roles",
+        "app-08-venmo-transactions-feed"
+      ]
+    },
+    {
+      "task_id": "652485c_1",
+      "scenario_id": "652485c",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "Make a new public playlist from all my liked songs from my Spotify song, album and playlist libraries, and share its URL with my husband via phone text message.",
+      "embed_top6": [
+        "app-03-spotify-collections",
+        "app-05-spotify-playlists-artists",
+        "app-07-phone-messages-alarms",
+        "app-04-spotify-reviews-ratings",
+        "app-06-phone-contacts-roles",
+        "app-01-auth-credentials"
+      ]
+    },
+    {
+      "task_id": "042a9fc_1",
+      "scenario_id": "042a9fc",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "My roommates and I are preparing a playlist for a roadtrip together. I prepared the initial playlist on Spotify and shared it with them on phone messages. They have replied with suggested changes. Please update this playlist accordingly.",
+      "embed_top6": [
+        "app-05-spotify-playlists-artists",
+        "app-06-phone-contacts-roles",
+        "app-07-phone-messages-alarms",
+        "app-03-spotify-collections",
+        "app-04-spotify-reviews-ratings",
+        "app-01-auth-credentials"
+      ]
+    },
+    {
+      "task_id": "32616b5_1",
+      "scenario_id": "32616b5",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I went on a few trips each with some of my friends. My Simple Note has information on who owes whom what from each trip. I have already created Splitwise groups for the trips. Record the expenses accordingly in the respective groups.",
+      "embed_top6": [
+        "app-12-simplenote-parsing",
+        "app-09-venmo-requests-payments",
+        "app-04-spotify-reviews-ratings",
+        "app-01-auth-credentials",
+        "app-08-venmo-transactions-feed",
+        "tpl-03-verify-no-collateral"
+      ]
+    },
+    {
+      "task_id": "6f4b9a5_1",
+      "scenario_id": "6f4b9a5",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I keep a log of all my liked songs and respective artists in a note in simple_note. I want to add release month information for them as well. I have added it for the first few songs. Add it for the rest.",
+      "embed_top6": [
+        "app-12-simplenote-parsing",
+        "app-01-auth-credentials",
+        "app-03-spotify-collections",
+        "app-05-spotify-playlists-artists",
+        "app-06-phone-contacts-roles",
+        "tpl-01-api-docs-first"
+      ]
+    },
+    {
+      "task_id": "b9c5c9a_1",
+      "scenario_id": "b9c5c9a",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I have invited some of my friends to a reunion party via phone messages. I have made a CSV to track who is coming or not in \"~/documents/personal/\" in my file system. Please update RSVPs in it as per their latest replies.",
+      "embed_top6": [
+        "app-01-auth-credentials",
+        "app-07-phone-messages-alarms",
+        "app-06-phone-contacts-roles",
+        "app-10-filesystem-traversal",
+        "app-11-filesystem-mutations",
+        "app-12-simplenote-parsing"
+      ]
+    },
+    {
+      "task_id": "bde252e_1",
+      "scenario_id": "bde252e",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I maintain my work schedule in SimpleNote and track my tasks in Todoist. Every night, I delete the completed tasks from my \"Today's Goal\" project. Then, I move the maximum number of incomplete tasks from my Inbox to the \"Today's Goal\" project. The maximum here is assuming I work back-to-back as per my schedule and I find time for the left overs from the current day first. I am busy tonight, please do it for me. Note that the moved tasks must be identical to the original ones.",
+      "embed_top6": [
+        "tpl-03-verify-no-collateral",
+        "app-12-simplenote-parsing",
+        "app-07-phone-messages-alarms",
+        "tpl-04-concise-completion",
+        "app-01-auth-credentials",
+        "app-02-date-time-windows"
+      ]
+    },
+    {
+      "task_id": "9dabbc9_1",
+      "scenario_id": "9dabbc9",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "My roommate requested me to pay for my share of the housing bill this month on venmo today. But they forgot about the 5% rent increase starting this month. So reject that payment request and send them the corrected amount of money with a note, \"You forgot about the 5% increase!\".",
+      "embed_top6": [
+        "app-09-venmo-requests-payments",
+        "app-08-venmo-transactions-feed",
+        "app-02-date-time-windows",
+        "app-12-simplenote-parsing",
+        "app-06-phone-contacts-roles",
+        "app-01-auth-credentials"
+      ]
+    }
+  ],
+  "strong_l3_pool": [
+    {
+      "task_id": "3b8fb7a_1",
+      "scenario_id": "3b8fb7a",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I went on a trip with friends to Maui recently. I have maintained a note of money I owe to others and others owe me from the trip in simple note. Make private venmo payments or requests accordingly. In the payments/requests, add a note, \"For Maui trip\".",
+      "embed_top6": [
+        "app-09-venmo-requests-payments",
+        "app-12-simplenote-parsing",
+        "app-01-auth-credentials",
+        "app-08-venmo-transactions-feed",
+        "app-06-phone-contacts-roles",
+        "app-02-date-time-windows"
+      ]
+    },
+    {
+      "task_id": "0de03ea_1",
+      "scenario_id": "0de03ea",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I am going for a 15-minute drive without internet. Play an album from my Spotify library that already has enough downloaded songs for it, so I do not have to repeat.",
+      "embed_top6": [
+        "app-03-spotify-collections",
+        "app-04-spotify-reviews-ratings",
+        "app-09-venmo-requests-payments",
+        "app-05-spotify-playlists-artists",
+        "tpl-04-concise-completion",
+        "app-01-auth-credentials"
+      ]
+    },
+    {
+      "task_id": "9016950_1",
+      "scenario_id": "9016950",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I need my parents to have a venmo account. Last time I checked none had one. Make an account for whoever that does not have it yet, using their email address and A}2Gm4r as password. Then send them a phone text message, \"I have created a venmo account for you. Please activate it, you should have received an email for it. I've set your password to be A}2Gm4r. Change it soon too.\".",
+      "embed_top6": [
+        "app-01-auth-credentials",
+        "app-07-phone-messages-alarms",
+        "app-06-phone-contacts-roles",
+        "tpl-02-exhaustive-pagination",
+        "app-08-venmo-transactions-feed",
+        "app-09-venmo-requests-payments"
+      ]
+    },
+    {
+      "task_id": "6b6ca61_1",
+      "scenario_id": "6b6ca61",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I have a list of people I owe money to, including amounts and descriptions, in owe_list.csv. For each person, (1) If they have a Venmo account, send the money privately with the specified amount and description. (2) If not, create an individual (non-grouped) Splitwise expense with the same details so I remember to pay them later. For Splitwise expenses, attach the PDF receipt as well. They are in the same folder as the CSV file.",
+      "embed_top6": [
+        "app-09-venmo-requests-payments",
+        "app-01-auth-credentials",
+        "app-06-phone-contacts-roles",
+        "app-11-filesystem-mutations",
+        "app-10-filesystem-traversal",
+        "app-08-venmo-transactions-feed"
+      ]
+    },
+    {
+      "task_id": "2c544f9_1",
+      "scenario_id": "2c544f9",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "Send $250 on venmo to Catherine.",
+      "embed_top6": [
+        "app-08-venmo-transactions-feed",
+        "app-07-phone-messages-alarms",
+        "app-02-date-time-windows",
+        "app-09-venmo-requests-payments",
+        "app-04-spotify-reviews-ratings",
+        "app-06-phone-contacts-roles"
+      ]
+    },
+    {
+      "task_id": "2d9f728_1",
+      "scenario_id": "2d9f728",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "My roommates and I went for a dinner yesterday. I paid for the taxi back and forth (total $60) and Nancy paid for everyone's food (total $128). Both food and commute are supposed to be shared equally among all. Make necessary payment requests with a note \"For Taxi\", and a payment to Nancy with a note \"For Food\", on venmo.",
+      "embed_top6": [
+        "app-09-venmo-requests-payments",
+        "app-12-simplenote-parsing",
+        "app-08-venmo-transactions-feed",
+        "app-06-phone-contacts-roles",
+        "tpl-03-verify-no-collateral",
+        "app-02-date-time-windows"
+      ]
+    },
+    {
+      "task_id": "f323bae_1",
+      "scenario_id": "f323bae",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I maintain my habit tracking logs in Simple Note. Export it in \"~/downloads/habit_tracker.csv\" in my file system. Its first header column should be \"date\" and the rest should be correspond to the habits I track as per my logs. The rows for date column should be in yyyy-mm-dd format and the rest should be yes or no as per my logs. The rows should be sorted in ascending order of the date from top to bottom, and habit columns as per their order in logs.",
+      "embed_top6": [
+        "app-12-simplenote-parsing",
+        "app-01-auth-credentials",
+        "app-10-filesystem-traversal",
+        "app-02-date-time-windows",
+        "app-11-filesystem-mutations",
+        "app-08-venmo-transactions-feed"
+      ]
+    },
+    {
+      "task_id": "d18139b_1",
+      "scenario_id": "d18139b",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "Approve all venmo payment requests from my roommates from this calendar month.",
+      "embed_top6": [
+        "app-09-venmo-requests-payments",
+        "app-08-venmo-transactions-feed",
+        "app-06-phone-contacts-roles",
+        "app-01-auth-credentials",
+        "app-02-date-time-windows",
+        "app-03-spotify-collections"
+      ]
+    },
+    {
+      "task_id": "8ce6779_1",
+      "scenario_id": "8ce6779",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "At my job, we manage the tasks on todoist. But I am changing job soon, so for each task that is assigned to me and is incomplete yet, I have asked who can take it from me. See the discussion in comments and reassign based on it. Then, leave a comment there, \"Thank you <person_first_name>!\". Here <person_first_name> is the first name of the person who is reassigned the task. If no one has agreed to take the task, leave it as is.",
+      "embed_top6": [
+        "tpl-04-concise-completion",
+        "app-06-phone-contacts-roles",
+        "tpl-02-exhaustive-pagination",
+        "tpl-01-api-docs-first",
+        "app-04-spotify-reviews-ratings",
+        "app-01-auth-credentials"
+      ]
+    },
+    {
+      "task_id": "f861c32_1",
+      "scenario_id": "f861c32",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "Send $30 to each of my roommates via venmo with a note, \"For Drinks\". Refill venmo balance if you need to.",
+      "embed_top6": [
+        "app-08-venmo-transactions-feed",
+        "app-06-phone-contacts-roles",
+        "app-12-simplenote-parsing",
+        "app-01-auth-credentials",
+        "app-09-venmo-requests-payments",
+        "app-07-phone-messages-alarms"
+      ]
+    },
+    {
+      "task_id": "0a9d82a_1",
+      "scenario_id": "0a9d82a",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": true,
+      "instruction": "What is my longest practiced-good-posture habit streak, in number of days, as per my Simple Note habit tracking logs?",
+      "embed_top6": [
+        "app-12-simplenote-parsing",
+        "app-01-auth-credentials",
+        "tpl-04-concise-completion",
+        "tpl-02-exhaustive-pagination",
+        "app-06-phone-contacts-roles",
+        "app-08-venmo-transactions-feed"
+      ]
+    },
+    {
+      "task_id": "652485c_1",
+      "scenario_id": "652485c",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "Make a new public playlist from all my liked songs from my Spotify song, album and playlist libraries, and share its URL with my husband via phone text message.",
+      "embed_top6": [
+        "app-03-spotify-collections",
+        "app-05-spotify-playlists-artists",
+        "app-07-phone-messages-alarms",
+        "app-04-spotify-reviews-ratings",
+        "app-06-phone-contacts-roles",
+        "app-01-auth-credentials"
+      ]
+    },
+    {
+      "task_id": "042a9fc_1",
+      "scenario_id": "042a9fc",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "My roommates and I are preparing a playlist for a roadtrip together. I prepared the initial playlist on Spotify and shared it with them on phone messages. They have replied with suggested changes. Please update this playlist accordingly.",
+      "embed_top6": [
+        "app-05-spotify-playlists-artists",
+        "app-06-phone-contacts-roles",
+        "app-07-phone-messages-alarms",
+        "app-03-spotify-collections",
+        "app-04-spotify-reviews-ratings",
+        "app-01-auth-credentials"
+      ]
+    },
+    {
+      "task_id": "32616b5_1",
+      "scenario_id": "32616b5",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I went on a few trips each with some of my friends. My Simple Note has information on who owes whom what from each trip. I have already created Splitwise groups for the trips. Record the expenses accordingly in the respective groups.",
+      "embed_top6": [
+        "app-12-simplenote-parsing",
+        "app-09-venmo-requests-payments",
+        "app-04-spotify-reviews-ratings",
+        "app-01-auth-credentials",
+        "app-08-venmo-transactions-feed",
+        "tpl-03-verify-no-collateral"
+      ]
+    },
+    {
+      "task_id": "6f4b9a5_1",
+      "scenario_id": "6f4b9a5",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I keep a log of all my liked songs and respective artists in a note in simple_note. I want to add release month information for them as well. I have added it for the first few songs. Add it for the rest.",
+      "embed_top6": [
+        "app-12-simplenote-parsing",
+        "app-01-auth-credentials",
+        "app-03-spotify-collections",
+        "app-05-spotify-playlists-artists",
+        "app-06-phone-contacts-roles",
+        "tpl-01-api-docs-first"
+      ]
+    },
+    {
+      "task_id": "b9c5c9a_1",
+      "scenario_id": "b9c5c9a",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I have invited some of my friends to a reunion party via phone messages. I have made a CSV to track who is coming or not in \"~/documents/personal/\" in my file system. Please update RSVPs in it as per their latest replies.",
+      "embed_top6": [
+        "app-01-auth-credentials",
+        "app-07-phone-messages-alarms",
+        "app-06-phone-contacts-roles",
+        "app-10-filesystem-traversal",
+        "app-11-filesystem-mutations",
+        "app-12-simplenote-parsing"
+      ]
+    },
+    {
+      "task_id": "bde252e_1",
+      "scenario_id": "bde252e",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I maintain my work schedule in SimpleNote and track my tasks in Todoist. Every night, I delete the completed tasks from my \"Today's Goal\" project. Then, I move the maximum number of incomplete tasks from my Inbox to the \"Today's Goal\" project. The maximum here is assuming I work back-to-back as per my schedule and I find time for the left overs from the current day first. I am busy tonight, please do it for me. Note that the moved tasks must be identical to the original ones.",
+      "embed_top6": [
+        "tpl-03-verify-no-collateral",
+        "app-12-simplenote-parsing",
+        "app-07-phone-messages-alarms",
+        "tpl-04-concise-completion",
+        "app-01-auth-credentials",
+        "app-02-date-time-windows"
+      ]
+    },
+    {
+      "task_id": "9dabbc9_1",
+      "scenario_id": "9dabbc9",
+      "origin_split": "test_normal",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "My roommate requested me to pay for my share of the housing bill this month on venmo today. But they forgot about the 5% rent increase starting this month. So reject that payment request and send them the corrected amount of money with a note, \"You forgot about the 5% increase!\".",
+      "embed_top6": [
+        "app-09-venmo-requests-payments",
+        "app-08-venmo-transactions-feed",
+        "app-02-date-time-windows",
+        "app-12-simplenote-parsing",
+        "app-06-phone-contacts-roles",
+        "app-01-auth-credentials"
+      ]
+    },
+    {
+      "task_id": "a1d3dfd_1",
+      "scenario_id": "a1d3dfd",
+      "origin_split": "test_challenge",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "Backup a list of songs from all of my Spotify playlists into a CSV file and email it to my husband. It should have headers \"title\" and \"artists\", and the artist names should be separated by \"|\".",
+      "embed_top6": [
+        "app-05-spotify-playlists-artists",
+        "app-03-spotify-collections",
+        "app-01-auth-credentials",
+        "app-04-spotify-reviews-ratings",
+        "app-11-filesystem-mutations",
+        "app-06-phone-contacts-roles"
+      ]
+    },
+    {
+      "task_id": "a5b0084_1",
+      "scenario_id": "a5b0084",
+      "origin_split": "test_challenge",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I share my amazon prime account with my roommates. I am having trouble logging in. Change its password to Zlp9tir and share it with them via phone text message.",
+      "embed_top6": [
+        "app-07-phone-messages-alarms",
+        "app-01-auth-credentials",
+        "app-06-phone-contacts-roles",
+        "tpl-01-api-docs-first",
+        "app-12-simplenote-parsing",
+        "tpl-03-verify-no-collateral"
+      ]
+    },
+    {
+      "task_id": "ec437da_1",
+      "scenario_id": "ec437da",
+      "origin_split": "test_challenge",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "Buy one Apple Watch Series 7 on Amazon. I need to get it gift wrapped. But I am not sure whether to get it gift wrapped via Amazon directly, or buy some gift wrapper on Amazon separately, and wrap it myself. Do whatever is cheaper.",
+      "embed_top6": [
+        "tpl-02-exhaustive-pagination",
+        "app-04-spotify-reviews-ratings",
+        "app-01-auth-credentials",
+        "app-02-date-time-windows",
+        "tpl-04-concise-completion",
+        "app-07-phone-messages-alarms"
+      ]
+    },
+    {
+      "task_id": "a53a8fd_1",
+      "scenario_id": "a53a8fd",
+      "origin_split": "test_challenge",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "For my job search, I've drafted emails to all potential employers in the last 2 days. Attach resume.pdf from my file system to each of them. If it's already attached, update it as I just made some changes to it. Then send the emails.",
+      "embed_top6": [
+        "app-10-filesystem-traversal",
+        "app-07-phone-messages-alarms",
+        "app-01-auth-credentials",
+        "tpl-03-verify-no-collateral",
+        "app-06-phone-contacts-roles",
+        "app-11-filesystem-mutations"
+      ]
+    },
+    {
+      "task_id": "33e202d_1",
+      "scenario_id": "33e202d",
+      "origin_split": "test_challenge",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I have received job application emails for Sales Manager role over the last 2 weeks. I need you to do two things for my ongoing recruiting process. 1. Create a \"job_applications.csv\" file with the headers \"First Name\", \"Last Name\" and \"LinkedIn URL\" fields, the values of which should be extracted from the emails. Skip ones who did not provide their LinkedIn URLs in their emails. 2. Download their email attachments in \"attachments/<first_name>__<last_name>/\" directory. Replace <first_name> and <last_name> as per their names (lower cased), and use file names as per their attachment names in the email. The csv file and \"attachments/\" directory should be in \"~/documents/work/recruiting/\" directory in my file system.",
+      "embed_top6": [
+        "app-06-phone-contacts-roles",
+        "app-11-filesystem-mutations",
+        "app-10-filesystem-traversal",
+        "tpl-01-api-docs-first",
+        "app-01-auth-credentials",
+        "app-08-venmo-transactions-feed"
+      ]
+    },
+    {
+      "task_id": "7e1be84_1",
+      "scenario_id": "7e1be84",
+      "origin_split": "test_challenge",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "Buy me a food scale as David recommended in his phone message.",
+      "embed_top6": [
+        "app-07-phone-messages-alarms",
+        "app-01-auth-credentials",
+        "app-06-phone-contacts-roles",
+        "app-04-spotify-reviews-ratings",
+        "app-12-simplenote-parsing",
+        "tpl-03-verify-no-collateral"
+      ]
+    },
+    {
+      "task_id": "82d2e01_1",
+      "scenario_id": "82d2e01",
+      "origin_split": "test_challenge",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "Valerie booked a flight for me. They have sent me my part of the bill recently over email. Send them the owed amount on venmo with a description note, \"For the flight. Thank you!\".",
+      "embed_top6": [
+        "app-08-venmo-transactions-feed",
+        "app-09-venmo-requests-payments",
+        "app-01-auth-credentials",
+        "app-12-simplenote-parsing",
+        "app-06-phone-contacts-roles",
+        "app-07-phone-messages-alarms"
+      ]
+    },
+    {
+      "task_id": "143527e_1",
+      "scenario_id": "143527e",
+      "origin_split": "test_challenge",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "One of my friends has asked me for song recommendations over email. Reply them with a list of my liked songs that are in my Spotify song library. It should say \"Sure thing! Here are some of my favorite songs.\" and then a comma-separated list of song titles.",
+      "embed_top6": [
+        "app-03-spotify-collections",
+        "app-04-spotify-reviews-ratings",
+        "app-05-spotify-playlists-artists",
+        "app-01-auth-credentials",
+        "app-06-phone-contacts-roles",
+        "app-08-venmo-transactions-feed"
+      ]
+    },
+    {
+      "task_id": "69ba40f_1",
+      "scenario_id": "69ba40f",
+      "origin_split": "test_challenge",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "I just finished sending out my job applications to many potential employers. Please schedule a reply of \"A gentle reminder.\", to each of those emails, 48 hours after the respective emails were sent.",
+      "embed_top6": [
+        "app-08-venmo-transactions-feed",
+        "tpl-03-verify-no-collateral",
+        "app-07-phone-messages-alarms",
+        "app-09-venmo-requests-payments",
+        "app-02-date-time-windows",
+        "app-06-phone-contacts-roles"
+      ]
+    },
+    {
+      "task_id": "f86d850_1",
+      "scenario_id": "f86d850",
+      "origin_split": "test_challenge",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "Debra has requested me to buy \"Sullivans Ceramic Vase Set\" on amazon for them as their card is currently blocked. Place the order and forward the confirmation email containing the receipt to them, and make a venmo request to them for the total cost of the order, with a description note, \"For Amazon Order\".",
+      "embed_top6": [
+        "app-09-venmo-requests-payments",
+        "app-06-phone-contacts-roles",
+        "app-12-simplenote-parsing",
+        "tpl-04-concise-completion",
+        "app-01-auth-credentials",
+        "app-04-spotify-reviews-ratings"
+      ]
+    },
+    {
+      "task_id": "dc5c5c6_1",
+      "scenario_id": "dc5c5c6",
+      "origin_split": "test_challenge",
+      "difficulty": 3,
+      "is_qa": false,
+      "instruction": "Buy me the top-rated gaming console controller that's available now on amazon for each of my siblings, and have it delivered to their homes with gift wrapping. I want to give them identical gifts.",
+      "embed_top6": [
+        "app-02-date-time-windows",
+        "app-06-phone-contacts-roles",
+        "app-01-auth-credentials",
+        "app-04-spotify-reviews-ratings",
+        "app-08-venmo-transactions-feed",
+        "tpl-01-api-docs-first"
+      ]
+    },
+    {
+      "task_id": "b68eb83_1",
+      "scenario_id": "b68eb83",
+      "origin_split": "test_challenge",
+      "difficulty": 3,
+      "is_qa": true,
+      "instruction": "Kayla has emailed me pictures of all trips we had together over the years. Which trip location has the most pictures?",
+      "embed_top6": [
+        "app-04-spotify-reviews-ratings",
+        "app-09-venmo-requests-payments",
+        "app-02-date-time-windows",
+        "app-08-venmo-transactions-feed",
+        "app-03-spotify-collections",
+        "app-01-auth-credentials"
+      ]
+    }
+  ],
+  "reliability_task_ids": [
+    "23cf851_1",
+    "383cbac_1",
+    "396c5a2_1",
+    "3ab5b8b_1",
+    "4ec8de5_1",
+    "57c3486_1",
+    "0d8a4ee_1",
+    "37a8675_1",
+    "4fab96f_1",
+    "50e1ac9_1",
+    "6171bbc_1",
+    "6c2c621_1",
+    "530b157_1",
+    "986aa4e_1",
+    "90adc3f_1"
+  ],
+  "ladder_sizes": [
+    0,
+    4,
+    8,
+    12,
+    16
+  ],
+  "ladder_chains": [
+    {
+      "chain_id": 0,
+      "skill_order": [
+        "tpl-04-concise-completion",
+        "app-09-venmo-requests-payments",
+        "app-11-filesystem-mutations",
+        "app-01-auth-credentials",
+        "app-02-date-time-windows",
+        "tpl-01-api-docs-first",
+        "app-03-spotify-collections",
+        "app-12-simplenote-parsing",
+        "app-06-phone-contacts-roles",
+        "tpl-03-verify-no-collateral",
+        "app-07-phone-messages-alarms",
+        "app-05-spotify-playlists-artists",
+        "app-04-spotify-reviews-ratings",
+        "tpl-02-exhaustive-pagination",
+        "app-08-venmo-transactions-feed",
+        "app-10-filesystem-traversal"
+      ]
+    },
+    {
+      "chain_id": 1,
+      "skill_order": [
+        "app-11-filesystem-mutations",
+        "app-04-spotify-reviews-ratings",
+        "app-03-spotify-collections",
+        "tpl-02-exhaustive-pagination",
+        "app-02-date-time-windows",
+        "app-05-spotify-playlists-artists",
+        "tpl-03-verify-no-collateral",
+        "app-09-venmo-requests-payments",
+        "tpl-04-concise-completion",
+        "app-12-simplenote-parsing",
+        "app-10-filesystem-traversal",
+        "app-01-auth-credentials",
+        "app-08-venmo-transactions-feed",
+        "app-06-phone-contacts-roles",
+        "app-07-phone-messages-alarms",
+        "tpl-01-api-docs-first"
+      ]
+    },
+    {
+      "chain_id": 2,
+      "skill_order": [
+        "app-10-filesystem-traversal",
+        "tpl-01-api-docs-first",
+        "app-06-phone-contacts-roles",
+        "app-08-venmo-transactions-feed",
+        "app-03-spotify-collections",
+        "app-11-filesystem-mutations",
+        "app-09-venmo-requests-payments",
+        "tpl-02-exhaustive-pagination",
+        "tpl-03-verify-no-collateral",
+        "app-12-simplenote-parsing",
+        "app-02-date-time-windows",
+        "app-04-spotify-reviews-ratings",
+        "app-07-phone-messages-alarms",
+        "tpl-04-concise-completion",
+        "app-05-spotify-playlists-artists",
+        "app-01-auth-credentials"
+      ]
+    }
+  ],
+  "arm2_skill_ids": [
+    "tpl-01-api-docs-first",
+    "tpl-02-exhaustive-pagination",
+    "tpl-03-verify-no-collateral",
+    "tpl-04-concise-completion",
+    "app-01-auth-credentials",
+    "app-02-date-time-windows",
+    "app-03-spotify-collections",
+    "app-04-spotify-reviews-ratings",
+    "app-05-spotify-playlists-artists",
+    "app-06-phone-contacts-roles",
+    "app-07-phone-messages-alarms",
+    "app-08-venmo-transactions-feed",
+    "app-09-venmo-requests-payments",
+    "app-10-filesystem-traversal",
+    "app-11-filesystem-mutations",
+    "app-12-simplenote-parsing",
+    "null-01-snake-case",
+    "null-02-labeled-prints"
+  ],
+  "arm2_masks": [
+    [
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "arm2_max_abs_r": 0.1667,
+  "reliability_masks": [
+    [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      1,
+      0,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0
+    ]
+  ],
+  "reliability_max_abs_r": 0.5
+}

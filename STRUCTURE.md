@@ -7,24 +7,28 @@
 > **Everything here runs for a stranger, from a clean checkout, with zero API calls required.**
 
 This repository is the standalone public verification and reproduction package for the preprint
-*Task-Conditional Skill Attribution: Content Lift, Length Rulers, Saturation, and Noise
-Calibration Across Four Language Model Families* (Zenodo concept DOI
+*Task-Conditional Skill Attribution: Content Lift, Noise Calibration, On-Demand Collapse, and
+Live Causal Routing Across Single-Turn and Multi-Turn Agents* (Version 2; Zenodo concept DOI
 `10.5281/zenodo.25642555`).
 
 ## Layout (organized by claim)
 
 ```
-audit/           Claim 1 (Section 2): analytic & simulation audit of ASSAY (H, tau_retire, K vs M)
-                 audit.py + committed audit_RESULTS.txt
-panel/           Claims 1–3 (Sections 3–4): 4-model panel analysis from raw Phase 2 rollouts
+audit/           Section 2: analytic & simulation audit of ASSAY (H, tau_retire, K vs M)
+                 audit.py + run_sa07.py + committed audit_RESULTS.txt
+panel/           Study 1 (Section 3): OSS-Fuzz 4-model panel tables from 36,480 raw rollouts
                  panel.py + run_sa10.py + committed panel_RESULTS.txt
-churn_transfer/  Claim 4 (Section 5): task-level churn, concentration, L-CTRL mechanism, LOMO transfer
+churn_transfer/  Study 1 (Section 3.3): task-level churn, L-CTRL label shifts, LOMO transfer
                  churn_transfer.py + committed churn_transfer_RESULTS.txt
-data/            Locked substrates, chains, result JSONs, all 38,896 clean rollout records,
-                 and data/corpus/ (Apache-2.0 OSS-Fuzz corpus reconstruction script + manifest)
-figures/         Vector PDF + PNG figure generator (build_figures.py, build_hero.py) and outputs
-paper/           Self-contained LaTeX source and compiled PDF
-tests/           Stranger-runnable rollout integrity and golden-number tests
+multi_turn/      Study 2 (Section 4): AppWorld 6-model multi-turn study from 9,540 raw rollouts
+                 multi_turn.py + analyse_sa11.py + run_sa11.py + committed multi_turn_RESULTS.txt
+data/            Locked substrates, skill libraries, result JSONs, all 48,436 clean rollout
+                 records (38,896 OSS-Fuzz + 9,540 AppWorld), train scenario list, and
+                 data/corpus/ (Apache-2.0 OSS-Fuzz reconstruction script + manifest)
+figures/         Vector PDF + PNG figure generators (build_figures.py, build_hero.py) and
+                 all 6 paper figures + 01_hero.png
+paper/           Self-contained LaTeX source and compiled v2 PDF (17 pages)
+tests/           Stranger-runnable rollout integrity, negative-control, and golden-number tests
 ```
 
 Every claim directory pairs its executable Python script with its committed `*_RESULTS.txt`

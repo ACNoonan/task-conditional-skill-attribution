@@ -112,3 +112,63 @@ def test_citation_cff_has_doi_and_repo():
     assert "10.5281/zenodo.25642556" in cff
     assert "10.5281/zenodo.25642555" in cff
     assert "https://github.com/ACNoonan/task-conditional-skill-attribution" in cff
+
+
+def test_sa11_rollout_counts_zero_errors_and_preconditions():
+    expected = {
+        "rollouts_sa11_p1.jsonl": 2760,
+        "rollouts_sa11_p2.jsonl": 3360,
+        "rollouts_sa11_p3.jsonl": 2880,
+        "rollouts_sa11_p3b.jsonl": 540,
+    }
+    total = 0
+    for fname, count in expected.items():
+        lines = (DATA / fname).read_text().splitlines()
+        assert len(lines) == count, f"{fname} expected {count}, got {len(lines)}"
+        for raw in lines:
+            rec = json.loads(raw)
+            assert rec.get("ok") is True, f"non-ok record in {fname}"
+            assert "error" not in rec, f"error record in {fname}"
+        total += len(lines)
+    assert total == 9540
+
+    res11 = json.loads((DATA / "result_sa11.json").read_text())
+    assert res11["total_episodes"] == 9540
+    assert res11["preconditions_passed"] == 8
+    assert res11["preconditions_total"] == 8
+    for p in res11["preconditions"]:
+        assert p["passed"] is True, f"SA-11 precondition {p['id']} failed"
+
+
+def test_sa11_golden_headline_numbers():
+    res11 = json.loads((DATA / "result_sa11.json").read_text())
+
+    # Phase 2: E2p matches E4 within 1.01-1.02x while E1 over-subtracts 1.36-1.44x and pins ICC=1.0
+    for slug in SLUGS:
+        p2 = res11["phase2"]["by_model"][slug]
+        assert 1.35 <= p2["noise_models"]["E1_eq2_bound"]["ratio_to_E4"] <= 1.45
+        assert 1.00 <= p2["noise_models"]["E2p_plugin"]["ratio_to_E4"] <= 1.02
+        assert p2["icc_all"]["E1"]["icc"] == 1.0
+        assert p2["by_stratum"]["procedural"]["z"] >= 2.90
+
+    # Phase 3: live 8-arm held-out tournament (45 unseen test_normal scenarios)
+    pooled = res11["phase3"]["panel_pooled"]
+    assert round(pooled["arm_tgc"]["CAUSAL_SELF_6"] * 100, 1) == 51.4
+    assert round(pooled["arm_tgc"]["FULL_16"] * 100, 1) == 50.3
+    assert round(pooled["arm_tgc"]["EMBED_ROUTED_6"] * 100, 1) == 31.9
+    assert round(pooled["arm_tgc"]["ONDEMAND_16"] * 100, 1) == 26.9
+    assert round(pooled["CAUSAL_SELF_6_minus_EMBED_ROUTED_6"]["mean"] * 100, 2) == 19.44
+    assert round(pooled["CAUSAL_SELF_6_minus_ONDEMAND_16"]["mean"] * 100, 2) == 24.44
+
+    # Gemma 4 R1 win over Full-16 (+18.89 pp) and sign-flipped Qwen4 Proxy (+21.11 pp)
+    g4 = res11["phase3"]["by_model"]["gemma4"]
+    assert g4["routing_gate"] == "R1-CAUSAL-BEATS-ALL"
+    assert round(g4["contrasts"]["CAUSAL_SELF_6_minus_FULL_16"]["boot"]["mean"] * 100, 2) == 18.89
+    assert round(g4["contrasts"]["CAUSAL_PROXY_6_minus_CAUSAL_SELF_6"]["boot"]["mean"] * 100, 2) == -21.11
+
+    # Phase 3b: frontier dual-mode on-demand contrast (Terra collapse vs Sonnet parity)
+    terra = res11["phase3b"]["by_model"]["gpt61terra"]
+    sonnet = res11["phase3b"]["by_model"]["sonnet56"]
+    assert round(terra["overall_30"]["ONDEMAND_16"]["tgc"] * 100, 1) == 48.3
+    assert round(terra["contrasts_overall_30"]["ONDEMAND_16_minus_FULL_16"]["mean"] * 100, 2) == -23.33
+    assert round(sonnet["overall_30"]["ONDEMAND_16"]["tgc"] * 100, 1) == 90.0

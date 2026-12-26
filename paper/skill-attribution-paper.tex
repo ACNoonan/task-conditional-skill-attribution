@@ -1,4 +1,4 @@
-% Task-Conditional Skill Attribution --- Zenodo Preprint
+% Task-Conditional Skill Attribution (v2) --- Zenodo Preprint
 %
 % Self-contained LaTeX source with embedded bibliography and vector PDF figures
 % generated from committed rollout caches by paper/build_figures.py.
@@ -32,64 +32,62 @@
 \newcommand{\Dlen}{\Delta_{\mathrm{len}}}
 
 \title{Task-Conditional Skill Attribution:\\[3pt]
-\large Content Lift, Length Rulers, Saturation, and Noise Calibration Across Four Language Model Families}
+\large Content Lift, Noise Calibration, On-Demand Collapse, and Live Causal Routing\\
+Across Single-Turn and Multi-Turn Agents}
 \author{Adam Noonan\thanks{Independent researcher. ORCID
 \href{https://orcid.org/0009-0000-7506-6395}{0009-0000-7506-6395}.
-Code, pre-registrations, and raw rollout caches:
-\href{https://github.com/ACNoonan/task-conditional-skill-attribution}{github.com/ACNoonan/task-conditional-skill-attribution}.}}
-\date{25 December 2026}
+Public verification package, pre-registrations, and all 48,436 clean rollout records:
+\href{https://github.com/ACNoonan/task-conditional-skill-attribution}{github.com/ACNoonan/task-conditional-skill-attribution}.
+Zenodo concept DOI: \href{https://doi.org/10.5281/zenodo.25642555}{10.5281/zenodo.25642555}.}}
+\date{26 December 2026 (Version 2)}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
 \noindent
-Language agents increasingly accumulate libraries of natural-language ``skills'' (reusable diagnostic rules and procedures injected into prompts), yet recent evaluations disagree on whether these libraries help, how they scale with size, and how to measure individual skill value.
-We audit masking-based attribution diagnostics analytically and run a pre-registered four-family evaluation spanning 36,480 controlled Phase~2 rollouts (plus 2,416 discarded screening rollouts, zero failed calls) across Anthropic \texttt{claude-haiku-5.5}, OpenAI \texttt{gpt-6-luna}, Qwen \texttt{qwen4-35b-a3b}, and Google \texttt{gemma-4-31b-it} on 80 unseen OSS-Fuzz failing build logs with 26 real diagnostic skills.
-All 28 pre-registered preconditions pass (7/7 per model).
-First, real skill content beats 26 token-matched irrelevant troubleshooting skills by $+21.9$ to $+30.9$ percentage points across all four families (panel mean $\Dadj = +28.41$~pp, 95\% CI $[+21.03, +35.94]$).
-The irrelevant length ruler also separates model-specific prompt-formatting drift ($+6.88$~pp $[+0.50, +13.63]$ on Haiku~5.5 vs.\ $-4.88$~pp $[-10.38, +0.38]$ on Gemma~4; paired contrast $+11.75$~pp $[+2.38, +21.62]$).
-Second, library scaling saturates: three of four models are strictly concave on both proportion and logit scales (panel $c_{\mathrm{prop}} = -0.233$ $[-0.333, -0.137]$, $c_{\mathrm{logit}} = -1.350$ $[-1.843, -0.893]$), one is linear, and none is superadditive.
-Third, ASSAY's worst-case $\Var \le 1/4$ masking-noise bound over-subtracts variance by $2.04\times$ to $3.75\times$ on all four models; untruncated interaction variance turns negative and estimated $\ICC$ pins at $1.0000$ everywhere.
-Replacing $1/4$ with $\frac{1}{M}\sum_i \hat p_i(1-\hat p_i)$ in the free per-task plug-in $E_{2p}$ matches Monte Carlo null calibration ($E_4$) to $1.00\times$--$1.01\times$ and recovers calibrated $\ICC \in [0.029, 0.117]$.
-Fourth, $88$--$97\%$ of real skill signal is task-conditional: skills near zero global mean hide cross-family reproducible help/hurt flips (e.g.\ $+52.1$~pp on target logs vs.\ down to $-21.9$~pp across eight others, cross-model $r = 0.57$), and skill effects transfer across independent labs ($r = 0.46$--$0.79$ on skill means; $r = 0.36$--$0.57$ across all 2,080 skill$\times$task cells).
-All empirical claims apply to single-turn, in-context diagnostic classification under a fixed prompt harness; multi-turn trajectories and live routed rollouts remain open work.
+Language agents increasingly rely on libraries of reusable natural-language ``skills'' injected into prompts or loaded on demand, yet evaluations disagree on whether skills help, how they scale, how to measure per-skill value, and how to route skills at test time.
+We audit masking-based attribution analytically and execute two pre-registered multi-family studies totaling 48,436 clean rollouts (zero API errors, 36/36 preconditions passed) across six models from four labs and two capability tiers: Anthropic (\texttt{claude-haiku-5.5}, \texttt{claude-sonnet-5.6}), OpenAI (\texttt{gpt-6-luna}, \texttt{gpt-6.1-terra}), Qwen (\texttt{qwen4-35b-a3b}), and Google (\texttt{gemma-4-31b-it}).
+Study~1 tests single-turn OSS-Fuzz build-log classification (36,480 Phase~2 plus 2,416 discarded screening rollouts; 80 unseen logs, 26 diagnostic skills).
+Study~2 tests multi-turn interactive Python-REPL coding on AppWorld (9,540 trajectories across 87 independent scenarios spanning three evaluation pools, 16 \texttt{train}-induced skills, and 6 models including 30 hard L3 and out-of-distribution \texttt{test\_challenge} scenarios).
+First, real skill content beats token-matched irrelevant skill rulers (\texttt{L-CTRL}) on 4/4 core models in Study~1 ($+21.9$ to $+30.9$~pp, panel $+28.41$~pp $[+21.03, +35.94]$) and in Study~2 Phase~1 ($+18.9$ to $+64.4$~pp, pooled $+35.0$~pp, and cuts cost per solved task $2.6\times$--$5.5\times$; held-out Phase~3 panel $+25.83$~pp $[+19.44, +32.22]$, 3/4 models excluding zero), while \texttt{L-CTRL} exposes opposite-signed abstention drift ($+11.75$~pp $[+2.38, +21.62]$ between Haiku~5.5 and Gemma~4).
+Second, library scaling saturates in single-turn prompts (3/4 strictly concave, panel $c_{\mathrm{prop}} = -0.233$ $[-0.333, -0.137]$) and climbs linearly in multi-turn coding (4/4 additive), whereas on-demand progressive disclosure (\texttt{load\_skill}) collapses on 4 of 6 models via two distinct mechanisms: mid-tier abandonment (Haiku~5.5 $-12.2$~pp below bare in Phase~1 and $-17.8$~pp in Phase~3; Qwen4; Gemma~4) and frontier tool-call disruption (GPT-6.1~Terra falls $-23.3$~pp $[-36.7, -11.7]$ below full injection despite loading $6.77/16$ skills, while Claude Sonnet~5.6 reaches $90.0\%$).
+Third, ASSAY's worst-case $\Var \le 1/4$ noise bound over-subtracts masking variance by $1.36\times$--$3.75\times$ on all 8/8 masking runs and pins estimated $\ICC = 1.0000$ everywhere; replacing $1/4$ with $\frac{1}{M}\sum_i \hat p_i(1-\hat p_i)$ inside the free per-task plug-in $E_{2p}$ matches Monte Carlo null calibration ($E_4$) to $0.997\times$--$1.014\times$ on 8/8 runs and reveals a structural inversion from single-turn domain-specific dominance ($\ICC \in [0.029, 0.117]$, procedural null) to multi-turn procedural dominance ($\ICC \in [0.385, 1.000]$, procedural $z = +2.95$ to $+6.62$).
+Fourth, on 45 unseen AppWorld \texttt{test\_normal} scenarios, live calibrated causal routing (\texttt{CAUSAL\_SELF\_6}, $51.4\%$) ties full 16-skill injection ($50.3\%$, $+1.11$~pp $[-4.72, +7.22]$) while beating zero-shot TF-IDF embedding routing ($31.9\%$) by $+19.44$~pp $[+12.22, +26.67]$ and on-demand loading ($26.9\%$) by $+24.44$~pp $[+19.44, +29.44]$, because lexical retrieval selects app-noun matches and drops high-leverage procedural workflows.
+Fifth, cross-family skill transfer succeeds when skill signs align ($r = 0.46$--$0.79$ single-turn; multi-turn $r = 0.74$--$0.76$ between Qwen4 and GPT-6~Luna or Haiku~5.5, $r = 0.40$ between GPT-6~Luna and Haiku~5.5), yet fails live when a target family sign-flips: on Gemma~4, \texttt{app-01-auth-credentials} flips from $+0.183$ (Qwen4) to $-0.097$, so self-calibrated routing ($48.9\%$) beats both full injection ($30.0\%$, $+18.89$~pp $[+6.67, +31.11]$) and Qwen4 proxy routing ($27.8\%$, $+21.11$~pp $[+7.78, +34.44]$, $p = 0.0034$).
 \end{abstract}
 
-\section{Introduction}
+\section{Introduction}\label{sec:intro}
 
-Teams building language-model agents increasingly store operational knowledge in editable text libraries (repository context files or modular diagnostic notes) rather than model weights.
-Empirical evaluations pull in opposite directions.
-\citet{huang2026skills} ablated four LLM-generated data-science skills across 7,560 runs and found no aggregate benefit over bare prompting; in a supplemental 1,512-run token-matched control, irrelevant text produced a non-significant $-1.4$~pp point estimate (95\% CI $[-3.4, +0.6]$, $p = 0.311$).
-\citet{khatri2026context} tested three context-injection strategies (\texttt{NONE}, monolithic \texttt{ALWAYS ON}, and \texttt{SELECTIVE}) across three repositories (17 tasks, 288 runs) on Claude Code and Codex, finding that task-level variance dominates repeated runs while borderline task difficulty shifts substantially across model families ($\rho = 0.75$).
-Evaluating 31 public WebDev skills across four models with a byte-length-matched ($\pm 5\%$) irrelevant-skill control, \citet{yang2026signal} reported small negative average effects ($-1.3$ to $-4.2$~pp), uniformly negative or null length effects ($-3.5$ to $-0.2$~pp), and near-zero cross-model pair correlation ($|r| \le 0.12$).
-\citet{cheng2026utility} likewise showed across nine model--harness configurations on 87 SkillsBench tasks that skill gains depend strongly on the agent harness and flip sign across configurations on $36.78\%$ of tasks (unadjusted for 3-run noise), while \citet{tank2026regression} decomposed whole-library effects into paired gains and regressions (553 gains offset by 324 regressions across single-seed runs) and flagged passive ``skill-description osmosis'' from uninvoked headers.
+Teams building language-model agents increasingly store operational knowledge in editable text libraries (repository context files, diagnostic playbooks, or modular tool-use rules) rather than model weights.
+Recent empirical evaluations report sharply divergent outcomes.
+\citet{huang2026skills} ablated four LLM-generated data-science skills across 7,560 runs and found no aggregate benefit over bare prompting, with a 1,512-run token-matched irrelevant control yielding $-1.4$~pp (95\% CI $[-3.4, +0.6]$, $p = 0.311$).
+\citet{khatri2026context} compared \texttt{NONE}, monolithic \texttt{ALWAYS ON}, and \texttt{SELECTIVE} context injection on three repositories (17 tasks, 288 runs); task variance dominated repeated runs, and borderline task difficulty shifted across model families ($\rho = 0.75$).
+Evaluating 31 public WebDev skills with a $\pm 5\%$ byte-matched irrelevant control, \citet{yang2026signal} reported small negative average effects ($-1.3$ to $-4.2$~pp), null or negative length effects ($-3.5$ to $-0.2$~pp), and near-zero cross-model correlation ($|r| \le 0.12$).
+\citet{cheng2026utility} found strong harness sensitivity and $36.78\%$ uncalibrated cross-configuration sign flips on 87 SkillsBench tasks; \citet{tank2026regression} decomposed whole-library runs into paired gains and regressions (553 gains offset by 324 regressions) and noted passive ``skill-description osmosis''; \citet{thangarajah2026when} evaluated three popular coding skill libraries across 54 open-weight settings, found statistically significant resolution gains in only 9/54 settings, and identified usage-instruction and execution-effort confounds alongside small-model workflow abandonment; and \citet{lan2026transfer} showed that unmodified skills hurt weak agents in 6/8 cells while helping strong agents in 6/6 cells.
 
-A second line of work studies how skill libraries scale and how to attribute credit to individual skills or internal skill components.
-In the on-demand routing regime (where agents select one skill from a list of metadata descriptions), \citet{chen2026scaling} and \citet{song2026shadowing} showed that adding distractor skills causes monotonic routing and pass-rate decay (logarithmic decay $a - b\ln N$ over $N \le 500$ skills; up to $-21$~pp at $|S| = 202$), distinct from stacking relevant full-body skills directly in context.
-For attributing credit to individual skills, \citet{tang2026msce} govern skill promotion via observational co-evolution logs, whereas \citet{wang2026assay} proposed randomized Bernoulli masking (ASSAY) to estimate each skill's marginal contribution $C_{j,i}$ and introduced threshold rules to split ($\tau_{\mathrm{split}} = 0.40$) or retire ($\tau_{\mathrm{retire}} = 0.10$) individual skills.
-Concurrent attribution and lifecycle studies tackle complementary regimes: \citet{wang2026beyondgain} critiqued single-skill gain-based retirement for conflating internalized and uncovered skills; \citet{zhang2026pawl} proposed online single-skill withholding with anytime-valid bounds (PAWL); \citet{li2026skillsv} (SkillSV), \citet{liu2026skillshapley} (SkillShapley), and \citet{mao2026sacd} (SACD) attribute internal units or chunks inside a single skill document (with SkillSV proposing length-neutral padding on one model under an untested placeholder-neutrality assumption, and SACD requiring environment-specific behavior interventions); and \citet{hu2026backtrace} warned that aggregate or self-reported attribution misses net-zero churn when a skill helps on some instances and hurts on others.
+A parallel literature studies library scaling, progressive disclosure, and per-skill causal attribution.
+In the on-demand routing regime, where an agent selects skills from metadata headers, \citet{chen2026scaling} and \citet{song2026shadowing} documented monotonic routing and pass-rate decay as distractor libraries grow ($a - b\ln N$ for $N \le 500$; up to $-21$~pp at $|S| = 202$) alongside model-specific abandonment on smaller models.
+For attributing credit to individual skills, \citet{tang2026msce} rely on observational co-evolution logs, whereas \citet{wang2026assay} (ASSAY) introduced randomized Bernoulli masking on AppWorld \citep{trivedi2024appworld} to estimate each skill's marginal contribution $C_{j,i}$, threshold rules to split ($\tau_{\mathrm{split}} = 0.40$) or retire ($\tau_{\mathrm{retire}} = 0.10$) skills, and kNN causal routing.
+Complementary lifecycle studies examine single-skill internalization \citep{wang2026beyondgain}, online single-skill withholding with anytime-valid bounds \citep{zhang2026pawl}, intra-skill chunk attribution under assumed length-neutral padding \citep{li2026skillsv,liu2026skillshapley,mao2026sacd}, and counterfactual churn detection \citep{hu2026backtrace}.
 
-Our central thesis is that \textbf{agent skills are task-conditional causal interventions, so measurement, curation, and deployment all break when averaged across tasks.}
-Averaging across tasks inflates noise bounds into degenerate intraclass correlations, cancels real positive and negative effects inside global skill rankings, and hides diminishing returns alongside model-specific prompt-length drift.
-
-Section~\ref{sec:audit} audits masking-based attribution analytically and in simulation.
-It demonstrates why row-range heterogeneity ($H \ge 0.40$) saturates near $100\%$ across the entire $\ICC \in [0, 1]$ signal grid, why worst-case and pooled noise bounds over-subtract by $2\times$--$4\times$, and how a free one-line per-task variance plug-in ($E_{2p}$) removes that bias.
-Sections~\ref{sec:design}--\ref{sec:churn} report a pre-registered four-family evaluation on 80 unseen OSS-Fuzz failing build logs \citep{nourry2025fuzzing} with 26 real diagnostic skills, token-matched irrelevant controls, nested library-size ladders, and low-coherence balanced masking matrices ($36,480$ Phase~2 rollouts across four labs, total API cost $\$8.25$).
+Our thesis is that \textbf{agent skills are task- and model-conditional causal interventions, so measurement, progressive disclosure, and retrieval-based routing fail when they average across tasks or equate surface relevance with causal value.}
+This paper develops that thesis in three stages: an analytic and simulation audit of masking attribution (Section~\ref{sec:audit}), a pre-registered four-family single-turn classification study on OSS-Fuzz (Study~1, Section~\ref{sec:study1}, 38,896 rollouts), and a pre-registered six-model multi-turn interactive coding study on AppWorld (Study~2, Section~\ref{sec:study2}, 9,540 trajectories) that closes the single-turn and offline-routing limitations of Version~1.
 
 \paragraph{Contributions.}
 \begin{enumerate}\itemsep2pt
-\item \textbf{Diagnostic audit and free calibration fix.} Extending \citet{wang2026assay}'s own null-FPR finding (Appendix~K.1, Table~9), we show that $H \ge 0.40$ flags $99.97\%$--$99.98\%$ of skills across the entire $\ICC \in [0, 1]$ signal grid (including pure task-invariance $\ICC = 1.0$), and that ASSAY's Eq.~2 noise bound over-subtracts masking variance by $2.04\times$--$3.75\times$ on real benchmarks so $\widehat{\ICC}$ clips at $1.0000$. The free per-task plug-in $E_{2p}$ matches design-calibrated Monte Carlo null simulation ($E_4$) to $1.00\times$--$1.01\times$ on all four models.
-\item \textbf{Library-scale length rulers and cross-family abstention divergence.} Building on single-skill length controls \citep{huang2026skills,yang2026signal}, our token-matched 26-skill irrelevant ruler isolates $+21.9$ to $+30.9$~pp of pure content lift across Anthropic, OpenAI, Qwen, and Google models while falsifying placeholder neutrality \citep{li2026skillsv} via a $+11.8$~pp cross-family divergence in abstention shifts between Haiku~5.5 and Gemma~4.
-\item \textbf{In-context saturation over superadditivity.} Nested permutation prefix ladders ($s \in \{0, 6, 13, 20, 26\}$) show concave saturation on three of four models and linearity on the fourth. That result contrasts with distractor-routing decay \citep{chen2026scaling,song2026shadowing}, refutes superadditive compounding, and identifies a mid-curve tangent-extrapolation artifact that mimics superadditivity when intermediate ladder rungs are omitted.
-\item \textbf{Cross-family churn and transfer.} Individual skills exhibit large task-conditional variance (calibrated $\ICC = 0.029$--$0.117$) and hidden help/hurt churn around zero global mean, yet both skill means ($r = 0.46$--$0.79$) and individual $(j,i)$ cell effects ($r = 0.36$--$0.57$) transfer across independent model families, reconciling earlier null-transfer findings on noisy single-project deltas \citep{yang2026signal}.
+\item \textbf{Diagnostic audit and free variance calibration ($E_{2p}$).} Extending \citet{wang2026assay}'s null-FPR note (Appendix~K.1), we prove that $H \ge 0.40$ flags $99.97\%$--$99.98\%$ of skills across the entire $\ICC \in [0, 1]$ signal grid, and show empirically across 8/8 masking runs (four models $\times$ two benchmarks) that ASSAY's $\Var \le 1/4$ bound over-subtracts masking noise by $1.36\times$--$3.75\times$ and pins $\widehat{\ICC} = 1.0000$. The free per-task plug-in $E_{2p}$ matches Monte Carlo null calibration ($E_4$) to $0.997\times$--$1.014\times$ on every run.
+\item \textbf{Library-scale length rulers across two regimes.} Token-matched irrelevant skill controls (\texttt{L-CTRL}) establish $+21.9$ to $+30.9$~pp pure content lift in single-turn classification and $+18.9$ to $+64.4$~pp on AppWorld Phase~1 ($2.6\times$--$5.5\times$ lower cost per solve; Phase~3 held-out panel $+25.83$~pp). A $+11.75$~pp cross-family abstention divergence between Haiku~5.5 and Gemma~4 also falsifies placeholder neutrality \citep{li2026skillsv}.
+\item \textbf{Single-turn saturation vs.\ multi-turn procedural inversion.} Single-turn diagnostic libraries saturate concavely (3/4 models) with domain-specific rules carrying the lift ($\ICC = 0.029$--$0.117$, procedural null). Multi-turn coding libraries scale linearly (4/4 additive) and invert structurally: four general procedural workflow rules (\texttt{tpl-01..04}) dominate on 4/4 models ($z = +2.95$ to $+6.62$) and raise calibrated $\ICC$ to $0.385$--$1.000$.
+\item \textbf{Dual-mode on-demand collapse across capability tiers.} Progressive disclosure via \texttt{load\_skill} collapses on 4 of 6 AppWorld models through two separate failure modes: mid-tier abandonment (Phase~3 Haiku~5.5 $25.6\%$ vs.\ $73.3\%$ full and $43.3\%$ bare; Qwen4; Gemma~4) and frontier tool-call disruption (GPT-6.1~Terra loads $6.77/16$ skills yet falls $-23.3$~pp below full injection and $-31.7$~pp below bare, which doubles cost per solve), whereas GPT-6~Luna and Claude Sonnet~5.6 match full injection.
+\item \textbf{Live held-out causal routing and the sign-flip boundary of proxy transfer.} On 45 unseen AppWorld scenarios, calibrated causal routing (\texttt{CAUSAL\_SELF\_6}, $51.4\%$) beats lexical TF-IDF routing ($31.9\%$) by $+19.44$~pp and on-demand loading ($26.9\%$) by $+24.44$~pp. Cross-family proxy routing from ultra-cheap Qwen4 transfers when signs align (GPT-6~Luna, Haiku~5.5), yet loses $-21.11$~pp ($p = 0.0034$) on Gemma~4, where \texttt{app-01-auth-credentials} flips sign from $+0.183$ to $-0.097$ and self-calibrated routing beats full injection by $+18.89$~pp.
 \end{enumerate}
 
 \section{Analytic and simulation audit of skill attribution}\label{sec:audit}
 
 \subsection{Estimand and two-way variance decomposition}
 
-Consider a library of $L$ skills evaluated over $M$ tasks under $K$ binary inclusion masks $X \in \{0, 1\}^{K \times L}$ with inclusion fraction $f \in (0, 1)$ ($f = 0.5$ in our experiments, so each skill is present in $K_+$ masks and absent in $K_- = K - K_+$ masks).
+Consider a library of $L$ skills evaluated over $M$ tasks under $K$ binary inclusion masks $X \in \{0, 1\}^{K \times L}$ with inclusion fraction $f \in (0, 1)$ ($f = 0.5$ throughout both studies, so each skill is present in $K_+$ masks and absent in $K_- = K - K_+$ masks).
 Let $Y_{m,i} \in \{0, 1\}$ denote binary task success on mask $m$ and task $i$.
 Following \citet{wang2026assay}, the empirical marginal causal contribution of skill $j$ on task $i$ is
 \begin{equation}\label{eq:cij}
@@ -118,12 +116,12 @@ Any upward bias in $\sigma_\varepsilon^2$ drives $\mathrm{MS}_{\mathrm{res}} - \
 
 \citet{wang2026assay} measure causal heterogeneity via the row range $H(s_j) = \max_i C_{j,i} - \min_i C_{j,i}$ with threshold $\tau_{\mathrm{split}} = 0.40$, and retire skills whose absolute row mean falls below $\tau_{\mathrm{retire}} = 0.10$ ($|\bar C(j)| < \tau_{\mathrm{retire}}$).
 At their published budget ($K = 12$ masks, $f = 0.4$, $M = 15$ tasks), Eq.~2 of \citet{wang2026assay} yields per-cell standard error $\sigma_\varepsilon = \sqrt{\frac{1}{4}\left(\frac{1}{Kf} + \frac{1}{K(1-f)}\right)} = 0.2946$ (matching all four rows of their Table~9 within $0.0046$).
-In Appendix~K.1 (Table~9), \citet{wang2026assay} themselves note that $H \ge 0.40$ carries an approximately $100\%$ null false-positive rate at $K = 12$ and cannot separate heterogeneity from noise at the single-skill level.
+In Appendix~K.1 (Table~9), \citet{wang2026assay} note that $H \ge 0.40$ carries an approximately $100\%$ null false-positive rate at $K = 12$.
 
-Simulating 2,000 libraries of $L = 103$ skills with total signal $\sigma_\alpha^2 + \sigma_\gamma^2 = 0.10^2$ across the signal grid $\ICC \in \{0.00, 0.25, 0.50, 0.75, 1.00\}$ extends that finding in three ways:
+Simulating 2,000 libraries of $L = 103$ skills with total signal $\sigma_\alpha^2 + \sigma_\gamma^2 = 0.10^2$ across $\ICC \in \{0.00, 0.25, 0.50, 0.75, 1.00\}$ extends that finding in three ways:
 \begin{itemize}\itemsep2pt
-\item \textbf{$H \ge 0.40$ is blind across the entire $\ICC$ grid.} The fraction of skills flagged heterogeneous is $0.9998$ at $\ICC = 0.00$, $0.9998$ at $0.25$, $0.9998$ at $0.50$, $0.9998$ at $0.75$, and $0.9997$ at $\ICC = 1.00$. Even when $\sigma_\gamma = 0$ and $\sigma_\beta = 0$, masking noise alone produces $\Ex[H] = 1.0068$ ($99.97\%$ flagged) because $\alpha_j$ cancels out of $\max_i C_{j,i} - \min_i C_{j,i}$ while the range of 15 noisy normals scales as $d_2(15)\sqrt{\sigma_\gamma^2 + \sigma_\varepsilon^2}$.
-\item \textbf{$|\bar C(j)| < \tau_{\mathrm{retire}}$ discards helpful skills.} At $\sigma_\varepsilon = 0.29$ and $M = 15$, the row-mean standard error is $0.29/\sqrt{15} = 0.0749$. That puts $\tau_{\mathrm{retire}} = 0.10$ at $1.34$~SE, so a skill with true effect $0.15$ (50\% above the bar) is erroneously retired $25.2\%$ of the time. This statistical variance problem is orthogonal to \citet{wang2026beyondgain}'s single-skill semantic critique that $|\bar C(j)| < 0.10$ also conflates internalized $(1,1)$ and uncovered $(0,0)$ skills.
+\item \textbf{$H \ge 0.40$ saturates across the entire $\ICC$ grid.} The fraction of skills flagged heterogeneous is $0.9998$ at $\ICC = 0.00$, $0.9998$ at $0.25$, $0.9998$ at $0.50$, $0.9998$ at $0.75$, and $0.9997$ at $\ICC = 1.00$. Even when $\sigma_\gamma = 0$ and $\sigma_\beta = 0$, masking noise alone produces $\Ex[H] = 1.0068$ ($99.97\%$ flagged) because $\alpha_j$ cancels out of $\max_i C_{j,i} - \min_i C_{j,i}$ while the range of 15 noisy normals scales as $d_2(15)\sqrt{\sigma_\gamma^2 + \sigma_\varepsilon^2}$.
+\item \textbf{$|\bar C(j)| < \tau_{\mathrm{retire}}$ discards helpful skills.} At $\sigma_\varepsilon = 0.29$ and $M = 15$, the row-mean standard error is $0.29/\sqrt{15} = 0.0749$. That puts $\tau_{\mathrm{retire}} = 0.10$ at $1.34$~SE, so a skill with true effect $0.15$ (50\% above the bar) is erroneously retired $25.2\%$ of the time. This variance error is orthogonal to \citet{wang2026beyondgain}'s semantic critique that $|\bar C(j)| < 0.10$ conflates internalized $(1,1)$ and uncovered $(0,0)$ skills.
 \item \textbf{Mask budget dominates task budget for $\ICC$ recovery.} At $K=12, M=15$ ($180$ rollouts), interior $\ICC$ coverage within $\pm 0.10$ is $38.8\%$ (SD $0.200$). Reaching $\ge 80\%$ interior coverage requires $K=60, M=15$ ($900$ rollouts) under the $1/4$ noise bound, or $K=24, M=15$ ($360$ rollouts) at the $2.64\times$ variance deflation observed on an initial 24-log OSS-Fuzz task distribution (mean $p_i(1-p_i) = 0.095$), because $\sigma_\varepsilon \propto 1/\sqrt{K}$.
 \end{itemize}
 
@@ -144,57 +142,39 @@ Because $g(p) = p(1-p)$ is strictly concave, Jensen's inequality gives
 \begin{equation}\label{eq:jensen}
   \frac{1}{M}\sum_{i=1}^M p_i(1-p_i) \;=\; \bar p(1-\bar p) \;-\; \Var_i(p_i) \;\le\; \bar p(1-\bar p) \;\le\; \frac{1}{4}.
 \end{equation}
-On real benchmarks, tasks do not cluster tightly at $p_i = 0.5$: even after screening out most ceiling items, tasks span $p_i \in [0, 1]$ with large $\Var_i(p_i)$.
-Both $E_1$ and the pooled plug-in $E_2$ therefore inflate $\sigma_\varepsilon^2$ by $2\times$--$4\times$; $\mathrm{MS}_{\mathrm{res}} - \sigma_\varepsilon^2$ turns negative and $\widehat{\ICC}$ clips to $1.0000$.
+On real benchmarks, tasks span $p_i \in [0, 1]$ with large $\Var_i(p_i)$.
+Both $E_1$ and the pooled plug-in $E_2$ therefore inflate $\sigma_\varepsilon^2$; this drives $\mathrm{MS}_{\mathrm{res}} - \sigma_\varepsilon^2$ negative and clips $\widehat{\ICC}$ to $1.0000$.
 The per-task plug-in $E_{2p}$ in Eq.~\eqref{eq:e2p} costs zero extra API calls.
-The Monte Carlo arbiter $E_4$ in Eq.~\eqref{eq:e4} requires no distributional assumption beyond Bernoulli rollouts: it simulates $1,000$ independent null matrices $Y^{(b)}_{m,i} \sim \mathrm{Bernoulli}(\hat p_i)$ through the exact mask matrix $X$ and measures the resulting $\mathrm{MS}_{\mathrm{res}}$.
+The Monte Carlo arbiter $E_4$ in Eq.~\eqref{eq:e4} simulates $1,000$ independent null matrices $Y^{(b)}_{m,i} \sim \mathrm{Bernoulli}(\hat p_i)$ through the exact mask matrix $X$ and measures the resulting $\mathrm{MS}_{\mathrm{res}}$.
 
-\section{Experimental design and pre-registered controls}\label{sec:design}
+\section{Study 1: Single-turn diagnostic classification (OSS-Fuzz)}\label{sec:study1}
 
-\subsection{Corpus, skill library, and strict split disjointness}
+\subsection{Corpus, skill library, panel, and preconditions}
 
-We evaluate on real Google OSS-Fuzz failing build logs curated by \citet{nourry2025fuzzing} (Apache~2.0 license; 677 human-annotated logs spanning 21 distinct verbatim label strings in \texttt{Labeling-Results.csv} out of the paper's 25-cause taxonomy).
-We filter to readable logs under 2~MB ($n = 618$) and partition logs deterministically by SHA-256 hash before any skill extraction or task sampling: $430$ logs form the \texttt{induce} split ($h \bmod 100 \ge 30$) and $188$ form the \texttt{task\_pool} ($h \bmod 100 < 30$).
-Excluding 24 tasks touched by an earlier pilot and logs without an extractable error line (other than \texttt{Not enough information}) yields $151$ strictly fresh candidate logs never used by any prior experiment.
+Study~1 evaluates on real Google OSS-Fuzz failing build logs curated by \citet{nourry2025fuzzing} (Apache~2.0 license; 677 human-annotated logs spanning 21 distinct verbatim label strings in \texttt{Labeling-Results.csv}).
+Filtering to readable logs under 2~MB ($n = 618$) and partitioning deterministically by SHA-256 hash yields $430$ logs in \texttt{induce} ($h \bmod 100 \ge 30$) and $188$ in \texttt{task\_pool} ($h \bmod 100 < 30$).
+Excluding 24 logs touched by an earlier pilot and logs without an extractable error line (other than \texttt{Not enough information}) yields $151$ strictly fresh candidate logs.
 
-The 26 real skills span three declared strata:
-\begin{itemize}\itemsep2pt
-\item \textbf{Curated (7 skills):} verbatim failure patterns transcribed from Table~5 of \citet{nourry2025fuzzing}. Because Nourry et al.\ derived Table~5 from t-SNE centroids across the full 677-log corpus, we report results both pooled and strictly restricted to the disjoint strata below.
-\item \textbf{Induced (15 skills):} mechanically extracted from the disjoint 430-log \texttt{induce} split by grouping normalized first error lines ($n \ge 3$ per group) and emitting the modal label and its observed share. Automated extraction ensures that skill quality varies naturally rather than reflecting hand-curation by the experiment authors.
-\item \textbf{Procedural (4 skills):} class-general labeling rules taken verbatim from \citet{nourry2025fuzzing} \S4.2--\S4.3 (first-error ordering, sanitizer warnings vs.\ errors, abstention to \texttt{Not enough information}, and failure-locus localization).
-\end{itemize}
+The 26 real diagnostic skills span three declared strata:
+(1) \textbf{Curated (7 skills):} verbatim failure patterns from Table~5 of \citet{nourry2025fuzzing} (derived by Nourry et al.\ from full-corpus t-SNE centroids; we report both pooled and strictly disjoint strata);
+(2) \textbf{Induced (15 skills):} mechanically extracted from the disjoint 430-log \texttt{induce} split by grouping normalized first error lines ($n \ge 3$) and emitting the modal label and share; and
+(3) \textbf{Procedural (4 skills):} class-general labeling protocol rules taken verbatim from \citet{nourry2025fuzzing} \S4.2--\S4.3 (first-error ordering, sanitizer warnings vs.\ errors, abstention to \texttt{Not enough information}, and failure-locus localization).
 
-\subsection{Four-model cross-family panel and shared-first leak-free screening}
+We evaluate four models across four independent labs via OpenRouter at temperature $1.0$, max output $40$ tokens, and reasoning disabled (\texttt{reasoning.effort="none"}, verified $0$ reasoning tokens in 88 smoke calls): \texttt{anthropic/claude-haiku-5.5}, \texttt{openai/gpt-6-luna}, \texttt{qwen/qwen4-35b-a3b}, and \texttt{google/gemma-4-31b-it}.
+To avoid ceiling starvation without regression-to-the-mean bias, Phase~1 ran 4 bare ($s=0$) screening rollouts per candidate log across all four models ($151 \times 4 \times 4 = 2,416$ rollouts, $\$0.27$) and selected one shared $M=80$ task set keeping bare ceiling below $15\%$ on every model (Haiku~5.5 $13.8\%$, GPT-6~Luna $5.0\%$, Qwen4 $2.5\%$, Gemma~4 $13.8\%$).
+All 2,416 screening rollouts were discarded before Phase~2.
 
-We evaluate four current-generation models across four independent labs via OpenRouter at temperature $1.0$, max output $40$ tokens, and reasoning disabled (\texttt{reasoning.effort="none"}, verified $0$ reasoning tokens in Phase~0 smoke across 88 calls):
-\texttt{anthropic/claude-haiku-5.5}, \texttt{openai/gpt-6-luna}, \texttt{qwen/qwen4-35b-a3b}, and \texttt{google/gemma-4-31b-it}.
-Each prompt supplies the 21 verbatim labels in the system message, the selected skills (formatted as \texttt{[id]} blocks) plus the last 4,000 characters of the failing build step in the user message, and requests exactly one verbatim label.
-A deterministic parser accepts exact verbatim matches or unique case-insensitive substring matches; unparseable outputs score $Y=0$ and are tracked separately.
-
-To prevent ceiling starvation \citep{huang2026skills} without regression-to-the-mean bias, Phase~1 ran 4 bare ($s=0$) rollouts per candidate log across all four models ($151 \times 4 \times 4 = 2,416$ rollouts, $\$0.27$).
-All four models cleared bare non-ceiling checks ($84$--$118$ of 151 logs scoring $<4/4$; mean bare accuracy $0.351$--$0.548$; parse failure $0.00\%$--$2.32\%$).
-We selected one shared $M=80$ task set prioritizing logs non-ceiling on all four models (58 all-four-non-ceiling logs, 2 all-four-ceiling logs so harm at ceiling stays observable, and 20 single-model-ceiling logs balanced across models).
-Every model stayed below the pre-registered $15\%$ bare-ceiling guard (Haiku~5.5: $13.8\%$, GPT-6~Luna: $5.0\%$, Qwen4: $2.5\%$, Gemma~4: $13.8\%$).
-All 2,416 Phase~1 screening rollouts were saved to separate files never opened by analysis; every $s=0$ score in Phase~2 uses 10 fresh rollouts.
-
-\subsection{Three Phase~2 arms and seven pre-registered preconditions}
-
-Each model ran $9,120$ fresh Phase~2 rollouts ($36,480$ total across the panel, $\$7.97$ Phase~2 spend, $\$8.25$ total including smoke and screening):
-\begin{itemize}\itemsep2pt
-\item \textbf{Arm 1 (Nested size ladder, $4,000$ rollouts/model):} 10 independent random permutations of the 26 real skills evaluated at nested prefix sizes $S = \{0, 6, 13, 20, 26\} \times 80$ tasks, holding existing skills fixed as $s$ grows.
-\item \textbf{Arm 1b (Token-matched length ruler \texttt{L-CTRL}, $1,280$ rollouts/model):} 26 coherent troubleshooting rules from unrelated operational domains (Kubernetes scheduling, PostgreSQL locking/WAL, iOS signing, Docker registry limits, facilities/AV helpdesk) formatted identically to the real library, evaluated for 10 reps at $s=26$ and 6 balanced half-library reps at $s=13$.
-\item \textbf{Arm 2 (Low-coherence balanced masking, $3,840$ rollouts/model):} $K=48$ masks over $L=32$ skills (26 real, 3 planted-null rules, and 3 shared planted-oracle skills naming the exact root cause for three unique-project tasks scoring $\le 1/4$ bare on all four models). Every skill appears in exactly $24/48$ masks with maximum pairwise column correlation $|r| = 0.2500$ (eliminating random-mask collinearity).
-\end{itemize}
-
-Failed API calls are never cached and never coerced to $Y=0$; incomplete chains or masks are dropped whole.
-All $36,480/36,480$ Phase~2 rollouts completed with zero API failures.
-Table~\ref{tab:precond} summarizes all seven pre-registered preconditions; all 28/28 passed.
-Qwen4 showed the highest Phase~2 parse-failure rate at $4.55\%$ ($415/9,120$: $5.80\%$ on Arm~1, $1.56\%$ on Arm~1b, and $4.24\%$ on Arm~2, mostly max-token truncations), still under the pre-registered $5\%$ $P_0$ threshold; the other three models stayed at $0.00\%$--$0.18\%$.
+Each model then ran $9,120$ fresh Phase~2 rollouts ($36,480$ total, $\$7.97$ Phase~2 spend, $\$8.25$ total incl.\ smoke and screening):
+\textbf{Arm~1} (nested prefix ladder over 10 random permutations at $S = \{0, 6, 13, 20, 26\} \times 80$, $4,000$ rollouts/model);
+\textbf{Arm~1b} (token-matched irrelevant-domain \texttt{L-CTRL} ruler of 26 Kubernetes/PostgreSQL/iOS/Docker/helpdesk rules formatted identically, 10 reps at $s=26$ and 6 balanced half-library reps at $s=13$, $1,280$ rollouts/model); and
+\textbf{Arm~2} ($K=48$ balanced low-coherence masks, exact $24/48$ per skill, $\max|r|=0.2500$, over 26 real + 3 planted-null + 3 shared planted-oracle skills, $3,840$ rollouts/model).
+Failed API calls are never cached or coerced to $Y=0$.
+All $36,480/36,480$ Phase~2 rollouts completed with zero API errors, and all 28/28 preconditions passed (Table~\ref{tab:precond1}; Qwen4 had the highest parse failure rate at $4.55\%$, under the $5\%$ $P_0$ bar; the other three stayed at $0.00\%$--$0.18\%$).
 
 \begin{table}[t]
 \centering
-\caption{Pre-registered preconditions across all four models (28/28 PASS). $P_0$: 100\% rollout coverage, zero cached errors, overall Phase~2 parse fail $<5\%$ ($16$, $0$, $415$, and $0$ unparsed of $9,120$ rollouts). $P_1$: three shared planted oracles achieve mean on-target $C \ge +0.30$ and off-target median $|C| \le 0.05$. $P_2$: three planted nulls satisfy $\Var(C_{\mathrm{null}})/E_4 \le 1.35$ (offline false-void rate $<0.5\%$). $P_3$: zero log overlap with \texttt{induce} (430) or prior pilot (24). $P_4$: exact $24/48$ mask balance and $\max|r| \le 0.30$. $P_5$: actual API prompt tokens for \texttt{L-CTRL\_26} within $\pm 3\%$ of \texttt{REAL\_26} and \texttt{L-CTRL\_13} library tokens within $\pm 5\%$. $P_6$: all 10 Arm~1 chains strictly nested.}
-\label{tab:precond}
+\caption{Study~1 pre-registered preconditions across four models (28/28 PASS). $P_0$: 100\% coverage, zero cached errors, Phase~2 parse fail $<5\%$. $P_1$: three planted oracles achieve mean on-target $C \ge +0.30$ and off-target median $|C| \le 0.05$. $P_2$: three planted nulls satisfy $\Var(C_{\mathrm{null}})/E_4 \le 1.35$. $P_3$: zero overlap with \texttt{induce} or pilot. $P_4$: exact $24/48$ mask balance and $\max|r| \le 0.30$. $P_5$: actual API full-prompt tokens for \texttt{L-CTRL\_26} within $\pm 3\%$ of \texttt{REAL\_26}, and library-only tokens for \texttt{L-CTRL\_13} within $\pm 5\%$ of \texttt{REAL\_13}. $P_6$: all 10 Arm~1 chains strictly nested.}
+\label{tab:precond1}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lccccccc@{}}
@@ -209,23 +189,25 @@ Gemma 4 31B      & 100\% / 0.00\% & $+0.611$ ($\le .05$) & $1.011$ & 0 & $0.250$
 \end{tabular}
 \end{table}
 
-\section{Main empirical results}\label{sec:results}
+\subsection{Content lift, length rulers, and concave saturation}
 
-\subsection{Real content beats length rulers across all four model families}
-
-All uncertainty intervals below use paired task-clustered bootstrapping ($10,000$ draws over the $M=80$ shared tasks) so repeated chains on the same log never inflate sample size.
-Figure~\ref{fig:ladder} and Table~\ref{tab:ladder} report exact-match accuracy across all five ladder sizes and both irrelevant-skill rulers.
+All Study~1 uncertainty intervals use paired task-clustered bootstrapping ($10,000$ draws over $M=80$ shared tasks).
+Figure~\ref{fig:ladder} and Table~\ref{tab:ladder} show that real skills beat token-matched irrelevant controls by $+21.9$ to $+30.9$~pp on all four labs (panel mean $\Dadj = +28.41$~pp $[+21.03, +35.94]$).
+The irrelevant ruler also isolates opposite-signed prompt-formatting drift across labs:
+on Claude Haiku~5.5, \texttt{L-CTRL\_26} lifts accuracy $+6.88$~pp $[+0.50, +13.63]$ by cutting \texttt{Not enough information} abstentions from $93/800$ to $71/800$ and shifting $+55$ predictions onto \texttt{Issue downloading external resources} ($+43.8$~pp on that 13-task class);
+on Gemma~4~31B, the exact same irrelevant text shifts accuracy $-4.88$~pp $[-10.38, +0.38]$ by raising abstentions from $93/800$ to $131/800$ ($-26.9$~pp on external-download logs).
+The paired cross-model divergence in length drift is $+11.75$~pp $[+2.38, +21.62]$ and falsifies placeholder neutrality \citep{li2026skillsv}.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig1_ladder_rulers.pdf}
-\caption{Nested library-size ladders ($S=\{0, 6, 13, 20, 26\}$, 10 chains $\times$ 80 shared tasks) beside token-matched irrelevant-skill controls (\texttt{L-CTRL\_13}, \texttt{L-CTRL\_26}). Shaded bands and error bars show 95\% task-clustered intervals; dashed lines show the linear chord connecting $s=0$ and $s=26$. Three of four models lie strictly above the chord (saturating, $c<0$), and all four beat \texttt{L-CTRL\_26} by $+21.9$ to $+30.9$~pp.}
+\includegraphics[width=\textwidth]{figures/fig1_ladder_rulers.pdf}
+\caption{Study~1 nested library-size ladders ($S=\{0, 6, 13, 20, 26\}$, 10 chains $\times$ 80 shared OSS-Fuzz logs) beside token-matched irrelevant controls (\texttt{L-CTRL\_13}, \texttt{L-CTRL\_26}). Shaded bands show 95\% task-clustered intervals; dashed lines show the linear chord connecting $s=0$ and $s=26$. Three of four models lie strictly above the chord (saturating, $c<0$), and all four beat \texttt{L-CTRL\_26} by $+21.9$ to $+30.9$~pp.}
 \label{fig:ladder}
 \end{figure}
 
 \begin{table}[t]
 \centering
-\caption{Exact-match accuracy across ladder sizes and length-control rulers ($M=80$ shared tasks), with task-clustered bootstrap 95\% CIs for raw lift $\Draw = a(26) - a(0)$, ruler-adjusted content lift $\Dadj = a(26) - a_{\mathrm{ctrl}}(26)$, and prompt-length drift $\Dlen = a_{\mathrm{ctrl}}(26) - a(0)$ in percentage points (half-up rounding).}
+\caption{Study~1 exact-match accuracy across ladder sizes and length rulers ($M=80$ shared logs), with task-clustered bootstrap 95\% CIs for $\Draw = a(26) - a(0)$, $\Dadj = a(26) - a_{\mathrm{ctrl}}(26)$, and $\Dlen = a_{\mathrm{ctrl}}(26) - a(0)$ in percentage points.}
 \label{tab:ladder}
 \scriptsize
 \setlength{\tabcolsep}{2.8pt}
@@ -244,24 +226,12 @@ Panel mean  & .192 & .309 & .399 & .460 & .492 & .214 & .208 & $+30.0$ $[22.5, 3
 \end{tabular}}
 \end{table}
 
-Every model clears the content-over-length gate by more than $21$~pp.
-The length-control ruler also caught model-specific prompt-formatting drift that raw $s=26$ minus $s=0$ comparisons obscure:
-\begin{itemize}\itemsep2pt
-\item On \textbf{Claude Haiku~5.5}, prepending 26 irrelevant troubleshooting notes lifted accuracy by $+6.88$~pp ($95\%$ CI $[+0.50, +13.63]$; $+6.54$~pp $[+0.79, +12.75]$ already at $s=13$). Emitted \texttt{Not enough information} predictions dropped from $93/800$ at $s=0$ to $71/800$ under \texttt{L-CTRL\_26} (and $54/800$ at $s=26$), and $+55$ calls moved onto \texttt{Issue downloading external resources}, which raised accuracy on that 13-task class by $+43.8$~pp.
-\item On \textbf{Gemma~4~31B}, the exact same irrelevant text gave a negative point estimate of $-4.88$~pp ($95\%$ CI $[-10.38, +0.38]$, crossing zero; $-3.17$~pp $[-7.29, +0.83]$ at $s=13$). Emitted \texttt{Not enough information} predictions rose from $93/800$ to $131/800$, while accuracy on \texttt{Issue downloading external resources} fell $-26.9$~pp. The paired cross-model divergence in length drift between Haiku~5.5 and Gemma~4 is $+11.75$~pp ($95\%$ CI $[+2.38, +21.62]$).
-\end{itemize}
-Once each model's own length ruler is subtracted, GPT-6~Luna ($+30.88$~pp), Qwen4 ($+30.12$~pp), and Gemma~4 ($+30.75$~pp) converge within $0.8$~pp of one another, while Haiku~5.5 delivers $+21.88$~pp of pure content lift beyond its $+6.88$~pp formatting boost.
-This result extends prior single-skill length controls: \citet{yang2026signal} introduced a $\pm 5\%$ byte-matched irrelevant-skill control across four models on WebDev tasks and observed only negative or null length effects ($\Delta_{\mathrm{len}} = -3.5$ to $-0.2$~pp), while \citet{li2026skillsv} separated intra-skill content from context cost on a single model under an untested placeholder-neutrality assumption.
-Our library-scale \texttt{L-CTRL} shows that irrelevant formatted text is not behaviorally neutral and can push abstention rates in opposite directions across model families, so each model family requires its own length ruler.
-
-\subsection{Library scaling saturates; mid-curve OLS explains apparent superadditivity}
-
-To test whether skills compose superadditively or saturate, we fit $a(x) = a_0 + b x + c\, x(x-1)$ where $x = s/26 \in [0, 1]$, on both the proportion scale and the logit scale ($\mathrm{logit}(p) = \ln\frac{p}{1-p}$).
-Because $x(x-1) = 0$ at $x \in \{0, 1\}$ and $-0.25$ at $x = 0.5$, $c > 0$ indicates convex (superadditive) composition, $c = 0$ indicates additive scaling, and $c < 0$ indicates concave saturation.
+Fitting $a(x) = a_0 + b x + c\, x(x-1)$ ($x = s/26$) on proportion and logit scales refutes superadditive composition in direction (Table~\ref{tab:curv}): three of four models are strictly concave on both scales (panel $c_{\mathrm{prop}} = -0.233$ $[-0.333, -0.137]$, $c_{\mathrm{logit}} = -1.350$ $[-1.843, -0.893]$), Gemma~4 is linear, and none is convex.
+Table~\ref{tab:curv} also diagnoses a mid-curve extrapolation artifact: fitting OLS on Arm~2's half-size masks ($s \approx 13$ real skills) overshoots $a(0)$ by $+13.4$ to $+14.3$~pp on Haiku~5.5 and GPT-6~Luna. The summed linear coefficients therefore capture only $57\%$--$62\%$ of the $0 \to 26$ jump and masquerade as superadditivity when intermediate rungs are omitted.
 
 \begin{table}[t]
 \centering
-\caption{Composition curvature $c$ on proportion and logit scales (task-clustered bootstrap 95\% CIs, $M=80$) and Arm~2 OLS extrapolation diagnostics. Three of four models are strictly concave on both scales; none is convex.}
+\caption{Study~1 composition curvature $c$ on proportion and logit scales (95\% task-clustered CIs, $M=80$) and Arm~2 OLS extrapolation diagnostics.}
 \label{tab:curv}
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
@@ -279,28 +249,22 @@ Panel mean  & $-0.233$ $[-0.333, -0.137]$ & $-1.350$ $[-1.843, -0.893]$ & --- & 
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:curv} refutes superadditive composition in direction: three of four models are strictly concave on both scales, Gemma~4 is linear, and zero of four are convex.
-Arm~2's OLS columns also explain a recurring extrapolation trap.
-When an additive regression is fitted only on half-size masks (Arm~2 averages $16$ total skills, or $13$ real skills, in range $[8, 19]$), the summed coefficients on Haiku~5.5 and GPT-6~Luna capture only $61.5\%$ and $57.3\%$ of the observed $0 \to 26$ jump (an earlier 15-task Haiku~4.5 pilot saw $36\%$).
-Without intermediate ladder rungs, that shortfall looks like superadditive compounding.
-The five-point ladder shows the opposite mechanism: on a concave curve, the steepest lift occurs between $s=0$ and $s=6$, so the tangent plane fitted near $s = 13$ real skills overshoots $a(0)$ by $+13.4$ to $+14.3$~pp ($0.331$ vs.\ $0.189$ on Haiku~5.5; $0.296$ vs.\ $0.163$ on GPT-6~Luna) while landing near $a(26)$.
-A linear slope estimated at the flat middle of a saturating curve always under-predicts the total $0 \to 26$ jump; intermediate ladder rungs are mandatory before claiming superadditivity.
-Note also the regime contrast with recent scaling studies: \citet{chen2026scaling} and \citet{song2026shadowing} measure monotonic routing and pass-rate \emph{decay} when scaling metadata descriptions up to $202$--$500$ distractor skills under on-demand selection, whereas injecting full bodies of a relevant 26-skill library eliminates selection collapse and produces concave saturation instead.
+\subsection{Noise calibration, task-conditional churn, and offline proxy transfer}
 
-\subsection{Clean variance decomposition and four-family confirmation of \texorpdfstring{$E_{2p}$}{E2p}}
-
-Figure~\ref{fig:noise} and Table~\ref{tab:arm2} report the Arm~2 attribution decomposition ($K=48$ balanced masks $\times$ $M=80$ tasks).
+In Arm~2 ($K=48, M=80$; Figure~\ref{fig:noise}, Table~\ref{tab:arm2}), ASSAY's $E_1$ bound over-subtracts masking variance by $2.04\times$--$3.75\times$ on all four models (pooled $E_2$: $1.95\times$--$3.63\times$). Untruncated $\hat\sigma_\gamma^2$ turns negative ($-0.0121$ to $-0.0064$) and $\widehat{\ICC}(E_1)$ pins at $1.0000$.
+The free per-task plug-in $E_{2p}$ matches $E_4$ to $1.00\times$--$1.01\times$ and recovers calibrated $\ICC(E_4) \in [0.029, 0.117]$ ($88$--$97\%$ task-conditional; $\sigma_\alpha^2\;z = +3.92$ to $+13.28$).
+Both \texttt{curated} ($z = +2.43$ to $+4.70$) and strictly disjoint \texttt{induced} skills ($z = +5.11$ to $+7.96$; combined disjoint \texttt{induced+procedural} $z = +5.12$ to $+7.65$) deliver strong gains, whereas the four general \texttt{procedural} rules are indistinguishable from zero on all four models ($z = +0.19$ to $+1.40$).
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig2_noise_icc.pdf}
-\caption{Arm~2 noise calibration and intraclass correlation across four model families ($K=48, M=80$). (a)~ASSAY's Eq.~2 bound ($E_1$) and the pooled plug-in ($E_2$) over-subtract masking variance by $2.04\times$--$3.75\times$, whereas the free per-task plug-in ($E_{2p}$) matches the Monte Carlo null arbiter ($E_4$) at $1.00\times$--$1.01\times$. (b)~Over-subtraction drives untruncated $\hat\sigma_\gamma^2 < 0$ and pins $\widehat{\ICC}(E_1) = 1.000$ on every model, while $E_{2p}$ recovers calibrated $\ICC \in [0.029, 0.117]$ to 3--4 decimal places.}
+\includegraphics[width=\textwidth]{figures/fig2_noise_icc.pdf}
+\caption{Study~1 Arm~2 noise calibration and $\ICC$ ($K=48, M=80$). (a)~$E_1$ ($2.04\times$--$3.75\times$) and pooled $E_2$ ($1.95\times$--$3.63\times$) over-subtract masking variance, whereas free $E_{2p}$ matches $E_4$ at $1.00\times$--$1.01\times$. (b)~Over-subtraction pins $\widehat{\ICC}(E_1) = 1.000$, while $E_{2p}$ recovers $\ICC \in [0.029, 0.117]$ to 3--4 decimals.}
 \label{fig:noise}
 \end{figure}
 
 \begin{table}[t]
 \centering
-\caption{Arm~2 attribution matrix decomposition ($K=48$ balanced masks, $M=80$ tasks, 26 real skills). $\ICC(E_4)$ 95\% CIs use task-clustered bootstrapping ($5,000$ draws over $M=80$ tasks with rescaled $E_{2p}$ noise; see text regarding naive skill-row resampling). $\Var(C)/E_4$: observed variance of real-skill $C_{j,i}$ over null residual variance. $\sigma_\alpha^2\;z$: standardized distance of untruncated $\hat\sigma_\alpha^2$ above the 1,000-draw null distribution. Stratum columns report signed mean $C$ and $E_4$-calibrated analytical $z$-scores (full mask-design MC $z$-scores agree within $2$--$4\%$ and keep all signs).}
+\caption{Study~1 Arm~2 variance decomposition ($K=48, M=80$, 26 real skills). $\ICC(E_4)$ 95\% CIs use task-clustered bootstrapping ($5,000$ draws over $M=80$ tasks with rescaled $E_{2p}$ noise). Stratum columns report signed mean $C$ and $E_4$-calibrated analytical $z$-scores.}
 \label{tab:arm2}
 \scriptsize
 \setlength{\tabcolsep}{2.2pt}
@@ -317,67 +281,267 @@ Gemma 4 31B & $3.27\times$ & $1.00\times$ & $1.000$ & $.067$ $[.041, .170]$ & $1
 \end{tabular}}
 \end{table}
 
-\begin{enumerate}\itemsep2pt
-\item \textbf{$E_1$ breaks; $E_{2p}$ is exact and free.} ASSAY's $1/4$ bound over-subtracts masking variance by $2.04\times$ to $3.75\times$ across all four models. Untruncated $\hat\sigma_\gamma^2$ is negative on every model ($-0.0111$, $-0.0121$, $-0.0064$, $-0.0106$) and $\widehat{\ICC}(E_1)$ clips at $1.0000$ everywhere. The pooled plug-in $E_2$ is nearly as biased ($1.95\times$--$3.63\times$). By contrast, $E_{2p}$ lands at $1.00\times$--$1.01\times$ of $E_4$ and produces $\widehat{\ICC}(E_{2p}) = 0.0495, 0.0294, 0.1178, 0.0671$ against $E_4$'s $0.0495, 0.0292, 0.1172, 0.0674$.
-\item \textbf{Separable parts exist, and $88$--$97\%$ of signal is task-conditional.} Every model detects measurable task-invariant variance ($\sigma_\alpha^2\;z = +3.92$ to $+13.28$; $\Var(C)/E_4 = 1.501$--$1.669$). Calibrated point estimates sit in $\ICC(E_4) \in [0.029, 0.117]$, with task-clustered bootstrap 95\% CIs excluding both zero and $0.30$ ($[.013, .128]$ to $[.067, .288]$). (A naive two-way bootstrap that resamples both 26 skills and 80 tasks with replacement at fixed $E_4$ artificially duplicates skill rows, shrinks $\mathrm{MS}_{\mathrm{res}}$ below $E_4$, and pins $3.1\%$--$7.6\%$ of draws at $1.0$, yielding lower bounds $[.005, .038]$ and an uninformative $1.0$ upper bound.)
-\item \textbf{Specific pattern rules drive the gain; general procedural advice scores near zero.} Both \texttt{curated} ($z = +2.43$ to $+4.70$) and strictly disjoint \texttt{induced} skills ($z = +5.11$ to $+7.96$; combined disjoint \texttt{induced+procedural} $z = +5.12$ to $+7.65$) deliver strong positive value on 4/4 models. The lift therefore does not depend on Nourry Table~5 corpus overlap. Meanwhile, the four general \texttt{procedural} rules are indistinguishable from zero on all four models ($z = +0.19$ to $+1.40$). Because these four rules operate in a low bare-accuracy band ($s = 0$ accuracy $0.133$--$0.284$) with $\Var(C)/E_4 = 0.77$--$1.16$, their null mean reflects genuinely weak signal rather than ceiling internalization \citep{wang2026beyondgain}, echoing the routing-side disadvantage of overly general descriptions observed by \citet{chen2026scaling}.
-\end{enumerate}
-
-\section{Task-level churn and cross-family transfer}\label{sec:churn}
-
-Running all four labs on the exact same 80 logs enables two offline diagnostics on the committed Phase~2 rollouts (zero additional API calls).
-
-\paragraph{Zero global mean hides cross-model reproducible churn.}
-Figure~\ref{fig:churn}(a) plots each high-spread skill's global mean $C$ alongside its $[\min_i C_{j,i}, \max_i C_{j,i}]$ range across the 80 tasks (averaged over the four models) and the mean pairwise Pearson correlation of its 80-task profile across labs.
-Several skills whose global average sits near zero or negative exhibit large, reproducible bidirectional flips:
-\texttt{induced-04} has panel $\mathrm{mean}_i C = +0.0014$, yet reaches $+0.521$ on target logs while hurting 8 other logs at $C_{j,i} \le -0.10$ down to $-0.219$ (cross-model profile $r = +0.566$).
-\texttt{induced-05} is the worst skill on the four-model panel mean ($\mathrm{mean}_i C = -0.0165$) and is negative on all four models (worst individually on GPT-6~Luna and Gemma~4), yet still helps its matching task by $+0.250$ while hurting 5 confusable tasks at $C_{j,i} \le -0.10$ down to $-0.344$ ($r = +0.454$).
-\texttt{curated-RC9} averages $+0.0152$ globally while spanning $+0.771$ to $-0.146$ ($r = +0.676$).
-Even on the 41 tasks that gain $\ge +15$~pp from $s=0$ to $s=26$, gains are rarely driven by a single skill alone: a median of $3.0$ skills (mean $3.9$) contribute $C_{j,i} \ge +0.10$, with the top skill accounting for a median $24.6\%$ of all positive task-level $C$ ($28.0\%$ among skills with $C_{j,i} > 0.05$).
-These churn patterns corroborate \citet{hu2026backtrace}, \citet{tank2026regression}, and the balanced held-out fix/break counts in \citet{zhang2026pawl} (Table~9): retiring skills on global mean $C$ either destroys strong task-specific winners or leaves task-specific hazards in every prompt.
-Because our prompt-level masking removes excluded skills completely (neither description nor body stays in context), it also isolates per-skill effects free of the passive description-osmosis channel flagged by \citet{tank2026regression}.
+Across the 80 shared logs (Figure~\ref{fig:churn}), skills near zero global mean hide large cross-family reproducible help/hurt flips \citep{hu2026backtrace,tank2026regression,zhang2026pawl}: \texttt{induced-04} averages $+0.0014$ globally yet lifts target logs by $+0.521$ while hurting 8 logs down to $-0.219$ (cross-model profile $r = +0.566$); \texttt{induced-05} averages $-0.0165$ (negative on 4/4 models) yet lifts its matching log by $+0.250$ while hurting 5 confusable logs down to $-0.344$ ($r = +0.454$).
+Second, skill causal effects transfer strongly across independent labs: pairwise Pearson $r$ spans $+0.464$ to $+0.792$ (median $+0.724$) on the 26 skill means and $+0.362$ to $+0.566$ (median $+0.508$) across all 2,080 $(j,i)$ cells.
+Using the other three models' $C$ matrix offline captures $84\%$--$92\%$ of a held-out model's full 26-skill additive sum at 13 skills and $134\%$--$168\%$ via per-task positive routing ($\sim 6.3$ skills/task).
+Because that offline sum leaves multi-turn execution, on-demand loading, and live held-out routing untested, Study~2 tests all three directly on AppWorld.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\textwidth]{../figures/fig3_churn_transfer.pdf}
-\caption{Offline diagnostics on the 36,480 committed Phase~2 rollouts. (a)~Global mean $C$ (hollow circles) vs.\ $[\min_i, \max_i]$ task range across the 14 widest-spread skills, annotated with mean cross-model profile correlation $r$ across all six model pairs. (b)~Leave-one-model-out proxy transfer: selecting either the global top-13 skills or per-task positive skills ($\sim 6.3$ skills/task) using the other three model families' $C$ matrices, scored on the held-out target model's additive signal $\sum_j C_{\mathrm{target}}[j,i]$. Panel~(b) evaluates an offline additive sum; live routed rollouts are untested.}
+\includegraphics[width=\textwidth]{figures/fig3_churn_transfer.pdf}
+\caption{Study~1 offline diagnostics across 36,480 Phase~2 rollouts. (a)~Global mean $C$ (hollow circles) vs.\ $[\min_i, \max_i]$ range across the 14 widest-spread skills, annotated with mean pairwise cross-model profile $r$. (b)~Leave-one-model-out proxy curation scored on held-out additive signal $\sum_j C_{\mathrm{target}}[j,i]$.}
 \label{fig:churn}
 \end{figure}
 
-\paragraph{Skill value transfers strongly across independent labs.}
-Across the six model pairs, bare task accuracy correlates moderately (tie-averaged Spearman $+0.300$ to $+0.545$), consistent with \citet{khatri2026context}'s observation that baseline difficulty varies across agents.
-In contrast, \emph{skill causal effects} agree strongly across labs:
-pairwise Pearson correlation of per-skill $\mathrm{mean}_i C_{j,i}$ ($n = 26$) ranges from $+0.464$ to $+0.792$ (median $+0.724$; tie-averaged Spearman $+0.355$ to $+0.704$), and across all $2,080$ individual $(j,i)$ cells $C_{j,i}$, pairwise Pearson correlation is $+0.362$ to $+0.566$ (median $+0.508$).
-The single best skill (\texttt{induced-11}, strictly disjoint) is positive on 4/4 models ($+0.041$ to $+0.081$, mean $+0.0673$), and the panel-worst skill (\texttt{induced-05}) is negative on 4/4 models ($-0.003$ to $-0.029$, mean $-0.0165$).
-This strong cross-family agreement reconciles \citet{yang2026signal}'s null-transfer finding (Table~4: $|r| \le 0.12$ across four models on 117 WebDev pairs): their correlation was computed over noisy single-project $C_1 - C_0$ deltas ($N = 3$ replicates, $4.4$~pp Sonnet seed spread) under near-zero content signal without separating length drift, whereas isolating high-signal skills in a crossed balanced design exposes substantial cross-lab portability.
+\section{Study 2: Multi-turn interactive coding agents (AppWorld)}\label{sec:study2}
 
-In a leave-one-model-out proxy check (Figure~\ref{fig:churn}(b)), using the other three families' $C$ matrix to pick a global top-13 subset captures $84\%$--$92\%$ of the held-out target model's full 26-skill additive sum at half the prompt tokens.
-Using only the cheapest open-weight model (\texttt{qwen4-35b-a3b}, actual Arm~2 cost $\$0.33$, full Phase~2 cost $\$0.68$) as a single proxy picks a top-13 subset capturing $73\%$ (Haiku~5.5), $84\%$ (GPT-6~Luna), and $82\%$ (Gemma~4) of full additive signal.
-Restricting each task to skills with cross-family $C_{\mathrm{proxy}}[j,i] > 0.03$ (averaging $5.5$--$6.7$ skills/task) reaches $134\%$--$168\%$ of the full 26-skill additive sum on the held-out model by dropping task-specific negative churn.
-Three boundaries govern how far this transfer extends: (i) this check is an \emph{offline additive proxy} inside Arm~2's matrix, so live routed rollouts under concave saturation will realize smaller gains and must still be tested against BM25/embedding top-$k$ retrieval; (ii) our panel holds the prompt harness fixed, whereas changing agent harnesses alters gains independently of the backbone \citep{cheng2026utility}, and cheap vs.\ frontier models can diverge qualitatively in autonomous skill \emph{routing} \citep{song2026shadowing}; and (iii) consistent with \citet{wang2026beyondgain}'s decomposition ($62\%$ shared skill+task variance vs.\ $15\%$ skill$\times$model interaction on unaided scores), cross-family transfer supports cheap open-weight \emph{screening} and shortlisting, whereas irreversible per-model \emph{retirement} still warrants target-model verification.
+\subsection{Environment, skill library, scenario-disjoint splits, and preconditions}
 
-\section{Scope limits, practical checklist, and reproducibility}\label{sec:limits}
+Study~2 moves directly onto ASSAY's primary multi-turn benchmark, AppWorld \citep{trivedi2024appworld} (\texttt{appworld==0.1.3.post1}, \texttt{data-0.2.0}), where an agent solves multi-app personal tasks inside a stateful Python REPL with 9 applications and 457 REST APIs, graded deterministically by hash-based database-state unit tests (Task Goal Completion $\mathrm{TGC} \in \{0, 1\}$, plus continuous assertion pass rate as a secondary diagnostic distinct from AppWorld's binary scenario-level SGC).
+Because AppWorld's \texttt{freezegun} clock patching and SQLite state are process-global, every episode executes inside an isolated worker process (\texttt{ProcessPoolExecutor}) that logs exact token counts, turns, code executions, execution errors, loaded skill IDs, and actual API dollar cost.
+
+We evaluate six models from four labs across two capability tiers under one fixed Python-REPL harness ($T = 0.0$, $\text{max\_turns} = 25$, $\text{max\_output\_tokens} = 1024$, \texttt{reasoning.effort="none"}):
+the same four core models from Study~1 (\texttt{qwen4-35b-a3b}, \texttt{gpt-6-luna}, \texttt{claude-haiku-5.5}, \texttt{gemma-4-31b-it}) plus two frontier models (\texttt{openai/gpt-6.1-terra} at $\$1/\$5$ per 1M tokens and \texttt{anthropic/claude-sonnet-5.6} at $\$2/\$10$ per 1M tokens).
+All 16 real skills were induced strictly from AppWorld's \texttt{train} split (30 scenarios / 90 tasks, zero exposure to evaluation splits) and grouped into two declared strata:
+\textbf{4 procedural workflow templates} (\texttt{tpl-01-api-docs-first}, \texttt{tpl-02-exhaustive-pagination}, \texttt{tpl-03-verify-no-collateral}, \texttt{tpl-04-concise-completion}) and
+\textbf{12 app-specific skills} (\texttt{app-01-auth-credentials} through \texttt{app-12-simplenote-parsing}).
+We constructed 16 token-matched irrelevant infrastructure skills (\texttt{LCTRL\_16}) with byte-identical header framing (closing the usage-instruction confound noted by \citealp{thangarajah2026when}) and 2 planted-null coding-style rules (\texttt{null-01-snake-case}, \texttt{null-02-labeled-prints}) for Arm~2 noise validation.
+
+AppWorld groups three contrast-set tasks per scenario; to eliminate within-scenario clustering, Study~2 samples strictly \textbf{one task per independent scenario} across 87 unique scenarios organized into three pools (with \texttt{train} and \texttt{attr\_pool} strictly disjoint from both held-out pools):
+\begin{itemize}\itemsep2pt
+\item \texttt{attr\_pool} ($M_{\mathrm{attr}} = 30$ independent scenarios: all 19 \texttt{dev} + 11 seeded \texttt{test\_normal} $[4\text{ L1}, 4\text{ L2}, 3\text{ L3}]$) fits all Phase~1 ladders and Phase~2 attribution matrices $C_{j,i}$, global rankings, and $E_{2p}$-shrunk kNN routing weights.
+\item \texttt{holdout\_normal} ($M_{\mathrm{test}} = 45$ completely unseen \texttt{test\_normal} scenarios $[15\text{ L1}, 12\text{ L2}, 18\text{ L3}]$) scores Phase~3 live 8-arm routing on the 4 core models with zero prior exposure.
+\item \texttt{strong\_l3\_pool} ($30$ hard L3 scenarios: those exact $18$ unseen L3 \texttt{test\_normal} scenarios plus $12$ out-of-distribution L3 \texttt{test\_challenge} scenarios introducing unseen apps \texttt{amazon} and \texttt{gmail}) scores Phase~3b on \texttt{gpt-6.1-terra} (2 reps/arm) and \texttt{claude-sonnet-5.6} (1 rep/arm).
+\end{itemize}
+
+All 9,540 planned multi-turn episodes completed across four phases (Phase~1: 2,760; Phase~2: 3,360; Phase~3: 2,880; Phase~3b: 540; live API cost $\$78.54$, total $\$80.67$ incl.\ \texttt{train} smoke) with zero error records, scored by the pre-committed frozen script \texttt{analyse\_sa11.py} (validated by negative-control unit tests proving every precondition fails when broken).
+Table~\ref{tab:precond2} confirms that all 8/8 pre-registered preconditions passed.
+
+\begin{table}[t]
+\centering
+\caption{Study~2 pre-registered preconditions (8/8 PASS) across all 9,540 AppWorld trajectories.}
+\label{tab:precond2}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+ID & Status & Observed \\
+\midrule
+$P_0$ & PASS & Coverage $1.0000$ ($p1{=}2760$, $p2{=}3360$, $p3{=}2880$, $p3b{=}540$), $0$ cached error records \\
+$P_1$ & PASS & Zero scenario overlap: $\text{attr}\cap\text{holdout}=0$, $\text{attr}\cap\text{strong\_l3}=0$, $\text{any}\cap\text{train}=0$ \\
+$P_2$ & PASS & Max $|\bar C|$ across 8 planted nulls (bar $\le 0.13$): Qwen4 $.067$, Luna $.092$, Haiku $.025$, Gemma $.058$ \\
+$P_3$ & PASS & Strictly 1 task per scenario: \texttt{attr} $30/30$, \texttt{holdout} $45/45$, \texttt{strong\_l3} $30/30$ \\
+$P_4$ & PASS & All 18 Arm-2 mask columns exact $12/24$, $\max|r| = 0.1667$ (bar $\le 0.25$) \\
+$P_5$ & PASS & Turn-1 token ratio \texttt{LCTRL\_16}/\texttt{FULL\_16} inside $[0.94, 1.06]$: $.975$, $.955$, $1.053$, $.964$ \\
+$P_6$ & PASS & All Phase~1 ladder chains strictly nested; $90$ unique shuffled \texttt{FULL\_16} orders in Phase~3 \\
+$P_7$ & PASS & $0/360$ mismatches between live Phase~3 \texttt{CAUSAL\_SELF\_6} subsets and Phase-2-only router \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Length-controlled lift, linear scaling, and on-demand collapse (Phase~1)}
+
+Phase~1 ran 690 episodes per core model on \texttt{attr\_pool} ($M=30$): nested Always-On ladders ($S=\{0, 4, 8, 12, 16\} \times 3$ random permutation chains), token-matched \texttt{LCTRL\_16} ($\times 3$) and \texttt{LCTRL\_8} ($\times 2$), and \texttt{ONDEMAND\_16} ($\times 3$, giving a 16-line directory plus a \texttt{load\_skill(id)} helper in the REPL).
+Figure~\ref{fig:aw_ladder} and Table~\ref{tab:aw_p1} report Phase~1:
+\begin{enumerate}\itemsep2pt
+\item \textbf{Large length-controlled lift and $2.6\times$--$5.5\times$ lower cost per solve.} Real skills beat \texttt{LCTRL\_16} on 4/4 core models by $+18.9$ to $+64.4$~pp while reducing mean turns ($24.0 \to 15.5$ on Qwen4, $11.5 \to 8.3$ on Haiku~5.5, $19.7 \to 10.4$ on Gemma~4) and slashing actual API cost per solved task (Qwen4 $\$0.0104 \to \$0.0019$, GPT-6~Luna $\$0.0096 \to \$0.0037$, Haiku~5.5 $\$0.0158 \to \$0.0054$, Gemma~4 $\$0.0451 \to \$0.0120$).
+\item \textbf{Linear multi-turn scaling.} All four ladders classify as pre-registered \texttt{G3-ADDITIVE} ($c_{\mathrm{prop}}$ CIs all span zero). Unlike Study~1's single-turn classification, adding workflow and app-interface rules continues paying off through $s=16$ on hard multi-app tasks.
+\item \textbf{Severe on-demand collapse on 3 of 4 core models.} Giving the same 16 skills through \texttt{load\_skill} triggers \texttt{OD1-OD-COLLAPSE} on Haiku~5.5 ($27.8\%$ vs.\ $76.7\%$ full and $40.0\%$ bare; loaded $1.68$ skills), Qwen4 ($33.3\%$ vs.\ $72.2\%$; loaded $1.87$), and Gemma~4 ($16.7\%$ vs.\ $46.7\%$; loaded $0.06$). Only GPT-6~Luna reaches parity ($52.2\%$ vs.\ $55.6\%$, loaded $3.77$).
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_appworld_scaling_od.pdf}
+\caption{Study~2 Phase~1 nested Always-On ladders ($S=\{0,4,8,12,16\}$, 3 chains $\times$ 30 independent AppWorld scenarios) beside \texttt{LCTRL\_8/16} and \texttt{ONDEMAND\_16} (orange diamonds, annotated with mean unique skills loaded). All four models beat \texttt{LCTRL\_16} by $+18.9$ to $+64.4$~pp (4/4 additive), while on-demand progressive disclosure collapses on 3 of 4 core models.}
+\label{fig:aw_ladder}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Study~2 Phase~1 AppWorld TGC (\%), scenario-clustered 95\% CIs (pp), mean loaded skills in \texttt{ONDEMAND\_16}, and cost per solved task ($M_{\mathrm{attr}}=30$, $n=90$ eps/arm).}
+\label{tab:aw_p1}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccrrrc@{}}
+\toprule
+Model & $s{=}0$ & $s{=}4$ & $s{=}8$ & $s{=}12$ & $s{=}16$ & $\mathrm{LC}_{16}$ & $\mathrm{OD}_{16}$ (ld) & $\Dadj$ (95\% CI) & $\mathrm{FULL}{-}\mathrm{OD}$ (95\% CI) & $\$/\mathrm{solve}$ ($0{\to}16$) & OD Gate \\
+\midrule
+Haiku 5.5   & 40.0 & 48.9 & 63.3 & 72.2 & 76.7 & 40.0 & 27.8 (1.7) & $+36.7$ $[20.0, 53.3]$ & $+48.9$ $[32.2, 65.6]$ & $.0158{\to}.0054$ & Collapse \\
+GPT-6 Luna  & 41.1 & 40.0 & 48.9 & 58.9 & 55.6 & 36.7 & 52.2 (3.8) & $+18.9$ $[4.4, 33.3]$  & $+3.3$ $[-8.9, 16.7]$  & $.0096{\to}.0037$ & Parity \\
+Qwen4 35B   &  8.9 & 30.0 & 26.7 & 46.7 & 72.2 &  7.8 & 33.3 (1.9) & $+64.4$ $[51.1, 76.7]$ & $+38.9$ $[24.4, 52.2]$ & $.0104{\to}.0019$ & Collapse \\
+Gemma 4 31B & 17.8 & 36.7 & 33.3 & 33.3 & 46.7 & 26.7 & 16.7 (0.1) & $+20.0$ $[2.2, 37.8]$  & $+30.0$ $[11.1, 47.8]$ & $.0451{\to}.0120$ & Collapse \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Multi-turn noise calibration, procedural inversion, and model-specific sign flips (Phase~2)}
+
+Phase~2 ran $K=24$ balanced low-coherence masks ($\max|r|=0.1667$, exact $12/24$ per skill over 16 real + 2 planted-null skills) across all 30 \texttt{attr\_pool} scenarios plus 8 replicate reliability masks across 15 scenarios ($840$ eps/model, $3,360$ total).
+Figure~\ref{fig:aw_noise} and Table~\ref{tab:aw_p2} report Phase~2:
+\begin{enumerate}\itemsep2pt
+\item \textbf{$E_{2p}$ replicates 4/4 in multi-turn coding.} ASSAY's $E_1$ bound over-subtracts variance by $1.36\times$--$1.44\times$ (pooled $E_2$: $1.28\times$--$1.36\times$), drives untruncated $\hat\sigma_\gamma^2 < 0$ on all four models, and pins $\widehat{\ICC}(E_1) = 1.000$. Free $E_{2p}$ matches the Monte Carlo arbiter $E_4$ within $1.012\times$--$1.014\times$ on 4/4 models, and all 8 planted nulls clear $P_2$.
+\item \textbf{Multi-turn structurally inverts single-turn Study~1.} Whereas single-turn OSS-Fuzz gains came from specific error-line rules with procedural rules null ($z = +0.19..+1.40$, $\ICC = 0.029$--$0.117$), in multi-turn AppWorld the four \texttt{procedural} workflow rules (\texttt{tpl-01..04}, led by \texttt{tpl-04-concise-completion} at $+0.275$ on Haiku~5.5 and $+0.222$ on Qwen4) dominate on 4/4 models ($z = +2.95$ to $+6.62$). Calibrated $\ICC(E_4)$ rises to $0.385$--$1.000$. Under our pre-registered gate rules, Qwen4, GPT-6~Luna, and Gemma~4 pass \texttt{A1-MEASURABLE-PARTS}, while Haiku~5.5 lands in \texttt{A3-NO-MEASURABLE-STRUCTURE} solely because $\Var(C)/E_4 = 1.104 < 1.15$: its strong signal ($\sigma_\alpha^2\;z = +14.89$) concentrates in procedural main effects with near-zero task-interaction variance ($\hat\sigma_{\gamma,\mathrm{untrunc}}^2 = -0.0012$).
+\item \textbf{Cross-family agreement holds among three labs and breaks on Gemma~4.} Per-skill means correlate strongly between Qwen4 and GPT-6~Luna ($r = +0.757$, Spearman $+0.756$, $2/13$ active sign flips) and between Qwen4 and Haiku~5.5 ($r = +0.735$, Spearman $+0.715$, $2/14$ flips; within-model Spearman-Brown split-half reliability $r_{\mathrm{self}} = 0.19$--$0.45$, which confirms strong shared latent ordering). On Gemma~4, however, the 12 app-specific skills average net negative ($\text{mean }C = -0.0190$, $z = -2.08$) and \texttt{app-01-auth-credentials} flips from $+0.183$ (Qwen4, \#2), $+0.114$ (GPT-6~Luna, \#1), and $+0.086$ (Haiku~5.5, \#2) to $-0.097$ (Gemma~4, \#16/16). That reversal lowers correlation to $r = -0.170$ ($9/15$ sign flips) vs.\ GPT-6~Luna and $r = +0.183$ ($7/14$ flips) vs.\ Qwen4.
+\end{enumerate}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_appworld_noise_inversion.pdf}
+\caption{Study~2 Phase~2 noise calibration and structural inversion ($K=24, M=30$). (a)~$E_{2p}$ matches $E_4$ at $1.01\times$ on 4/4 multi-turn models while $E_1$ over-subtracts $1.36\times$--$1.44\times$. (b)~Stratum $z$-scores invert between Study~1 (single-turn specific rules dominate; procedural null) and Study~2 (multi-turn procedural workflows dominate on 4/4 models; specific rules turn net negative on Gemma~4, $z=-2.08$).}
+\label{fig:aw_noise}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Study~2 Phase~2 Arm~2 decomposition ($K=24, M_{\mathrm{attr}}=30$, 16 real skills + 2 planted nulls). *Haiku~5.5 triggers pre-registered \texttt{A3} solely because $\Var(C)/E_4 = 1.104 < 1.15$ despite strong procedural main effects ($\sigma_\alpha^2\;z = +14.89$) and near-zero interaction variance.}
+\label{tab:aw_p2}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Model & $E_1/E_4$ & $E_{2p}/E_4$ & $\ICC(E_1)$ & $\ICC(E_4)$ [95\% CI] & $\frac{\Var(C)}{E_4}$ & $\sigma_\alpha^2\;z$ & Proc.\ ($z$) & Spec.\ ($z$) & Gate \\
+\midrule
+Haiku 5.5   & $1.43\times$ & $1.01\times$ & $1.000$ & $1.000$ $[.703, 1.000]$ & $1.104$ & $+14.89$ & $+.085$ ($+5.4$) & $+.018$ ($+2.0$) & A3* \\
+GPT-6 Luna  & $1.36\times$ & $1.01\times$ & $1.000$ & $.385$  $[.227, 1.000]$ & $1.152$ & $+6.17$  & $+.047$ ($+3.0$) & $+.022$ ($+2.4$) & A1 \\
+Qwen4 35B   & $1.44\times$ & $1.01\times$ & $1.000$ & $.783$  $[.608, 1.000]$ & $1.264$ & $+22.88$ & $+.103$ ($+6.6$) & $+.012$ ($+1.3$) & A1 \\
+Gemma 4 31B & $1.39\times$ & $1.01\times$ & $1.000$ & $.631$  $[.418, 1.000]$ & $1.221$ & $+10.58$ & $+.083$ ($+5.3$) & $-.019$ ($-2.1$) & A1 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Live held-out 8-arm routing tournament (Phase~3)}
+
+Phase~3 evaluates eight live arms head-to-head on $M_{\mathrm{test}} = 45$ completely unseen \texttt{test\_normal} scenarios ($\times 2$ reps with independently shuffled skill order = $720$ eps/model, $2,880$ total):
+\texttt{BARE}, \texttt{LCTRL\_16}, \texttt{FULL\_16}, \texttt{ONDEMAND\_16}, \texttt{GLOBAL\_TOP\_6} (top-6 by target's \texttt{attr\_pool} global mean $\bar C$), \texttt{EMBED\_ROUTED\_6} (zero-shot TF-IDF cosine top-6 per task instruction, $0$ attribution rollouts), \texttt{CAUSAL\_SELF\_6} (target's $E_{2p}$-shrunk \texttt{attr\_pool} $C_{j,i}$ + kNN softmax routing, $k=6$), and \texttt{CAUSAL\_PROXY\_6} (ultra-cheap Qwen4 $C_{j,i}$ routing live on the other three models; GPT-6~Luna routes for Qwen4).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_appworld_live_routing.pdf}
+\caption{Study~2 live held-out routing and frontier stress test. (a)~Phase~3 TGC across 45 unseen \texttt{test\_normal} scenarios ($n=90$/arm per model, $360$ pooled): \texttt{CAUSAL\_SELF\_6} beats \texttt{EMBED\_ROUTED\_6} by $+19.4$~pp and \texttt{ONDEMAND\_16} by $+24.4$~pp, and wins \texttt{R1-CAUSAL-BEATS-ALL} on Gemma~4 ($+18.9$~pp over Full-16, $+21.1$~pp over Qwen4 Proxy). (b)~Phase~3b on 30 hard L3 + OOD scenarios: GPT-6.1~Terra collapses $-23.3$~pp on \texttt{ONDEMAND\_16} despite loading $6.77$ skills, while Claude Sonnet~5.6 reaches $90.0\%$.}
+\label{fig:aw_live}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Study~2 Phase~3 live held-out TGC (\%) and cost per solve ($\$/\mathrm{solve}$) on 45 unseen \texttt{test\_normal} scenarios ($n=90$ eps/arm per model, $360$ pooled). Bottom rows report scenario-clustered paired contrasts in percentage points with 95\% CIs.}
+\label{tab:aw_p3}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Arm / Contrast & \textbf{4-Model Pooled} & Haiku 5.5 ($\$/\mathrm{sol}$) & GPT-6 Luna ($\$/\mathrm{sol}$) & Qwen4 35B ($\$/\mathrm{sol}$) & Gemma 4 31B ($\$/\mathrm{sol}$) \\
+\midrule
+\texttt{BARE}           & 21.7\% & 43.3\% ($.0175$) & 27.8\% ($.0178$) &  5.6\% ($.0170$) & 10.0\% ($.0848$) \\
+\texttt{LCTRL\_16}      & 24.4\% & 32.2\% ($.0264$) & 43.3\% ($.0115$) &  5.6\% ($.0245$) & 16.7\% ($.0665$) \\
+\texttt{ONDEMAND\_16}   & 26.9\% & 25.6\% ($.0225$) & 46.7\% ($.0096$) & 17.8\% ($.0089$) & 17.8\% ($.0508$) \\
+\texttt{EMBED\_ROUTED\_6} & 31.9\% & 51.1\% ($.0100$) & 37.8\% ($.0092$) & 27.8\% ($.0051$) & 11.1\% ($.0492$) \\
+\texttt{CAUSAL\_PROXY\_6} & 46.7\% & 67.8\% ($.0080$) & 50.0\% ($.0080$) & 41.1\% ($.0034$) & 27.8\% ($.0262$) \\
+\texttt{FULL\_16}       & 50.3\% & \textbf{73.3\%} ($.0073$) & 44.4\% ($.0065$) & \textbf{53.3\%} ($.0030$) & 30.0\% ($.0195$) \\
+\texttt{GLOBAL\_TOP\_6} & 50.8\% & 56.7\% ($.0095$) & \textbf{52.2\%} ($.0070$) & 41.1\% ($.0036$) & \textbf{53.3\%} ($.0133$) \\
+\texttt{CAUSAL\_SELF\_6}& \textbf{51.4\%} & 65.6\% ($.0083$) & 48.9\% ($.0069$) & 42.2\% ($.0039$) & 48.9\% ($.0152$) \\
+\midrule
+$\text{SELF\_6} - \text{FULL\_16}$     & $+1.1$ $[-4.7, +7.2]$   & $-7.8$ $[-17.8, +2.2]$  & $+4.4$ $[-5.6, +15.6]$ & $-11.1$ $[-23.3, +1.1]$ & $\mathbf{+18.9}$ $[+6.7, +31.1]$ \\
+$\text{SELF\_6} - \text{EMBED\_6}$     & $\mathbf{+19.4}$ $[+12.2, +26.7]$ & $\mathbf{+14.4}$ $[+4.4, +24.4]$ & $+11.1$ $[-2.2, +25.6]$ & $\mathbf{+14.4}$ $[+1.1, +27.8]$ & $\mathbf{+37.8}$ $[+23.3, +52.2]$ \\
+$\text{SELF\_6} - \text{ONDEMAND}$     & $\mathbf{+24.4}$ $[+19.4, +29.4]$ & $\mathbf{+40.0}$ $[+27.8, +52.2]$ & $+2.2$ $[-10.0, +14.4]$ & $\mathbf{+24.4}$ $[+11.1, +37.8]$ & $\mathbf{+31.1}$ $[+20.0, +42.3]$ \\
+$\text{PROXY\_6} - \text{SELF\_6}$     & ---                     & $+2.2$ $[-8.9, +13.3]$  & $+1.1$ $[-8.9, +11.1]$ & $-1.1$ $[-13.3, +11.1]$ & $\mathbf{-21.1}$ $[-34.4, -7.8]$ \\
+$\text{FULL\_16} - \text{LCTRL\_16}$   & $\mathbf{+25.8}$ $[+19.4, +32.2]$ & $\mathbf{+41.1}$ $[+28.9, +53.3]$ & $+1.1$ $[-7.8, +11.1]$  & $\mathbf{+47.8}$ $[+35.6, +60.0]$ & $\mathbf{+13.3}$ $[+2.2, +24.4]$ \\
+\midrule
+Routing gate & --- & \texttt{R2} & \texttt{R2} & \texttt{R2} & \textbf{\texttt{R1-BEATS-ALL}} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Figure~\ref{fig:aw_live}(a) and Table~\ref{tab:aw_p3} report Phase~3:
+\begin{enumerate}\itemsep2pt
+\item \textbf{Causal routing beats lexical retrieval by $+19.44$~pp.} Across 45 unseen scenarios, \texttt{CAUSAL\_SELF\_6} ($51.4\%$) outperforms \texttt{EMBED\_ROUTED\_6} ($31.9\%$) on 4/4 models individually ($+11.1$ to $+37.8$~pp; 95\% CIs exclude 0 on 3/4, pooled $+19.44$~pp $[+12.22, +26.67]$). Surface lexical similarity matches task nouns (e.g.\ Spotify, Venmo, Phone) to app-specific rules and systematically omits the domain-general procedural workflows (\texttt{tpl-01..04}) that carry the causal lift.
+\item \textbf{Causal routing beats on-demand disclosure by $+24.44$~pp.} Pooled \texttt{ONDEMAND\_16} achieves only $26.9\%$ (barely above \texttt{LCTRL\_16} $24.4\%$). It collapses on Haiku~5.5 ($25.6\%$, loaded $2.21$), Qwen4 ($17.8\%$, loaded $1.77$), and Gemma~4 ($17.8\%$, loaded $0.07$).
+\item \textbf{High multi-turn $\ICC$ lets static top-6 tie per-task kNN.} Consistent with Phase~2's procedural dominance ($\ICC = 0.39$--$1.00$), \texttt{GLOBAL\_TOP\_6} ($50.8\%$) nearly matches \texttt{CAUSAL\_SELF\_6} ($51.4\%$, diff $+0.56$~pp $[-3.89, +5.28]$), except on Haiku~5.5 where per-task routing leads by $+8.89$~pp $[0.00, +17.78]$.
+\item \textbf{Live proof of the sign-flip boundary on Gemma~4.} Gemma~4 clears \texttt{R1-\allowbreak CAUSAL-\allowbreak BEATS-\allowbreak ALL}: \texttt{CAUSAL\_SELF\_6} ($48.9\%$) beats \texttt{FULL\_16} ($30.0\%$) by $+18.89$~pp $[+6.67, +31.11]$ (McNemar $+26/-9$, $p=0.0060$). It also beats cross-family \texttt{CAUSAL\_PROXY\_6} ($27.8\%$) by $+21.11$~pp $[+7.78, +34.44]$ (McNemar $+29/-10$, $p=0.0034$) because Qwen4's proxy router injects \texttt{app-01-\allowbreak auth-\allowbreak credentials} and other app rules that hurt Gemma~4. On GPT-6~Luna and Haiku~5.5, where Qwen4 signs agree, \texttt{CAUSAL\_PROXY\_6} matches \texttt{CAUSAL\_SELF\_6} ($+1.1$~pp and $+2.2$~pp).
+\end{enumerate}
+
+\subsection{Frontier tier and OOD \texttt{test\_challenge} stress test (Phase~3b)}
+
+Phase~3b tests whether these conclusions generalize to strong frontier models on 30 hard L3 scenarios (18 unseen \texttt{test\_normal} L3 + 12 unseen OOD \texttt{test\_challenge} L3 introducing \texttt{amazon} and \texttt{gmail}): 360 episodes for \texttt{gpt-6.1-terra} (2 reps/arm) and 180 for \texttt{claude-sonnet-5.6} (1 rep/arm).
+Table~\ref{tab:aw_p3b} and Figure~\ref{fig:aw_live}(b) report Phase~3b:
+\begin{enumerate}\itemsep2pt
+\item \textbf{Near-ceiling bare competence leaves little room for generic AppWorld skills.} Both frontier models solve $80.0\%$--$90.0\%$ of hard L3 + OOD tasks bare ($87.5\%$ and $100.0\%$ on OOD \texttt{test\_challenge}). Consequently, \texttt{FULL\_16} vs.\ \texttt{LCTRL\_16} is indistinguishable from zero on both (\texttt{gpt-6.1-terra} $-3.33$~pp $[-16.67, +10.00]$; \texttt{claude-sonnet-5.6} $+6.67$~pp $[0.00, +16.67]$). On the exact same 18 in-distribution \texttt{test\_normal} L3 scenarios, Haiku~5.5 with \texttt{FULL\_16} or \texttt{CAUSAL\_SELF\_6} reaches $47.2\%$ at $\$0.0163$--$\$0.0164$/solve ($3.6\times$--$6.4\times$ cheaper per solve than the cheapest frontier L3 arms), while \texttt{gpt-6.1-terra} achieves its best in-distribution L3 accuracy and lowest cost under \texttt{CAUSAL\_PROXY\_6} ($77.8\%$, $\$0.0586$/solve vs.\ $69.4\%$ \texttt{FULL\_16}) before dropping to $66.7\%$ on OOD \texttt{test\_challenge} (demonstrating OOD proxy degradation on unseen apps).
+\item \textbf{Dual-mode on-demand collapse hits frontier \texttt{gpt-6.1-terra}.} Across all six models, \texttt{ONDEMAND\_16} collapses on 4 of 6 models via two distinct mechanisms. Mid-tier models under-load skills ($0.07$--$2.21$ loaded). By contrast, \texttt{gpt-6.1-terra} eagerly loads $6.77/16$ skills per episode yet collapses to $48.3\%$ ($-23.33$~pp $[-36.67, -11.67]$ vs.\ \texttt{FULL\_16}; $-31.7$~pp vs.\ \texttt{BARE}), which more than doubles cost per solve ($\$0.1350$ vs.\ $\$0.0638$). Meanwhile \texttt{claude-sonnet-5.6} loads $4.73$ skills and reaches $90.0\%$ ($-3.33$~pp $[-10.00, 0.00]$ vs.\ \texttt{FULL\_16}). On-demand progressive disclosure is a model-specific hazard across both capability tiers.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Study~2 Phase~3b frontier strong-tier TGC (\%) and cost per solve on 30 hard L3 scenarios (18 in-distribution \texttt{test\_normal} L3 + 12 OOD \texttt{test\_challenge} L3). \texttt{gpt-6.1-terra}: $n=60$/arm overall ($36$ in-dist, $24$ OOD); \texttt{claude-sonnet-5.6}: $n=30$/arm overall ($18$ in-dist, $12$ OOD).}
+\label{tab:aw_p3b}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Model & Split ($n$/arm) & \texttt{BARE} ($\$/\mathrm{sol}$) & \texttt{LCTRL\_16} & \texttt{FULL\_16} ($\$/\mathrm{sol}$) & \texttt{ONDEMAND\_16} (ld, $\$/\mathrm{sol}$) & \texttt{EMBED\_6} & \texttt{PROXY\_6} ($\$/\mathrm{sol}$) \\
+\midrule
+GPT-6.1 Terra & All 30 L3 (60)   & \textbf{80.0\%} ($.0638$) & 75.0\% & 71.7\% ($.0793$) & \textbf{48.3\%} (6.8, $.1350$) & 73.3\% & 73.3\% ($.0689$) \\
+GPT-6.1 Terra & In-dist L3 (36)  & 75.0\% ($.0635$) & 69.4\% & 69.4\% ($.0700$) & 50.0\% (6.9, $.1090$) & 72.2\% & \textbf{77.8\%} ($.0586$) \\
+GPT-6.1 Terra & OOD L3 (24)      & \textbf{87.5\%} ($.0643$) & 83.3\% & 75.0\% ($.0922$) & 45.8\% (6.5, $.1774$) & 75.0\% & 66.7\% ($.0870$) \\
+\midrule
+Sonnet 5.6    & All 30 L3 (30)   & 90.0\% ($.1161$) & 86.7\% & \textbf{93.3\%} ($.1189$) & 90.0\% (4.7, $.1288$) & 86.7\% & 90.0\% ($.1203$) \\
+Sonnet 5.6    & In-dist L3 (18)  & 83.3\% ($.1130$) & 83.3\% & \textbf{88.9\%} ($.1035$) & 88.9\% (4.7, $.1216$) & 77.8\% & 83.3\% ($.1087$) \\
+Sonnet 5.6    & OOD L3 (12)      & \textbf{100.0\%} ($.1201$) & 91.7\% & \textbf{100.0\%} ($.1394$) & 91.7\% (4.8, $.1392$) & \textbf{100.0\%} & \textbf{100.0\%} ($.1347$) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Synthesis, scope limits, and practical checklist}\label{sec:limits}
+
+\begin{table}[t]
+\centering
+\caption{Side-by-side comparison of Study~1 (single-turn OSS-Fuzz) and Study~2 (multi-turn AppWorld).}
+\label{tab:synth}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+Dimension & Study 1: Single-Turn OSS-Fuzz (38,896 eps) & Study 2: Multi-Turn AppWorld (9,540 eps) \\
+\midrule
+Content lift $\Dadj$ (4 core) & $+21.9$ to $+30.9$~pp (panel $+28.4$~pp) & Phase~1 $+18.9$--$+64.4$ ($+35.0$); Phase~3 $+1.1$--$+47.8$ ($+25.8$) \\
+Always-On scaling shape & Concave saturation (3/4; 1/4 linear) & Additive / linear (4/4) \\
+Noise calibration $E_{2p}/E_4$ & $1.00\times$--$1.01\times$ ($E_1$: $2.04\times$--$3.75\times$) & $1.012\times$--$1.014\times$ ($E_1$: $1.36\times$--$1.44\times$) \\
+Dominant stratum & Specific pattern rules (procedural null) & Procedural workflows ($z=+3.0..+6.6$) \\
+Calibrated $\ICC(E_4)$ & $0.029$--$0.117$ (88--97\% task-conditional) & $0.385$--$1.000$ (high main-effect share) \\
+On-demand disclosure & N/A (single-turn) & Collapses on 4/6 models (2 distinct modes) \\
+Live causal vs.\ embed routing & Offline proxy only & $+19.4$~pp live over TF-IDF ($+24.4$~pp over OD) \\
+Cross-family transfer boundary & $r=0.46$--$0.79$ means (aligned signs) & Qwen4 $r=0.74$--$0.76$ (Luna--Haiku $0.40$); Gemma flips ($-21.1$~pp proxy) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Across both studies (Table~\ref{tab:synth}), the free $E_{2p}$ calibration fix and length-controlled content lifts hold identically across single-turn classification and multi-turn tool-using code execution, whereas library structure depends on the execution loop: single-turn classification rewards narrow error-pattern triggers (low $\ICC$, concave saturation), while multi-turn coding rewards general execution workflows (high $\ICC$, linear climb).
+That structural distinction explains why naive semantic retrieval fails live ($-19.4$~pp vs.\ causal routing) by selecting surface-matched app docs over procedural workflows, and why per-model causal calibration still beats both full bundling ($+18.9$~pp) and cross-family proxy routing ($+21.1$~pp) whenever a target model has sign-flipped skills.
 
 \paragraph{Scope limits.}
 \begin{enumerate}\itemsep2pt
-\item \textbf{Single-turn in-context execution under a fixed harness.} OSS-Fuzz root-cause classification is deterministic, single-turn, and injects full skill bodies under one shared prompt harness. Multi-turn coding or tool-use loops remain untested; as \citet{cheng2026utility} and \citet{song2026shadowing} show, changing harnesses or shifting to autonomous metadata routing introduces additional variance and model-specific failure modes.
-\item \textbf{Structural source of low $\ICC$.} Twenty-two of the 26 skills encode error-line patterns relevant to specific failure classes, so high task-conditionality (calibrated $\ICC = 0.029$--$0.117$) is structurally expected. The substantive finding is that these specific, narrow/medium-trigger rules deliver the $+28$~pp gain while the four general procedural rules score near zero.
-\item \textbf{Curated stratum provenance.} The 7 curated Table~5 patterns originated from \citet{nourry2025fuzzing}'s full-corpus t-SNE centroids. Restricting Arm~2 strictly to the disjoint \texttt{induced+procedural} strata preserves every conclusion ($z = +5.12$ to $+7.65$ across all four models).
-\item \textbf{Offline proxy vs.\ live routing and retirement.} Section~\ref{sec:churn}'s leave-one-model-out routing gain ($134\%$--$168\%$ of full additive signal) is an offline matrix proxy and does not yet establish that causal routing beats lexical or embedding retrieval in live rollouts. Likewise, cheap-model proxy transfer supports candidate screening rather than skipping target-model checks before irreversible skill retirement \citep{wang2026beyondgain}.
+\item \textbf{Library size and task domain.} Both studies evaluate compact libraries ($L = 26$ and $L = 16$) on deterministic benchmarks (OSS-Fuzz log classification and API-only AppWorld). Larger 100+ skill libraries or multi-file repository patching (SWE-bench) where full-prompt distraction hits stronger models remain open work.
+\item \textbf{Fixed routing budget and \texttt{attr\_pool} size.} Study~2 capped routed arms at $k = 6$ skills learned from 30 attribution scenarios; adaptive $k$ or larger attribution pools may close the $-7.8$ and $-11.1$~pp point gaps between \texttt{CAUSAL\_SELF\_6} and \texttt{FULL\_16} on Haiku~5.5 and Qwen4.
+\item \textbf{Frontier replication budget.} On Phase~3b, \texttt{claude-sonnet-5.6} ran 1 rep per arm ($n = 30$) vs.\ 2 reps ($n = 60$) for \texttt{gpt-6.1-terra} ($T = 0.0$), so frontier contrasts carry $\pm 10$~pp CIs.
+\item \textbf{Study~1 curated provenance.} Study~1's 7 curated Table~5 patterns came from \citet{nourry2025fuzzing}'s full-corpus centroids; restricting Arm~2 strictly to disjoint \texttt{induced+procedural} skills preserves every conclusion ($z = +5.12$ to $+7.65$).
 \end{enumerate}
 
-\paragraph{Practical checklist for evaluating agent skill libraries.}
-Teams auditing or curating prompt skill libraries today can apply four practices directly from these results:
-(1) pair full-library evaluation with a token-matched irrelevant-skill ruler (\texttt{L-CTRL}; building on \citealp{huang2026skills,yang2026signal}) and check for model-specific sign flips rather than assuming placeholder neutrality \citep{li2026skillsv};
-(2) replace worst-case ($\Var \le 1/4$) and pooled noise formulas with the free per-task plug-in $E_{2p}$ (Eq.~\ref{eq:e2p}), cross-checked against a design-calibrated Monte Carlo null ($E_4$);
-(3) measure at least one intermediate library size beside $s=0$ and $s=L$ before claiming superadditive composition; and
-(4) audit $(j,i)$ churn rather than retiring skills on global averages, using cheap open-weight models to screen candidate libraries before paying frontier-model rollout budgets and verifying target-model impact prior to permanent retirement \citep{wang2026beyondgain}.
+\paragraph{Practical checklist for evaluating and deploying agent skill libraries.}
+\begin{enumerate}\itemsep2pt
+\item \textbf{Pair every library eval with a model-specific \texttt{L-CTRL} ruler.} Token-matched irrelevant skills with byte-identical headers separate content lift from abstention drift and usage-instruction confounds \citep{huang2026skills,yang2026signal,thangarajah2026when}.
+\item \textbf{Use $E_{2p}$ (Eq.~\ref{eq:e2p}) and check $E_4$ before computing $\ICC$ or shrinking routing weights.} Never subtract ASSAY's $1/4$ worst-case bound or pooled $\bar p(1-\bar p)$.
+\item \textbf{Test on-demand disclosure per model before shipping.} Never assume progressive disclosure is a free default: verify both loaded-skill counts (catching mid-tier abandonment) and end-to-end TGC / $\$/\mathrm{solve}$ (catching frontier tool-call disruption on models like \texttt{gpt-6.1-terra}).
+\item \textbf{Do not replace causal attribution with surface lexical/embedding retrieval.} Semantic retrieval drops procedural workflow skills that rarely share task nouns ($-19.4$~pp live).
+\item \textbf{Audit sign-flip rates before deploying a cheap proxy router.} Ultra-cheap open-weight masking (Qwen4) screens candidate libraries well for aligned families, yet loses $-21.1$~pp live on sign-flipped targets like Gemma~4 \citep{wang2026beyondgain,lan2026transfer}.
+\end{enumerate}
 
 \paragraph{Reproducibility.}
-All analytic audit code (\path{audit/audit.py}), frozen harness and analysis code (\path{panel/run_sa10.py}), offline diagnostics (\path{churn_transfer/churn_transfer.py}), figure builder (\path{figures/build_figures.py}), locked substrates, result JSONs, committed command outputs (\texttt{*\_RESULTS.txt}), and all $38,896$ clean Phase~1 and Phase~2 rollout records (zero error records, enforced by \path{tests/test_reproduce.py}) are publicly archived at \url{https://github.com/ACNoonan/task-conditional-skill-attribution}.
-The underlying OSS-Fuzz build log corpus is publicly released under the Apache~2.0 license by \citet{nourry2025fuzzing} and reconstructed verbatim by \path{data/corpus/fetch_logs.py}.
+All pre-registrations, analysis code, figure scripts, locked substrates, result JSONs, and all $48,436$ clean rollout records ($38,896$ OSS-Fuzz + $9,540$ AppWorld, zero error records, enforced by clean-checkout offline \texttt{pytest} verification) are published at \url{https://github.com/ACNoonan/task-conditional-skill-attribution} under the MIT license (Zenodo concept DOI \href{https://doi.org/10.5281/zenodo.25642555}{10.5281/zenodo.25642555}).
 
-\begin{thebibliography}{15}
+\begin{thebibliography}{19}
 \bibitem[Chen et~al.(2026)]{chen2026scaling}
 Charles Chen, Qiming Yu, Yuhang Gu, Zhuoye Huang, and the Evolvent AI Team.
 \newblock The scaling laws of skills in LLM agent systems.
@@ -402,6 +566,11 @@ Wei-Jung Huang.
 Prakhar Khatri.
 \newblock Do context files help coding agents? A two-agent ablation study on real repositories.
 \newblock \emph{arXiv preprint arXiv:2607.27250}, 2026.
+
+\bibitem[Lan et~al.(2026)]{lan2026transfer}
+Yifan Lan, Hanyu Wang, Lu Lin, and Jinghui Chen.
+\newblock Skill transfer: Adapting agent skills from strong to weak agents.
+\newblock \emph{arXiv preprint arXiv:2611.18624}, 2026.
 
 \bibitem[Li et~al.(2026)]{li2026skillsv}
 Tao Li, Junfeng Liu, Qinghua Zhao, Yifan Li, Lei Wang, Bo Shao, Xuejun Liu, and Linjun Shou.
@@ -438,6 +607,17 @@ Bo Tang, Yang Zhang, Guomian Zhuang, Wenqiang Wei, Gaoyang Zheng, Lindong Xie, Y
 Darshan Tank and Baran Nama.
 \newblock The regression tax: Decomposing why skills help---and hurt---LLM agents.
 \newblock \emph{arXiv preprint arXiv:2607.22520}, 2026.
+
+\bibitem[Thangarajah et~al.(2026)]{thangarajah2026when}
+Kishanthan Thangarajah, Boyuan Chen, and Ahmed~E. Hassan.
+\newblock When skill libraries help coding agents: Lessons for practice.
+\newblock \emph{arXiv preprint arXiv:2612.26833}, 2026.
+
+\bibitem[Trivedi et~al.(2024)]{trivedi2024appworld}
+Harsh Trivedi, Tushar Khot, Mareike Hartmann, Ruskin Manku, Vinty Dong, Edward Li, Shashank Gupta, Ashish Sabharwal, and Niranjan Balasubramanian.
+\newblock AppWorld: A controllable world of apps and people for benchmarking interactive coding agents.
+\newblock In \emph{Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (ACL)}, 2024.
+\newblock \href{https://arxiv.org/abs/2407.18901}{arXiv:2407.18901}.
 
 \bibitem[Wang et~al.(2026a)]{wang2026assay}
 Yixuan Wang, Yiyang Zhou, Yiming Liang, Congyu Zhang, Fuxiao Liu, Jiawei Zhou, and Huaxiu Yao.
