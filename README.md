@@ -4,6 +4,7 @@
 *What Agent Skill Libraries Actually Measure: Five Evaluation Confounds, a Five-Check Audit Battery, and Plain-Prompt Baselines* (Adam Noonan, 2027)
 
 - **Zenodo Concept DOI (all versions):** [https://doi.org/10.5281/zenodo.25642555](https://doi.org/10.5281/zenodo.25642555)
+- **Zenodo Preprint v3 (82,428 rollouts, 2027-01-01):** [https://doi.org/10.5281/zenodo.25890871](https://doi.org/10.5281/zenodo.25890871)
 - **Zenodo Preprint v2 (superseded claims documented in v3 Table 1):** [https://doi.org/10.5281/zenodo.25666531](https://doi.org/10.5281/zenodo.25666531)
 - **Zenodo Preprint v1 (OSS-Fuzz only):** [https://doi.org/10.5281/zenodo.25642556](https://doi.org/10.5281/zenodo.25642556)
 - **Paper PDF (Version 3 — 82,428 rollouts):** [`paper/skill-attribution-paper.pdf`](./paper/skill-attribution-paper.pdf)

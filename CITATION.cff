@@ -11,6 +11,9 @@ identifiers:
     value: "10.5281/zenodo.25642555"
     description: "Zenodo concept DOI (all versions)"
   - type: doi
+    value: "10.5281/zenodo.25890871"
+    description: "Zenodo v3 preprint and verification archive (82,428 rollouts, 2027-01-01)"
+  - type: doi
     value: "10.5281/zenodo.25666531"
     description: "Zenodo v2 preprint (superseded claims documented in v3 Table 1, 2026-12-26)"
   - type: doi
