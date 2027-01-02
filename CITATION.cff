@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this preprint, reproduction package, or dataset, please cite it."
-title: "Task-Conditional Skill Attribution: Content Lift, Noise Calibration, On-Demand Collapse, and Live Causal Routing Across Single-Turn and Multi-Turn Agents"
+title: "What Agent Skill Libraries Actually Measure: Five Evaluation Confounds, a Five-Check Audit Battery, and Plain-Prompt Baselines"
 type: article
-version: "v2"
-date-released: "2026-12-26"
+version: "v3"
+date-released: "2027-01-01"
 doi: "10.5281/zenodo.25642555"
 url: "https://doi.org/10.5281/zenodo.25642555"
 identifiers:
@@ -12,28 +12,25 @@ identifiers:
     description: "Zenodo concept DOI (all versions)"
   - type: doi
     value: "10.5281/zenodo.25666531"
-    description: "Zenodo v2 preprint (OSS-Fuzz + AppWorld, 2026-12-26)"
+    description: "Zenodo v2 preprint (superseded claims documented in v3 Table 1, 2026-12-26)"
   - type: doi
     value: "10.5281/zenodo.25642556"
     description: "Zenodo v1 preprint (single-turn OSS-Fuzz, 2026-12-25)"
 abstract: >-
-  Coding-agent harnesses and specifications such as SKILL.md and AGENTS.md
-  (used in Claude Code, Codex, and Cursor) instruct teams to store API quirks,
-  error-log patterns, and coding checklists as reusable text skills. We audit
-  masking-based skill attribution mathematically and run two pre-registered
-  studies totaling 48,436 clean rollouts across six models from four labs:
-  single-turn build-log classification on OSS-Fuzz and multi-turn interactive
-  Python coding on AppWorld. Real skill text beats token-matched decoy text by
-  22 to 31 percentage points in build-log classification and by 19 to 64 points
-  in multi-turn coding, cutting cost per solved task by 2.6x to 5.5x. Standard
-  masking formulas over-subtract variance by up to 3.75x and erase task
-  differences; a free per-task variance plug-in (E2p) matches exact null
-  calibration within 1.4% on all eight masking runs. On-demand loading
-  collapses on 4 of 6 models, including frontier gpt-6.1-terra (-23.3 pp
-  despite loading 6.77 skills). On unseen AppWorld tasks, calibrated causal
-  routing beats keyword retrieval by 19.4 pp because keyword matching drops
-  general workflow habits, and self-calibrated routing beats both full
-  injection (+18.9 pp) and proxy routing (+21.1 pp) on sign-flipped Gemma 4.
+  Coding-agent specifications such as SKILL.md and AGENTS.md package procedural
+  advice into reusable libraries, yet standard skill benchmarks rarely test
+  whether observed gains come from task-specific skill packaging or from
+  evaluation confounds and plain task instructions. Across 82,428 clean
+  rollouts (79,732 main experimental plus 2,696 pilot, screen, and load-check
+  rollouts) on six models from four labs spanning OSS-Fuzz, AppWorld, and
+  SkillsBench, blind cross-family audits and follow-up experiments overturned
+  every task-specific attribution claim in our earlier preprint while
+  confirming aggregate library-versus-decoy lift and noise calibration. We
+  document five recurring evaluation confounds, release a standalone five-check
+  Python audit battery (skill_audit.py), and report a pre-registered 5,232-
+  episode AppWorld ablation showing that six plain-prompt AppWorld instruction
+  paragraphs capture most of the pooled lift of a 16-skill library while
+  explicit skill packaging adds no pooled gain.
 authors:
   - family-names: Noonan
     given-names: Adam

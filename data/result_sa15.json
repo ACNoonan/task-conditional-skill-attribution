@@ -1,0 +1,329 @@
+{
+ "n_scenarios_planned": 60,
+ "n_scenarios_complete": 60,
+ "missing_share_by_arm": {
+  "BARE": 0.0,
+  "BASEPLUS": 0.0,
+  "LCTRL": 0.0,
+  "FULL": 0.0,
+  "APP_MATCH": 0.0,
+  "APP_MISMATCH": 0.0
+ },
+ "baseplus_success_by_model": {
+  "qwen4": 0.0,
+  "gpt6luna": 0.175,
+  "haiku55": 0.4333,
+  "gemma4": 0.1167
+ },
+ "lctrl_over_full_turn1_tokens": {
+  "qwen4": 0.9762,
+  "gpt6luna": 0.9583,
+  "haiku55": 1.0494,
+  "gemma4": 0.9665
+ },
+ "preconditions": {
+  "P0_missing_under_2pct_every_arm": true,
+  "P0b_enough_complete_scenarios": true,
+  "P1_baseplus_in_band_on_2_of_4": true,
+  "P3_lctrl_tokens_within_6pct": true
+ },
+ "arm_success_pct": {
+  "BARE": {
+   "qwen4": 1.7,
+   "gpt6luna": 14.2,
+   "haiku55": 18.3,
+   "gemma4": 5.0,
+   "pooled": 9.8
+  },
+  "BASEPLUS": {
+   "qwen4": 0.0,
+   "gpt6luna": 17.5,
+   "haiku55": 43.3,
+   "gemma4": 11.7,
+   "pooled": 18.1
+  },
+  "LCTRL": {
+   "qwen4": 2.5,
+   "gpt6luna": 13.3,
+   "haiku55": 45.0,
+   "gemma4": 19.2,
+   "pooled": 20.0
+  },
+  "FULL": {
+   "qwen4": 24.2,
+   "gpt6luna": 18.3,
+   "haiku55": 63.3,
+   "gemma4": 29.2,
+   "pooled": 33.8
+  },
+  "APP_MATCH": {
+   "qwen4": 0.0,
+   "gpt6luna": 12.5,
+   "haiku55": 45.0,
+   "gemma4": 18.3,
+   "pooled": 19.0
+  },
+  "APP_MISMATCH": {
+   "qwen4": 0.0,
+   "gpt6luna": 10.8,
+   "haiku55": 49.2,
+   "gemma4": 16.7,
+   "pooled": 19.2
+  }
+ },
+ "contrasts_pp": {
+  "B1_baseplus_minus_bare": {
+   "pooled": [
+    8.33,
+    5.0,
+    11.88
+   ],
+   "by_model": {
+    "qwen4": [
+     -1.67,
+     -4.17,
+     0.0
+    ],
+    "gpt6luna": [
+     3.33,
+     -5.0,
+     12.5
+    ],
+    "haiku55": [
+     25.0,
+     15.83,
+     35.0
+    ],
+    "gemma4": [
+     6.67,
+     0.83,
+     12.5
+    ]
+   }
+  },
+  "B2_full_minus_baseplus": {
+   "pooled": [
+    15.62,
+    11.25,
+    20.0
+   ],
+   "by_model": {
+    "qwen4": [
+     24.17,
+     15.0,
+     33.33
+    ],
+    "gpt6luna": [
+     0.83,
+     -8.33,
+     10.0
+    ],
+    "haiku55": [
+     20.0,
+     10.0,
+     30.0
+    ],
+    "gemma4": [
+     17.5,
+     7.5,
+     27.5
+    ]
+   }
+  },
+  "B3_match_minus_mismatch": {
+   "pooled": [
+    -0.21,
+    -3.96,
+    3.75
+   ],
+   "by_model": {
+    "qwen4": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gpt6luna": [
+     1.67,
+     -5.83,
+     8.33
+    ],
+    "haiku55": [
+     -4.17,
+     -15.0,
+     6.67
+    ],
+    "gemma4": [
+     1.67,
+     -6.67,
+     10.0
+    ]
+   }
+  },
+  "ruler_lctrl_minus_baseplus": {
+   "pooled": [
+    1.88,
+    -1.46,
+    5.0
+   ],
+   "by_model": {
+    "qwen4": [
+     2.5,
+     0.0,
+     5.83
+    ],
+    "gpt6luna": [
+     -4.17,
+     -11.67,
+     3.33
+    ],
+    "haiku55": [
+     1.67,
+     -6.67,
+     9.17
+    ],
+    "gemma4": [
+     7.5,
+     1.67,
+     14.17
+    ]
+   }
+  },
+  "B2adj_full_minus_lctrl": {
+   "pooled": [
+    13.75,
+    9.17,
+    18.12
+   ],
+   "by_model": {
+    "qwen4": [
+     21.67,
+     13.33,
+     30.83
+    ],
+    "gpt6luna": [
+     5.0,
+     -2.5,
+     13.33
+    ],
+    "haiku55": [
+     18.33,
+     7.5,
+     29.17
+    ],
+    "gemma4": [
+     10.0,
+     0.0,
+     20.0
+    ]
+   }
+  },
+  "match_minus_baseplus": {
+   "pooled": [
+    0.83,
+    -2.5,
+    4.17
+   ],
+   "by_model": {
+    "qwen4": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gpt6luna": [
+     -5.0,
+     -13.33,
+     3.33
+    ],
+    "haiku55": [
+     1.67,
+     -8.33,
+     11.67
+    ],
+    "gemma4": [
+     6.67,
+     -1.67,
+     15.0
+    ]
+   }
+  },
+  "mismatch_minus_baseplus": {
+   "pooled": [
+    1.04,
+    -2.71,
+    4.79
+   ],
+   "by_model": {
+    "qwen4": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "gpt6luna": [
+     -6.67,
+     -15.0,
+     1.67
+    ],
+    "haiku55": [
+     5.83,
+     -3.33,
+     15.83
+    ],
+    "gemma4": [
+     5.0,
+     -2.5,
+     13.33
+    ]
+   }
+  },
+  "full_minus_bare": {
+   "pooled": [
+    23.96,
+    19.17,
+    28.96
+   ],
+   "by_model": {
+    "qwen4": [
+     22.5,
+     13.33,
+     32.5
+    ],
+    "gpt6luna": [
+     4.17,
+     -4.17,
+     12.5
+    ],
+    "haiku55": [
+     45.0,
+     34.17,
+     55.83
+    ],
+    "gemma4": [
+     24.17,
+     15.0,
+     34.17
+    ]
+   }
+  }
+ },
+ "B3_on_subsets_pp": {
+  "label_count_matches_gold_num_apps": {
+   "n": 41,
+   "pooled": [
+    0.3,
+    -3.96,
+    4.57
+   ]
+  },
+  "has_non_phone_match_skill": {
+   "n": 34,
+   "pooled": [
+    1.84,
+    -3.68,
+    7.72
+   ]
+  }
+ },
+ "ruler_excludes_zero": false,
+ "verdict": "LIBRARY-ADDS",
+ "substrate_sha256": "d855553e2d8cd1d9a175a10d2b28c7d0da8f0b13baf20222ec3040e39c9abc32"
+}

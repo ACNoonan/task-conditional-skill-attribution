@@ -1,0 +1,28 @@
+{
+ "n_pilot_scenarios": 8,
+ "ok_by_arm": {
+  "GEN_TEXT": 32,
+  "GEN_SKILL": 32,
+  "LCTRL6": 32,
+  "APP10": 32
+ },
+ "missing_share_by_arm": {
+  "GEN_TEXT": 0.0,
+  "GEN_SKILL": 0.0,
+  "LCTRL6": 0.0,
+  "APP10": 0.0
+ },
+ "lctrl6_over_genskill_turn1_tokens": {
+  "qwen4": 1.0077,
+  "gpt6luna": 0.992,
+  "haiku55": 1.0213,
+  "gemma4": 0.973
+ },
+ "total_cost_usd": 1.0267,
+ "gates": {
+  "pilot_missing_under_2pct_every_arm": true,
+  "pilot_lctrl6_tokens_within_6pct": true,
+  "pilot_cost_under_cap": true
+ },
+ "pilot_passed": true
+}
