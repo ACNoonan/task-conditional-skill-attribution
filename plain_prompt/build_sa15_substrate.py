@@ -51,7 +51,8 @@ def main() -> None:
     chal = sorted({l.strip().split("_")[0] for l in (DATA / "datasets" / "test_challenge.txt").read_text().splitlines() if l.strip()})
     skills = json.loads((HERE / "sa11_skills.json").read_text())
     single = {s["id"]: s["apps"][0] for s in skills["real_skills"] if len(s["apps"]) == 1 and s["apps"][0] != "all"}
-    assert len(single) == 10 and set(single.values()) == set(CORE)
+    if not (len(single) == 10 and set(single.values()) == set(CORE)):
+        raise ValueError("Unexpected single-app skill mapping")
     elig = []
     for s in chal:
         if s in used or s in train:
@@ -74,7 +75,8 @@ def main() -> None:
                 seq.append(by[d].pop(0))
     pilot = [t for t in seq if t["scenario_id"] in PILOT_FROZEN]
     scored = [t for t in seq if t["scenario_id"] not in PILOT_FROZEN][:N_SCORED]
-    assert len(pilot) == N_PILOT and len(scored) == N_SCORED and not ({t["scenario_id"] for t in pilot} & {t["scenario_id"] for t in scored})
+    if not (len(pilot) == N_PILOT and len(scored) == N_SCORED and not ({t["scenario_id"] for t in pilot} & {t["scenario_id"] for t in scored})):
+        raise ValueError("Pilot/scored pool size or disjointness check failed")
     for t in pilot + scored:
         r = np.random.default_rng(int(hashlib.sha256(f"{SEED}|{t['scenario_id']}".encode()).hexdigest()[:8], 16))
         match = sorted(j for j, a in single.items() if a in t["apps"])
@@ -87,7 +89,8 @@ def main() -> None:
             continue
         t["app_match"] = sorted(r.choice(match, k, replace=False).tolist())
         t["app_mismatch"] = sorted(r.choice(mism, k, replace=False).tolist())
-        assert not set(t["app_match"]) & set(t["app_mismatch"])
+        if set(t["app_match"]) & set(t["app_mismatch"]):
+            raise ValueError(f"Overlap between app_match and app_mismatch on {t['scenario_id']}")
     out = {"seed": SEED, "eligible": len(elig), "unused_challenge": len([s for s in chal if s not in used and s not in train]),
            "core_apps": CORE, "single_app_skills": single, "pilot_pool": pilot, "scored_pool": scored}
     (HERE / "sa15_substrate.json").write_text(json.dumps(out, indent=1))

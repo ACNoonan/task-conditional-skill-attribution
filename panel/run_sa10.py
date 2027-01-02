@@ -497,7 +497,8 @@ def build_real_skills(induce_logs: list[dict]) -> list[dict]:
     skills += B8.induce_skills(induce_logs, rng)
     for sid, body, src in B8.PROCEDURAL:
         skills.append(B8.fmt(sid, "procedural", body, {"kind": "procedural", "cite": src}))
-    assert len(skills) == 26
+    if len(skills) != 26:
+        raise ValueError(f"Expected 26 skills, got {len(skills)}")
     return skills
 
 
@@ -506,7 +507,8 @@ def build_lctrl_skills() -> list[dict]:
         B8.fmt(sid, "length-control", body, {"kind": "length-control"})
         for sid, body in LCTRL_SKILLS
     ]
-    assert len(out) == 26
+    if len(out) != 26:
+        raise ValueError(f"Expected 26 lctrl skills, got {len(out)}")
     return out
 
 
@@ -514,7 +516,8 @@ def build_low_coherence_masks(
     n_skills: int, n_masks: int, f: float, max_r: float, seed: int
 ) -> list[list[int]]:
     per = round(f * n_masks)
-    assert per * 2 == n_masks
+    if per * 2 != n_masks:
+        raise ValueError(f"n_masks must be even for f={f}, got {n_masks}")
     max_dot = int(math.floor(max_r * n_masks + 1e-9))
     rng = np.random.default_rng(seed)
     rows = []
@@ -535,7 +538,8 @@ def build_low_coherence_masks(
     M = np.asarray(rows)
     R = (M @ M.T) / n_masks
     np.fill_diagonal(R, 0.0)
-    assert float(np.abs(R).max()) <= max_r + 1e-9
+    if float(np.abs(R).max()) > max_r + 1e-9:
+        raise ValueError(f"Max off-diagonal correlation {float(np.abs(R).max())} exceeded {max_r}")
     return [[j for j in range(n_skills) if M[j, m] == 1] for m in range(n_masks)]
 
 
@@ -701,7 +705,8 @@ def phase_screen():
         raise SystemExit("Phase 0 smoke did not pass")
 
     labels, induce_logs, fresh_elig, sa08_ids = load_fresh_pool()
-    assert len(fresh_elig) == 151, f"expected 151 fresh eligible logs, found {len(fresh_elig)}"
+    if len(fresh_elig) != 151:
+        raise ValueError(f"expected 151 fresh eligible logs, found {len(fresh_elig)}")
 
     hits_by_model: dict[str, dict[str, int]] = {}
     screen_stats = {}

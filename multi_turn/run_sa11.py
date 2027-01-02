@@ -437,7 +437,8 @@ def check_key() -> None:
     if not api_key:
         sys.exit("OPENROUTER_API_KEY missing; run via `keys run -- ...`")
     fp = hashlib.sha256(api_key.encode()).hexdigest()[:12]
-    assert fp == KEY_FINGERPRINT, f"Wrong OPENROUTER_API_KEY fingerprint: {fp} != {KEY_FINGERPRINT}"
+    if fp != KEY_FINGERPRINT:
+        raise ValueError(f"Wrong OPENROUTER_API_KEY fingerprint: {fp} != {KEY_FINGERPRINT}")
 
 
 def execute_jobs(jobs: list[dict], cache_path: Path, cap_usd: float) -> None:

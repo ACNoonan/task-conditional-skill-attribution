@@ -411,7 +411,8 @@ def main() -> None:
     if not args.unblind or not card_locked():
         raise SystemExit("SA-12 is not locked (or --unblind missing): refusing to score the real contrast.")
     d = load_sa10()
-    assert d["n_missing"] == 0, f"P0 failed: {d['n_missing']} missing Arm 2 records"
+    if d["n_missing"] != 0:
+        raise ValueError(f"P0 failed: {d['n_missing']} missing Arm 2 records")
     ids = [t["id"] for t in d["tasks"]]
     texts = [t["text"] for t in d["tasks"]]
     out = {"card": "SA-12", "seed": SEED, "budget": BUDGET}
@@ -419,7 +420,8 @@ def main() -> None:
         cand = candidates(d["cols"], primary)
         feat = text_features(texts, ids, [d["cols"][j]["text"] for j in cand])
         fold_sizes = np.bincount(feat["fold"]).tolist()
-        assert fold_sizes == [len(ids) // N_FOLDS] * N_FOLDS, f"P1 failed: {fold_sizes}"
+        if fold_sizes != [len(ids) // N_FOLDS] * N_FOLDS:
+            raise ValueError(f"P1 failed: {fold_sizes}")
         for budget in ((BUDGET, 13) if primary else (BUDGET,)):
             res = evaluate(feat, d["X"], d["Ys"], cand, budget=budget)
             con = contrasts(res["values"], SLUGS)

@@ -321,7 +321,8 @@ def load_sa13() -> dict:
     Es, Vs, recs_by, stats = {}, {}, {}, {}
     for slug in SLUGS:
         skills = sub["arm2_skills_by_model"][slug]
-        assert [c["id"] for c in skills] == [c["id"] for c in cols], f"skill order differs for {slug}"
+        if [c["id"] for c in skills] != [c["id"] for c in cols]:
+            raise ValueError(f"skill order differs for {slug}")
         recs = {}
         path = HERE / f"rollouts_sa13_{slug}.jsonl"
         for line in path.read_text().splitlines() if path.exists() else []:

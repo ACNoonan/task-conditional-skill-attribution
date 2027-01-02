@@ -162,7 +162,8 @@ def analyse_arm2_matrix(
     """Full Arm 2 two-way decomposition, E1/E2/E2p/E4 noise calibration, ICC, and planted-null audit."""
     K, L = X.shape
     M = Y.shape[1]
-    assert L == len(skill_ids)
+    if L != len(skill_ids):
+        raise ValueError(f"X width {L} != len(skill_ids) {len(skill_ids)}")
     C_all = compute_C_matrix(X, Y)
 
     real_idx = [j for j, sid in enumerate(skill_ids) if strata_map.get(sid) != "control"]

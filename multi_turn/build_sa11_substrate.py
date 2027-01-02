@@ -89,7 +89,8 @@ def tfidf_route(instruction: str, real_skills: list[dict], k: int = ROUTING_K) -
 
 def build_low_coherence_masks(n_masks: int, n_skills: int, max_r: float, seed: int) -> tuple[list[list[int]], float]:
     """Balanced columns (each skill present in exactly n_masks//2 masks) with pairwise |r| <= max_r."""
-    assert n_masks % 2 == 0
+    if n_masks % 2 != 0:
+        raise ValueError(f"n_masks must be even, got {n_masks}")
     rng = np.random.default_rng(seed)
     half = n_masks // 2
     # Start with balanced columns and greedy random search
@@ -128,7 +129,8 @@ def build_low_coherence_masks(n_masks: int, n_skills: int, max_r: float, seed: i
                 best_X = X
                 if mr <= max_r:
                     break
-    assert best_X is not None and best_max_r <= max_r + 1e-9, f"Failed max_r={max_r}, got {best_max_r}"
+    if best_X is None or best_max_r > max_r + 1e-9:
+        raise ValueError(f"Failed max_r={max_r}, got {best_max_r}")
     return best_X.tolist(), round(best_max_r, 4)
 
 
@@ -244,7 +246,8 @@ def main() -> None:
     real_skills = skills_data["real_skills"]
     planted_nulls = skills_data["planted_nulls"]
     lctrl_skills = skills_data["lctrl_skills"]
-    assert len(real_skills) == 16 and len(planted_nulls) == 2 and len(lctrl_skills) == 16
+    if not (len(real_skills) == 16 and len(planted_nulls) == 2 and len(lctrl_skills) == 16):
+        raise ValueError("Unexpected skill counts in sa11_skills.json")
 
     def load_scenarios(split: str) -> list[dict]:
         """Return 1 deterministic task (`<scen>_1`) per unique scenario in `split`."""
@@ -273,9 +276,8 @@ def main() -> None:
     tc_scens = load_scenarios("test_challenge")
     train_scen_ids = {t.split("_")[0] for t in load_task_ids("train")}
 
-    assert len(dev_scens) == 19
-    assert len(tn_scens) == 56
-    assert len(tc_scens) == 139
+    if len(dev_scens) != 19 or len(tn_scens) != 56 or len(tc_scens) != 139:
+        raise ValueError(f"Unexpected split counts: dev={len(dev_scens)} tn={len(tn_scens)} tc={len(tc_scens)}")
 
     # Partition test_normal (56 scenarios) stratified by difficulty into:
     #   - 11 scenarios for attr_pool (4 L1, 4 L2, 3 L3)
