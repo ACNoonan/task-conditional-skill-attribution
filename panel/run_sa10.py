@@ -808,7 +808,8 @@ def phase_screen():
             chosen.append(pick)
             chosen_ids.add(pick["id"])
 
-    assert len(chosen) == M_EVAL
+    if len(chosen) != M_EVAL:
+        raise ValueError(f"Expected {M_EVAL} chosen tasks, got {len(chosen)}")
     chosen.sort(key=lambda r: r["id"])
 
     # Verify <=15% bare ceiling guard on EVERY model
@@ -866,7 +867,8 @@ def phase_screen():
                 {"kind": "planted-oracle", "task_id": t["id"], "project": t["project"],
                  "label": t["label"], "screen_hits": t["screen_hits"][s]},
             ))
-        assert len(sk) == 32
+        if len(sk) != 32:
+            raise ValueError(f"Expected 32 arm2 skills for {s}, got {len(sk)}")
         arm2_skills_by_model[s] = sk
 
     arm2_masks = build_low_coherence_masks(32, ARM2_MASKS, ARM2_F, ARM2_MAX_R_BUILD, SEED + 4)
@@ -880,7 +882,8 @@ def phase_screen():
     overlap_members = set()
     for sk in real_skills:
         overlap_members |= (set(sk["source"].get("member_ids") or []) & eval_ids)
-    assert not overlap_induce and not overlap_sa08 and not overlap_members
+    if overlap_induce or overlap_sa08 or overlap_members:
+        raise ValueError("Split leakage detected across induce/SA-08/eval sets")
 
     sub = {
         "seed": SEED,
@@ -1060,7 +1063,8 @@ def analyse_one_model(m_spec: dict, sub: dict, chains_doc: dict, seed_offset: in
     L = len(arm2_skills)
 
     screen_in_main = sum(1 for k in cache if k.startswith("screen|"))
-    assert screen_in_main == 0, f"screening leakage in {cache_p.name}!"
+    if screen_in_main != 0:
+        raise ValueError(f"screening leakage in {cache_p.name}!")
 
     raw_errors = 0
     if cache_p.exists():

@@ -301,21 +301,25 @@ def main() -> None:
     attr_ids = {s["scenario_id"] for s in attr_pool}
     hold_ids = {s["scenario_id"] for s in holdout_normal}
     strong_ids = {s["scenario_id"] for s in strong_l3_pool}
-    assert len(attr_pool) == 30 and len(attr_ids) == 30
-    assert len(holdout_normal) == 45 and len(hold_ids) == 45
-    assert len(strong_l3_pool) == 30 and len(strong_ids) == 30
-    assert not (attr_ids & train_scen_ids)
-    assert not (hold_ids & train_scen_ids)
-    assert not (strong_ids & train_scen_ids)
-    assert not (attr_ids & hold_ids)
-    assert not (attr_ids & strong_ids)
+    if not (
+        len(attr_pool) == 30 and len(attr_ids) == 30
+        and len(holdout_normal) == 45 and len(hold_ids) == 45
+        and len(strong_l3_pool) == 30 and len(strong_ids) == 30
+        and not (attr_ids & train_scen_ids)
+        and not (hold_ids & train_scen_ids)
+        and not (strong_ids & train_scen_ids)
+        and not (attr_ids & hold_ids)
+        and not (attr_ids & strong_ids)
+    ):
+        raise ValueError("Pool size or disjointness check failed in build_sa11_substrate")
 
     # Reliability subset: 15 stratified scenarios inside attr_pool (all 19 dev + 11 tn -> pick 15 balanced)
     attr_by_d = {1: [], 2: [], 3: []}
     for s in attr_pool:
         attr_by_d[s["difficulty"]].append(s["task_id"])
     rel_tasks = attr_by_d[1][:6] + attr_by_d[2][:6] + attr_by_d[3][:3]
-    assert len(rel_tasks) == RELIABILITY_M
+    if len(rel_tasks) != RELIABILITY_M:
+        raise ValueError(f"Expected {RELIABILITY_M} reliability tasks, got {len(rel_tasks)}")
 
     # Nested prefix chains (3 permutations of 16 real skills, stratified so first 4 always include 1 tpl + 3 app)
     tpl_ids = [s["id"] for s in real_skills if s["stratum"] == "procedural"]
@@ -332,7 +336,8 @@ def main() -> None:
             chunk = [t_shuf[blk]] + a_shuf[blk * 3 : (blk + 1) * 3]
             rng.shuffle(chunk)
             order.extend(chunk)
-        assert len(order) == 16 and len(set(order)) == 16
+        if len(order) != 16 or len(set(order)) != 16:
+            raise ValueError("Ladder permutation must contain 16 unique skills")
         chains.append({"chain_id": c_idx, "skill_order": order})
 
     # Balanced low-coherence masking matrices
