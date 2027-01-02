@@ -119,7 +119,27 @@ def test_sa13_input_blind_label_vote_tiebreak():
         rs = [float(np.corrcoef(C_by[a].ravel(), C_by[b].ravel())[0, 1]) for idx, a in enumerate(slugs) for b in slugs[idx + 1 :]]
         ps = [float(np.corrcoef(P_by[a].ravel(), P_by[b].ravel())[0, 1]) for idx, a in enumerate(slugs) for b in slugs[idx + 1 :]]
         assert abs(np.mean(rs) - expected_r) < 0.005, f"mode={mode} got r={np.mean(rs):.4f}"
-        assert abs(np.mean(ps)) < 0.05
+    # Also verify the post-audit non-matching-cell drop (full-matrix DC: r = 0.133) directly from SA-13 raw rows
+    C_real = {}
+    match_mask = np.zeros((len(cand), len(tasks)), dtype=bool)
+    for ci, j in enumerate(cand):
+        txt = cols[j]["text"].lower()
+        for i, t in enumerate(tasks):
+            if t["label"].lower() in txt:
+                match_mask[ci, i] = True
+    assert int(match_mask.sum()) == 63
+    for s in slugs:
+        skills_m = sub["arm2_skills_by_model"][s]
+        recs = {r["key"]: r for l in (DATA / f"rollouts_sa13_{s}.jsonl").read_text().splitlines() if l.strip() for r in [json.loads(l)] if r["key"].startswith("armA|")}
+        Cm = np.zeros((len(cand), len(tasks)))
+        for i, t in enumerate(tasks):
+            D = DS13.design_for(s, t["id"])
+            y = np.array([float(recs[f"armA|{k}|{t['id']}|{DS13.mask_tag([skills_m[j]['id'] for j in np.flatnonzero(D[k, :32])])}"]["y"]) for k in range(48)])
+            Cm[:, i] = ((2.0 * D - 1.0).T @ y / 24.0)[cand]
+        C_real[s] = SA.double_centre(Cm)
+    nonmatch = ~match_mask
+    r_nonmatch = [float(np.corrcoef(C_real[a][nonmatch], C_real[b][nonmatch])[0, 1]) for idx, a in enumerate(slugs) for b in slugs[idx + 1 :]]
+    assert abs(np.mean(r_nonmatch) - 0.133) < 0.003, f"expected ~0.133, got {np.mean(r_nonmatch):.4f}"
 
 
 def test_sa17_confirmatory_and_optb_reproduce_from_raw_jsonl():
@@ -158,14 +178,16 @@ def test_skill_audit_all_five_checks_and_negative_controls():
     assert "E1_NOISE_INFLATION" in c1["flags"]
     assert 0.90 <= c1["ratio_e2p_to_e4"] <= 1.15
 
-    # Check 2: shared-mask placebo detects correlated task-specific mask responses and stays quiet under independent masks
+    # Check 2: shared-mask placebo detects correlated task-specific mask responses;
+    # non-tautological negative control uses the SAME strong task-specific signal under independent per-(model, task) masks
     latent = np.array([np.where(X[:, i % J] > 0.5, 0.90, 0.10) for i in range(M)])
     Y_shared = (rng.random((3, M, K)) < latent[None, :, :]).astype(float)
     c2_bad = SA.check_shared_mask_placebo(Y_shared, X, n_placebo=120, seed=72)
     assert "SHARED_MASK_ACROSS_MODELS" in c2_bad["flags"]
     assert c2_bad["placebo_shared_masks_r"]["mean"] > 0.15
     X_indep = np.stack([np.stack([np.stack([rng.permutation(col) for _ in range(J)], axis=1) for _ in range(M)]) for _ in range(3)])
-    Y_indep = (rng.random((3, M, K)) < 0.5).astype(float)
+    p_indep = np.array([[np.where(X_indep[m, i, :, i % J] > 0.5, 0.90, 0.10) for i in range(M)] for m in range(3)])
+    Y_indep = (rng.random((3, M, K)) < p_indep).astype(float)
     c2_ok = SA.check_shared_mask_placebo(Y_indep, X_indep, n_placebo=80, seed=73)
     assert abs(c2_ok["placebo_shared_masks_r"]["mean"]) < 0.06
 

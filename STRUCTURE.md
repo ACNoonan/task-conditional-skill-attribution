@@ -32,7 +32,10 @@ paper/           Self-contained LaTeX source and compiled v3 PDF (15 pages)
 tests/           Stranger-runnable rollout integrity, negative-control, and golden-number tests
 ```
 
-Every offline analysis claim directory pairs its executable Python script with committed
+Every offline analysis claim directory pairs its executable Python script(s) with committed
 `*_RESULTS.txt` output so a reader can re-run every offline analysis at $0 and diff their
-output against ours. Live runner and substrate-builder scripts (`run_*.py`, `build_*_substrate.py`)
-are archived for provenance and require OpenRouter API access or an AppWorld checkout to re-run.
+output against ours (note: `plain_prompt/analyse_sa13.py --stage final` exits non-zero by design
+because `SA-13` was voided on `qwen4` P0; its `--stage a` pre-gate output is recorded in
+`plain_prompt_RESULTS.txt`). Live runner and substrate-builder scripts (`run_*.py`,
+`build_*_substrate.py`) are archived for provenance and require OpenRouter API access or an
+AppWorld checkout to re-run.

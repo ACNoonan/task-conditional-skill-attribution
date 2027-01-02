@@ -1914,6 +1914,37 @@
  },
  "digest": "cff51ad90d697e2cb803cdb05c858cfa97c090e1d8be0d4ad40a729706d4f995"
 }
+=== SA-13 STAGE A PRE-GATE ===
+{
+ "P0_complete_and_parsed": true,
+ "P0_detail": {
+  "haiku55": {
+   "armA_missing": 0,
+   "armA_parse_fail": 0.0031
+  },
+  "gpt6luna": {
+   "armA_missing": 0,
+   "armA_parse_fail": 0.0
+  },
+  "qwen4": {
+   "armA_missing": 0,
+   "armA_parse_fail": 0.0547
+  },
+  "gemma4": {
+   "armA_missing": 0,
+   "armA_parse_fail": 0.0
+  }
+ },
+ "P1_designs_orthogonal": true,
+ "P1_detail": {
+  "digest_matches_pin": true,
+  "orthogonal_and_balanced": true,
+  "rows_9_to_23": true,
+  "all_distinct_modulo_row_order": true,
+  "passed": true
+ },
+ "choices_sha256": "7351614f19c000bb22b84daa7bf2ab2d9b7703a5a3cdc5ed9a941f5474546032"
+}
 === SA-12 OFFLINE REPLAY ===
 {
  "label": "ROUTING-HAS-OFFLINE-HEADROOM",

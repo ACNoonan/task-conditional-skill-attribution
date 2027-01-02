@@ -449,7 +449,7 @@ def check_selective_winner(
     z_naive = nd.inv_cdf(1.0 - alpha / 2.0)
     z_bonf = nd.inv_cdf(1.0 - alpha / (2.0 * K))
 
-    # Correlated max critical value (matching ml-toolbox si.wilson_winner_ci)
+    # Correlated max critical value (wilson_winner_ci)
     Sigma = np.cov(S, rowvar=False, ddof=1) / n
     if Sigma.ndim == 0:
         Sigma = np.array([[float(Sigma)]])

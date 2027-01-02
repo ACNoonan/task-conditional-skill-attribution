@@ -30,7 +30,9 @@ abstract: >-
   Python audit battery (skill_audit.py), and report a pre-registered 5,232-
   episode AppWorld ablation showing that six plain-prompt AppWorld instruction
   paragraphs capture most of the pooled lift of a 16-skill library while
-  explicit skill packaging adds no pooled gain.
+  explicit skill packaging showed no statistically significant pooled
+  difference (+1.48 pp [-2.97, 6.14] on Pool A; +1.04 pp [-3.33, 5.42] on
+  Pool B).
 authors:
   - family-names: Noonan
     given-names: Adam

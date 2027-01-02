@@ -8,6 +8,7 @@ and writes vector PDFs + 200-DPI PNG previews into figures/.
 """
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -55,7 +56,7 @@ C_GRAY = "#5c646d"
 
 
 def save(fig, stem: str) -> None:
-    fig.savefig(FIG_DIR / f"{stem}.pdf", bbox_inches="tight")
+    fig.savefig(FIG_DIR / f"{stem}.pdf", bbox_inches="tight", metadata={"CreationDate": None})
     fig.savefig(FIG_DIR / f"{stem}.png", dpi=200, bbox_inches="tight")
     plt.close(fig)
     print(f"wrote {stem}.pdf/.png")
@@ -349,6 +350,12 @@ def fig5_ondemand_collapse(r11: dict, audit: dict) -> None:
 
 
 def main() -> None:
+    global FIG_DIR
+    ap = argparse.ArgumentParser(description="Build Version 3 figures.")
+    ap.add_argument("--out-dir", type=Path, default=FIG_DIR, help="Output directory for PDF/PNG figures")
+    args = ap.parse_args()
+    FIG_DIR = args.out_dir
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
     audit = json.loads(AUDIT_PATH.read_text())
     r11 = json.loads((LANE / "result_sa11.json").read_text())
     r17 = json.loads((LANE / "result_sa17.json").read_text())

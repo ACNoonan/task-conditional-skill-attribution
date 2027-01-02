@@ -1,9 +1,9 @@
 % What Agent Skill Libraries Actually Measure (v3) --- Zenodo Preprint
 %
 % Self-contained LaTeX source with embedded bibliography and vector PDF figures
-% generated from committed experiment artifacts by paper/build_figures_v3.py.
-% Compiles with stock pdflatex:
-%   cd paper && pdflatex skill-attribution-paper.tex && pdflatex skill-attribution-paper.tex
+% generated from committed experiment artifacts by figures/build_figures_v3.py.
+% Compiles with stock pdflatex from the repository root:
+%   pdflatex -output-directory=paper paper/skill-attribution-paper.tex && pdflatex -output-directory=paper paper/skill-attribution-paper.tex
 
 \documentclass[11pt]{article}
 
@@ -49,7 +49,7 @@ Subsequent blind cross-family audits and follow-up experiments expanding our cor
 
 First, worst-case variance bounds ($1/4$) in masking attribution inflate estimated noise by $1.35\times$--$3.73\times$ across all eight masking runs; a free per-task plug-in ($E_{2p}$) matches Monte Carlo Bernoulli null calibration ($E_4$) within $1.3\%$, while naive post-selection intervals ignore winner's-curse bias on top-ranked arms.
 Second, sharing one mask matrix across tasks and models manufactured phantom placebo correlation $r = 0.380$ $[0.341, 0.425]$ on random columns absent from every prompt in OSS-Fuzz (\texttt{SA-10}), though not in AppWorld (\texttt{SA-11}, placebo $r = 0.008$ $[-0.027, 0.041]$); independent per-(model, task) orthogonal designs drove placebo correlation to $0.008$ $[-0.019, 0.035]$ (\texttt{SA-13}).
-Third, answer leakage defeated independent orthogonal designs: in \texttt{SA-13}, 16 of 19 skills named gold labels, an input-blind label-vote rule scored $r = 0.578$ at $0.000$ placebo, and removing label-matching cells dropped cross-model agreement from $r = 0.437$ to $0.133$ $[0.092, 0.191]$ in the blind audit ($0.065$ $[0.020, 0.104]$ under zero-bleed masked double-centring).
+Third, answer leakage defeated independent orthogonal designs: in \texttt{SA-13}, 16 of 19 skills named taxonomy labels (15 naming gold labels of the 80 evaluated logs), an input-blind label-vote rule scored $r = 0.578$ at $0.000$ placebo, the blind auditor's linear-regression and within-label-mean adjustments left $r = 0.298$ and $0.261$, and our post-audit non-matching-cell check (unaudited by a second family) dropped cross-model agreement from $r = 0.437$ to $0.133$ $[0.092, 0.191]$ ($0.065$ $[0.020, 0.104]$ under zero-bleed masked double-centring).
 Fourth, on AppWorld, Version~2's ``causal routing'' collapsed into a fixed template set (\texttt{CAUSAL\_SELF\_6} minus \texttt{GLOBAL\_TOP\_6} $= +0.6$~pp $[-3.9, 5.3]$) and matched minus mismatched app skills was null ($-0.21$~pp $[-3.96, 3.75]$).
 In a locked six-arm ablation (\texttt{SA-17}, 5,232 fresh episodes, blind-audited on both pools), six AppWorld-specific instruction paragraphs written as plain prompt text (\texttt{GEN-TEXT}) recovered much of the 16-skill library's lift over the protocol prompt (\texttt{BASE+}): on 59 fresh scenarios mostly outside the library's ten single-app skills (confirmatory Pool~A, gains concentrated in Gmail tasks), \texttt{GEN-TEXT} added $+14.41$~pp $[8.05, 20.97]$ ($+9.04$ $[1.41, 16.67]$ without floored \texttt{qwen4}) and \texttt{FULL} minus \texttt{GEN-TEXT} was $+1.91$~pp $[-3.39, 7.42]$, inside the $8.0$~pp equivalence margin pooled (verdict \texttt{PROMPT-TEXT}) but outside it without \texttt{qwen4} ($+3.39$~pp $[-2.54, 9.89]$); on \texttt{SA-15}'s 60 core-app scenarios (exploratory Pool~B), \texttt{GEN-TEXT} added $+11.46$~pp $[7.08, 16.25]$ ($+12.22$ $[6.94, 17.78]$ without \texttt{qwen4}) and \texttt{FULL} minus \texttt{GEN-TEXT} was $+4.17$~pp $[0.00, 8.33]$ pooled (\texttt{PARTIAL-OR-UNBOUNDED}, driven by \texttt{qwen4}) and $+0.56$~pp $[-5.00, 5.83]$ without \texttt{qwen4}.
 Equivalence to the full library is therefore not established across all models or task mixes.
@@ -80,11 +80,11 @@ Status / Claim & Audit mechanism & Version~3 finding & Source \\
 \midrule
 \multicolumn{4}{l}{\emph{A. Version~2 claims overturned}} \\
 High cross-model skill agreement & Shared mask matrix across models and tasks & Phantom placebo columns get $r = 0.380$ $[0.341, 0.425]$ in \texttt{SA-10}; independent designs give placebo $0.008$ $[-0.019, 0.035]$ & \texttt{SA-10}, \texttt{SA-13}, \texttt{skill\_audit} \\
-Task-conditional skill structure & 16 of 19 skills name exact gold labels & Input-blind label vote gets $r = 0.578$ ($0.000$ placebo); non-matching cells drop to $r = 0.133$ (audit) / $0.065$ (zero-bleed) & \texttt{SA-13} audit, \texttt{skill\_audit} \\
+Task-conditional skill structure & 16/19 skills name taxonomy labels (15 gold here) & Input-blind label vote $r = 0.578$; blind audit adjustments leave $0.298$ / $0.261$; post-audit non-matching cells drop to $0.133$ / $0.065$ (zero-bleed) & \texttt{SA-13} audit, \texttt{skill\_audit} \\
 Live causal routing beats TF-IDF ($+19.4$~pp) & Router collapsed to fixed template set & \texttt{CAUSAL\_SELF\_6} $-$ \texttt{GLOBAL\_TOP\_6} $= +0.6$ $[-3.9, 5.3]$; matched $-$ mismatched app skills $= -0.21$ $[-3.96, 3.75]$ & \texttt{SA-11} audit, \texttt{SA-15} \\
 \midrule
 \multicolumn{4}{l}{\emph{B. Version~2 claims that held}} \\
-Library beats token-matched decoy text & Re-checked from raw rows and replicated on fresh tasks & Held in \texttt{SA-11} audit ($+35.0$~pp P1, $+25.8$~pp P3) and \texttt{SA-15} ($+13.75$~pp $[9.17, 18.12]$ vs.\ \texttt{LCTRL}) & \texttt{SA-11} audit, \texttt{SA-15} \\
+Library beats token-matched decoy text & Re-checked from raw rows and replicated on fresh tasks & Held on all 4 core models + Sonnet~5.6 ($+35.0$~pp P1, $+25.8$~pp P3; \texttt{SA-15} $+13.75$~pp $[9.17, 18.12]$ vs.\ \texttt{LCTRL}); \texttt{gpt-6.1-terra} was $71.7\%$ vs.\ $75.0\%$ decoy in P3b & \texttt{SA-11} audit, \texttt{SA-15} \\
 Free $E_{2p}$ noise calibration fix & Verified against 300-draw Monte Carlo null $E_4$ & $E_{2p}/E_4 \in [0.998, 1.013]$ in \texttt{skill\_audit} ($1.014$ in \texttt{SA-11} MC seed); worst-case $E_1$ inflates noise $1.35\times$--$3.73\times$ & \texttt{SA-10}, \texttt{SA-11}, \texttt{skill\_audit} \\
 On-demand lowers success on 4/6 models & Verified per-model on \texttt{SA-11} raw caches & Holds on 4/6 models vs.\ always-on; load collapse ($<10\%$) occurs on \texttt{gemma4} ($1.1\%$ P1, $4.4\%$ P3) & \texttt{SA-11} audit \\
 \midrule
@@ -132,7 +132,7 @@ Card & Benchmark & Rollouts & Models & Design / Purpose & Audit status \\
 \paragraph{AI assistance, lock provenance, and auditor independence.}
 Analysis scripts and cards in this repository were drafted with AI coding agents (Claude models through \texttt{SA-15}; a Gemini model for \texttt{SA-17} engineering, \texttt{skill\_audit.py}, and this Version~3 draft) under human direction.
 Blind audits used a different model family from the model that wrote the analysis: OpenAI \texttt{gpt-6.1-terra} audited \texttt{SA-11} (where \texttt{gpt-6.1-terra} was also one of the Phase~3b test subjects), \texttt{SA-12}, \texttt{SA-13} Arm~A, and \texttt{SA-15}; Anthropic \texttt{claude-opus} conducted the pre-lock pre-flight of \texttt{SA-17} (remediated before lock commit \texttt{17dba70}), the blind audits of \texttt{SA-17} main and Option~B raw rollouts, and a two-reviewer audit of the initial Version~3 draft (which flagged 14 Reviewer-1 major and 13 Reviewer-2 major findings and returned ``not ready to publish''; every finding was remediated before the post-patch release-archive audit; note that because \texttt{claude-opus} performed both the \texttt{SA-17} data audits and the manuscript audit, the manuscript check is not an independent third-family check of \texttt{SA-17}).
-Three secondary items are explicitly marked unaudited by a second family: the 24-episode \texttt{SA-16} loadcheck, \texttt{SA-13}'s exploratory Arm~V label split, and the post-audit zero-bleed double-centring variant ($r = 0.065$) in \texttt{skill\_audit.py}.
+Four secondary items are explicitly marked unaudited by a second family: the 24-episode \texttt{SA-16} loadcheck, \texttt{SA-13}'s exploratory Arm~V label split, the analyst's post-audit non-matching-cell drop ($r = 0.133$), and the zero-bleed double-centring variant ($r = 0.065$) in \texttt{skill\_audit.py}.
 
 \paragraph{Offline audit library (\texttt{skill\_audit.py}).}
 All log-replay diagnostics are packaged in \texttt{skill\_audit.py} (pure Python + NumPy, zero \texttt{assert} runtime checks, verified under \texttt{python -O} by unit tests with negative controls).
@@ -160,7 +160,7 @@ The per-task plug-in under independent Bernoulli outcomes at each task's margina
 Figure~\ref{fig:noise_masks}(a) and Table~\ref{tab:noise} compare $E_1$, $E_2$, and $E_{2p}$ against a 300-draw Monte Carlo Bernoulli null ($E_4$) simulating independent outcomes at each task's observed rate $\hat p_i$.
 (Because $E_4$ simulates the same independent-Bernoulli model that $E_{2p}$ evaluates analytically, their tight agreement within $0.998\times$--$1.013\times$ in \texttt{skill\_audit.py} and within $1.4\%$ across independent Monte Carlo seeds serves as a numerical calibration check rather than an external validation of the Bernoulli assumption.)
 Worst-case $E_1$ inflates noise by $2.04\times$--$3.73\times$ in OSS-Fuzz and $1.35\times$--$1.44\times$ in AppWorld, driving $\hat\sigma_\gamma^2(E_1)$ to $0.0000$ on all eight runs.
-Under $E_{2p}$, \texttt{SA-11} \texttt{haiku55} still sits at the noise floor ($\hat\sigma_\gamma^2 = 0.0000$, flagged \texttt{HETEROGENEITY\_AT\_NOISE\_FLOOR}), while the other seven runs recover positive residual variance.
+Under $E_{2p}$, \texttt{SA-11} \texttt{haiku55} sits at $\hat\sigma_\gamma^2 = 0.0000$ and \texttt{qwen4}/\texttt{gemma4} sit at $0.0014$ (all three are flagged \texttt{HETEROGENEITY\_AT\_NOISE\_FLOOR} in \texttt{result\_skill\_audit.json}), while the other five runs exceed that floor.
 
 \begin{table}[t]
 \centering
@@ -217,14 +217,14 @@ Check~2 of \texttt{skill\_audit.py} tests this by scoring 500 random balanced $\
 In \texttt{SA-13} (25,600 fresh OSS-Fuzz rollouts: 15,360 in Arm~A and 10,240 in Arm~V; note that \texttt{SA-13} as a card was \emph{voided} on Arm~V gate P0 because \texttt{qwen4} produced $10.0\%$ unparseable outputs against an $8\%$ cap, unevenly across arms, so all Arm~A readings below are exploratory), independent per-(model, log) orthogonal designs still yielded cross-model agreement $r = 0.437$ $[0.328, 0.523]$ across the 19 candidate skills with a quiet placebo ($-0.003$; independent binary null within $[-0.027, 0.029]$, permutation $p = 0.0002$).
 
 A blind second-family audit (\texttt{audit\_sa13\_a1}, GPT-6.1 Terra) broke that reading.
-In the auditor's check, 16 of 19 candidate skills contained an answer label from the 21-class OSS-Fuzz taxonomy \citep{nourry2025fuzzing} (15 of 19 under the exact case-insensitive substring grep in \texttt{skill\_audit.py}).
+In the auditor's check, 16 of 19 candidate skills named a label from the 21-class OSS-Fuzz taxonomy \citep{nourry2025fuzzing} (15 naming labels that appear as gold on the 80 evaluated logs, matching the exact case-insensitive substring grep in \texttt{skill\_audit.py}).
 An \textbf{input-blind label-vote responder} that never reads the build log and predicts whichever label is named most often by active skills (breaking ties by first label in taxonomy order; splitting ties evenly raises $r$ to $0.779$ at $0.035$ placebo, verified in \texttt{tests/test\_v3\_verification.py}) scored cross-model agreement $r = \mathbf{0.578}$ with a placebo of $\mathbf{0.000}$ on the exact same orthogonal designs.
 
 Figure~\ref{fig:leakage} shows the cell-level breakdown across the 1,520 $(\text{skill}, \text{log})$ cells:
 \begin{itemize}
   \item Across the 63 cells where a skill names the log's gold label (48 of 80 logs), the mean attribution cell is $+18.19$, $+18.06$, $+27.84$, and $+26.65$~pp across \texttt{haiku55}, \texttt{gpt6luna}, \texttt{qwen4}, and \texttt{gemma4}. Across the remaining 1,457 non-matching cells, the mean cell is $+0.08$, $+0.17$, $-0.29$, and $+0.05$~pp.
-  \item In the blind audit and its immediate follow-up (\texttt{label\_check.py}), excluding the 63 matching cells after standard full-matrix double-centring dropped cross-model $r$ from $0.437$ $[0.328, 0.523]$ to $\mathbf{0.133}$ $[0.092, 0.191]$ (with $0.139$ $[0.043, 0.198]$ on the 32 unnamed logs; the auditor's alternative linear regression and within-label-mean removals left $r = 0.298$ and $0.261$).
-  \item Subsequent analysis in Check~3 of \texttt{skill\_audit.py} (unaudited by a second family) showed that standard double-centring over the full matrix before masking bleeds negative offsets from the $+20$~pp matching cells into non-matching rows of the same log column; replacing it with alternating zero-bleed masked double-centring reduces non-matching cell correlation further to $\mathbf{0.065}$ $[0.020, 0.104]$ (still above zero, since naming a \emph{wrong} label also nudges all models toward the same wrong answer).
+  \item In the blind audit (\texttt{REPORT\_SA13\_A1.md}), linear-regression and within-label-mean removals of label mentions left cross-model $r$ at $0.298$ and $0.261$. In the analyst's post-audit follow-up (unaudited by a second family, verified in \texttt{tests/test\_v3\_verification.py}), excluding the 63 matching cells after standard full-matrix double-centring dropped cross-model $r$ from $0.437$ $[0.328, 0.523]$ to $\mathbf{0.133}$ $[0.092, 0.191]$ (with $0.139$ $[0.043, 0.198]$ on the 32 unnamed logs).
+  \item Subsequent analysis in Check~3 of \texttt{skill\_audit.py} (also unaudited by a second family) showed that standard double-centring over the full matrix before masking bleeds negative offsets from the $+20$~pp matching cells into non-matching rows of the same log column; replacing it with alternating zero-bleed masked double-centring reduces non-matching cell correlation further to $\mathbf{0.065}$ $[0.020, 0.104]$ (still above zero, since naming a \emph{wrong} label also nudges all models toward the same wrong answer).
   \item In an exploratory, unaudited split of \texttt{SA-13}'s voided Arm~V six-skill prompts, accuracy was $80\%$--$85\%$ when the chosen six included a skill naming the log's gold label versus $10\%$--$20\%$ when they did not.
 \end{itemize}
 
@@ -234,7 +234,7 @@ This parallels \citet{pasha2026effective}, who documented solution leakage in 10
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{figures/fig_v3_2_label_leakage.pdf}
-\caption{Check~3 on \texttt{SA-13} (exploratory Arm~A on a voided card; independent orthogonal masks). (a) Lift concentrates in the 63 cells where the skill text names the log's gold label ($+18.1$ to $+27.8$~pp), while the other 1,457 cells sit within $\pm 0.3$~pp of zero. (b) An input-blind label-vote rule scores $r = 0.578$ at $0.000$ placebo; removing the 63 leaked cells drops cross-model agreement from $0.437$ to $0.133$ (blind audit, full-matrix DC) and $0.065$ $[0.020, 0.104]$ (zero-bleed masked DC, still above zero).}
+\caption{Check~3 on \texttt{SA-13} (exploratory Arm~A on a voided card; independent orthogonal masks). (a) Lift concentrates in the 63 cells where the skill text names the log's gold label ($+18.1$ to $+27.8$~pp), while the other 1,457 cells sit within $\pm 0.3$~pp of zero. (b) An input-blind label-vote rule scores $r = 0.578$ at $0.000$ placebo; blind-audit regression/label-mean adjustments leave $r = 0.298$/$0.261$, while post-audit analyst removal of the 63 leaked cells drops cross-model agreement from $0.437$ to $0.133$ (full-matrix DC) and $0.065$ $[0.020, 0.104]$ (zero-bleed masked DC, still above zero).}
 \label{fig:leakage}
 \end{figure}
 
