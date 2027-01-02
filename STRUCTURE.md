@@ -28,14 +28,14 @@ data/            Locked substrates, skill libraries, result JSONs, all 82,428 cl
                  records (79,732 main + 2,696 pilot/screen/loadcheck), and data/corpus/
 figures/         Vector PDF + PNG figure generators (build_figures_v3.py, build_figures.py)
                  and rendered figures
-paper/           Self-contained LaTeX source and compiled v3 PDF (15 pages)
+paper/           Self-contained LaTeX source and compiled v3 PDF (17 pages)
 tests/           Stranger-runnable rollout integrity, negative-control, and golden-number tests
 ```
 
 Every offline analysis claim directory pairs its executable Python script(s) with committed
 `*_RESULTS.txt` output so a reader can re-run every offline analysis at $0 and diff their
 output against ours (note: `plain_prompt/analyse_sa13.py --stage final` exits non-zero by design
-because `SA-13` was voided on `qwen4` P0; its `--stage a` pre-gate output is recorded in
+because `SA-13` was voided on `qwen4` P0; its `--stage a --unblind` pre-gate output is recorded in
 `plain_prompt_RESULTS.txt`). Live runner and substrate-builder scripts (`run_*.py`,
 `build_*_substrate.py`) are archived for provenance and require OpenRouter API access or an
 AppWorld checkout to re-run.

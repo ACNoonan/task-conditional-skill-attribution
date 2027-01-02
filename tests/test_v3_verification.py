@@ -173,10 +173,13 @@ def test_skill_audit_all_five_checks_and_negative_controls():
     p_task = np.array([0.95] * (M // 2) + [0.05] * (M // 2))
     Y = (rng.random((M, K)) < p_task[:, None]).astype(float)
 
-    # Check 1: noise calibration
+    # Check 1: noise calibration (heterogeneous p_i flags E1 inflation; homogeneous p_i = 0.50 negative control does not)
     c1 = SA.check_noise_calibration(Y, X, n_mc=200, seed=71)
     assert "E1_NOISE_INFLATION" in c1["flags"]
     assert 0.90 <= c1["ratio_e2p_to_e4"] <= 1.15
+    Y_homog = (rng.random((M, K)) < 0.50).astype(float)
+    c1_clean = SA.check_noise_calibration(Y_homog, X, n_mc=200, seed=710)
+    assert "E1_NOISE_INFLATION" not in c1_clean["flags"]
 
     # Check 2: shared-mask placebo detects correlated task-specific mask responses;
     # non-tautological negative control uses the SAME strong task-specific signal under independent per-(model, task) masks
@@ -205,12 +208,16 @@ def test_skill_audit_all_five_checks_and_negative_controls():
     ri_sig = SA.check_paired_randomization(np.full(30, 0.25), n_perm=500, seed=75)
     assert ri_null["fisher_signflip_p_two_sided"] > 0.20 and ri_sig["fisher_signflip_p_two_sided"] < 0.01
 
-    # Check 5a: ten tied arms at p = 0.50, n = 60 flags >2 pp winner's curse bias & widens CI
+    # Check 5a: ten tied arms at p = 0.50, n = 60 flags >2 pp winner's curse bias & widens CI;
+    # negative control with one clearly dominant arm does not trigger the winner's curse flag
     S_tied = rng.binomial(1, 0.50, size=(60, 10)).astype(float)
     w = SA.check_selective_winner(S_tied, seed=76)
     assert "WINNERS_CURSE_BIAS_GT_2PP" in w["flags"]
     assert w["m_out_of_n_bias_pp"] > 2.0
     assert w["width_ratio_winner_to_naive"] > 1.20
+    S_clear = np.column_stack([rng.binomial(1, 0.95, size=60), rng.binomial(1, 0.25, size=(60, 9))]).astype(float)
+    w_clean = SA.check_selective_winner(S_clear, seed=760)
+    assert "WINNERS_CURSE_BIAS_GT_2PP" not in w_clean["flags"]
 
     # Check 5b: load collapse on SA-16 raw file
     lc = [json.loads(l) for l in (DATA / "rollouts_sa16_loadcheck.jsonl").read_text().splitlines() if l.strip()]

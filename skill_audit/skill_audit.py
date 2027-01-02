@@ -400,7 +400,7 @@ def check_paired_randomization(
     n_perm: int = 10_000,
     seed: int = 20270101,
 ) -> dict[str, Any]:
-    """Exact (Monte Carlo) paired sign-flip Fisher randomization test + studentized p-value."""
+    """Exact (Monte Carlo) paired sign-flip Fisher randomization test + paired bootstrap 95% CI."""
     d = np.asarray(diffs, dtype=float)
     _require(d.ndim == 1 and len(d) >= 2, "diffs must be 1D with n >= 2")
     n = len(d)

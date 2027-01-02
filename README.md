@@ -21,7 +21,7 @@ Version 3 transparently documents how blind cross-family audits and follow-up ex
    - `SA-11` "causal routing" reduced to a constant template set (`CAUSAL_SELF_6 − GLOBAL_TOP_6 = +0.6 pp [-3.9, 5.3]`).
    - `SA-15` matched minus mismatched app skills was null (`-0.21 pp [-3.96, 3.75]`), while `FULL` still beat `BASE+` by `+15.62 pp [11.25, 20.00]`.
    - `SA-17` (5,232 fresh episodes, zero cached errors, blind Claude Opus audited on both pools): six AppWorld-specific instruction paragraphs as plain bullets (`GEN-TEXT`) added `+14.41 pp [8.05, 20.97]` (`+9.04 [1.41, 16.67]` without `qwen4`) on 59 fresh off-library scenarios (confirmatory verdict `PROMPT-TEXT`: `FULL − GEN-TEXT = +1.91 pp [-3.39, 7.42]` pooled, `+3.39 [-2.54, 9.89]` without `qwen4`, gains concentrated in Gmail tasks) and `+11.46 pp [7.08, 16.25]` (`+12.22 [6.94, 17.78]` without `qwen4`) on `SA-15`'s 60 core-app scenarios (exploratory `PARTIAL-OR-UNBOUNDED`: `FULL − GEN-TEXT = +4.17 [0.00, 8.33]` pooled driven by floored `qwen4`, `+0.56 [-5.00, 5.83]` without `qwen4`). Skill packaging (`GEN-SKILL − GEN-TEXT`) showed no pooled difference (`+1.48` and `+1.04 pp`).
-5. **On-demand degradation & control-arm non-loading (`SA-11`, `SA-16`):** On-demand disclosure lowered success below always-on on 4/6 models in AppWorld (load collapse `<10%` on `gemma4`) and caused `0/6` loads on both models under whole-folder `SWAPPED` controls in SkillsBench (`5/6` under metadata-preserving `SWAPBODY`).
+5. **On-demand degradation & control-arm non-loading (`SA-11`, `SA-16`):** On-demand disclosure lowered success below always-on on 4/6 models in `SA-11` Phase 1 and Phase 3b (clearing zero on 2/4 core models in held-out Phase 3: `haiku55` `-47.8 [-61.1, -33.3]`, `qwen4` `-35.6 [-48.9, -22.2]`, while `gemma4` `-12.2 [-25.6, 1.1]` and `gpt6luna` `+2.2 [-10.0, 14.5]` cross zero; load collapse `<10%` on `gemma4`) and caused `0/6` loads on both models under whole-folder `SWAPPED` controls in SkillsBench (`5/6` under metadata-preserving `SWAPBODY`).
 
 ---
 
@@ -40,6 +40,7 @@ uv run --with numpy python -B -O plain_prompt/analyse_sa17.py --exploratory-sa15
 uv run --with numpy python -B -O plain_prompt/analyse_sa15.py > /dev/null
 uv run --with numpy python -B -O plain_prompt/analyse_sa12.py --unblind > /dev/null
 uv run --with numpy python -B -O plain_prompt/design_sa13.py > /dev/null
+uv run --with numpy python -B -O plain_prompt/analyse_sa13.py --stage a --unblind > /dev/null
 
 # 4. Rebuild all 5 v3 figures into a scratch folder without modifying SHA256SUMS
 uv run --with numpy --with matplotlib python figures/build_figures_v3.py --out-dir /tmp/v3_figs
@@ -56,7 +57,7 @@ pdflatex -output-directory=paper paper/skill-attribution-paper.tex && pdflatex -
 - `audits/` — Verbatim blind cross-family audit reports (`REPORT_SA11.md`, `REPORT_SA12_PASS1.md`, `REPORT_SA12_PASS2.md`, `REPORT_SA13_PRERUN.md`, `REPORT_SA13_A1.md`, `REPORT_SA15.md`, `PREFLIGHT_OPUS_SA17.md`, `AUDIT_OPUS_SA17_MAIN.md`, `AUDIT_OPUS_SA17_OPTB.md`, `MANUSCRIPT_AUDIT_OPUS_V3.md`) and executive audit summaries (`AUDIT_SA11.md`, `AUDIT_SA12_SUMMARY.md`, `AUDIT_SA13.md`)
 - `data/` — Locked substrates, result JSONs, and all 82,428 clean rollout records
 - `figures/` — Vector PDF + PNG figure scripts and rendered figures
-- `paper/` — Self-contained v3 LaTeX source and compiled 15-page PDF
+- `paper/` — Self-contained v3 LaTeX source and compiled 17-page PDF
 - `tests/` — Clean-checkout offline verification tests (`test_reproduce.py`, `test_v3_verification.py`)
 
 ## Licence
