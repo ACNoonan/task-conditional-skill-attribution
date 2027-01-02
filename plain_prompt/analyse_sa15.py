@@ -8,7 +8,7 @@ scenarios. A bar passes when the interval's lower end is above zero.
 A (model, scenario) enters only if every planned cell of every arm is present for it (a failed
 episode is never scored as a miss); a scenario enters the pooled value only if all four models do.
 
-  ../../.venv/bin/python analyse_sa15.py            # writes result_sa15.json
+  uv run --with numpy python plain_prompt/analyse_sa15.py            # prints JSON (pass --write to overwrite data/result_sa15.json)
 """
 import json, sys
 from pathlib import Path

@@ -79,7 +79,7 @@ def test_raw_jsonl_golden_numbers_sa10_sa11_sa15():
 def test_sa13_input_blind_label_vote_tiebreak():
     """Verify the input-blind label-vote baseline on SA-13's exact orthogonal designs
     using the 15 induced skills' modal labels under both first-label tie-break
-    (r = 0.578, placebo 0.000) and even tie-split (r = 0.779, placebo 0.035)."""
+    (r = 0.578, placebo 0.000) and even tie-split (r = 0.783, placebo 0.034)."""
     sub = json.loads((DATA / "sa10_substrate.json").read_text())
     tasks = sub["tasks"]
     labels = sub["labels"]
@@ -89,7 +89,7 @@ def test_sa13_input_blind_label_vote_tiebreak():
     codes = [labels.index(cols[j]["source"]["modal_label"]) for j in induced]
     slugs = ["haiku55", "gpt6luna", "qwen4", "gemma4"]
 
-    for mode, expected_r in (("first", 0.578), ("even", 0.779)):
+    for mode, expected_r, expected_p in (("first", 0.578, 0.000), ("even", 0.783, 0.034)):
         C_by = {}
         P_by = {}
         for s in slugs:
@@ -118,7 +118,8 @@ def test_sa13_input_blind_label_vote_tiebreak():
             P_by[s] = SA.double_centre(Pm)
         rs = [float(np.corrcoef(C_by[a].ravel(), C_by[b].ravel())[0, 1]) for idx, a in enumerate(slugs) for b in slugs[idx + 1 :]]
         ps = [float(np.corrcoef(P_by[a].ravel(), P_by[b].ravel())[0, 1]) for idx, a in enumerate(slugs) for b in slugs[idx + 1 :]]
-        assert abs(np.mean(rs) - expected_r) < 0.005, f"mode={mode} got r={np.mean(rs):.4f}"
+        assert abs(np.mean(rs) - expected_r) < 0.002, f"mode={mode} got r={np.mean(rs):.4f}"
+        assert abs(np.mean(ps) - expected_p) < 0.002, f"mode={mode} got p={np.mean(ps):.4f}"
     # Also verify the post-audit non-matching-cell drop (full-matrix DC: r = 0.133) directly from SA-13 raw rows
     C_real = {}
     match_mask = np.zeros((len(cand), len(tasks)), dtype=bool)
