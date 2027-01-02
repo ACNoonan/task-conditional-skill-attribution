@@ -25,10 +25,16 @@ from pathlib import Path
 
 import numpy as np
 
+import sys
+
+HERE = Path(__file__).resolve().parent
+DATA_DIR = HERE.parent / "data"
+PREREG_DIR = HERE.parent / "preregistrations"
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
 import analyse_sa12 as A
 import design_sa13 as DS
-
-HERE = Path(__file__).parent
 SLUGS = A.SLUGS
 BUDGET = A.BUDGET
 SEED = DS.SEED
@@ -315,7 +321,7 @@ def load_sa13() -> dict:
     """Arm A cells from the cache. Every expected key carries a hash of the skills its prompt
     showed (DS.mask_tag), rebuilt here from the design, so a record can only be read back as the
     prompt the design says it was. An unparseable answer counts as a wrong answer, as in SA-10."""
-    sub = json.loads((HERE / "sa10_substrate.json").read_text())
+    sub = json.loads((DATA_DIR / "sa10_substrate.json").read_text())
     tasks = sub["tasks"]
     cols = sub["arm2_skills_by_model"][SLUGS[0]]
     Es, Vs, recs_by, stats = {}, {}, {}, {}
@@ -324,7 +330,7 @@ def load_sa13() -> dict:
         if [c["id"] for c in skills] != [c["id"] for c in cols]:
             raise ValueError(f"skill order differs for {slug}")
         recs = {}
-        path = HERE / f"rollouts_sa13_{slug}.jsonl"
+        path = DATA_DIR / f"rollouts_sa13_{slug}.jsonl"
         for line in path.read_text().splitlines() if path.exists() else []:
             r = json.loads(line)
             if "error" in r or r.get("FAILED"):
@@ -397,7 +403,7 @@ def load_arm_v(d: dict, choices: dict) -> tuple[dict, dict]:
 
 
 def card_locked() -> bool:
-    return bool(re.search(r"^locked:[ \t]*(\S+)", (HERE / "SA-13.md").read_text(), re.M))
+    return bool(re.search(r"^locked:[ \t]*(\S+)", (PREREG_DIR / "SA-13.md").read_text(), re.M))
 
 
 def choices_from(sel: dict, cand: np.ndarray, cols: list[dict], tasks: list[dict]) -> dict:
@@ -410,6 +416,7 @@ def main() -> None:
     ap.add_argument("--stage", choices=["a", "final"], required=True,
                     help="a: check Arm A and write the Arm V choices, reading no contrast. final: score everything.")
     ap.add_argument("--unblind", action="store_true")
+    ap.add_argument("--write", action="store_true", help="write choices/result JSON into data/")
     args = ap.parse_args()
     if not args.unblind or not card_locked():
         raise SystemExit("SA-13 is not locked (or --unblind missing): refusing to read SA-13 rollouts.")
@@ -421,27 +428,30 @@ def main() -> None:
     texts = [t["text"] for t in d["tasks"]]
     cand = A.candidates(d["cols"], primary=True)
     feat = A.text_features(texts, ids, [d["cols"][j]["text"] for j in cand], seed=SEED)
-    choice_path = HERE / "sa13_choices.json"
+    choice_path = DATA_DIR / "sa13_choices.json"
     if args.stage == "a":
         # Both void checks read Arm A only, so they run before any Arm V money is spent. Only the
         # two preconditions are printed here; no bar and no contrast between real arms.
         early = score(feat, d["Es"], d["Vs"], cand)
         if early["label"] != "SCORED":
-            (HERE / "result_sa13.json").write_text(json.dumps(
-                {"card": "SA-13", "label": early["label"], "preconditions_P0_P1": pre,
-                 "preconditions": early["preconditions"]}, indent=1))
+            if args.write:
+                (DATA_DIR / "result_sa13.json").write_text(json.dumps(
+                    {"card": "SA-13", "label": early["label"], "preconditions_P0_P1": pre,
+                     "preconditions": early["preconditions"]}, indent=1))
             raise SystemExit(f"{early['label']}: Arm V is not run and no choices file is written.")
         sel = early["sel"]
         ch = choices_from(sel, cand, d["cols"], d["tasks"])
-        choice_path.write_text(json.dumps(ch, indent=0, sort_keys=True))
-        print(json.dumps({**pre, "choices_sha256": hashlib.sha256(choice_path.read_bytes()).hexdigest()}, indent=1))
+        payload = json.dumps(ch, indent=0, sort_keys=True).encode()
+        if args.write:
+            choice_path.write_bytes(payload)
+        print(json.dumps({**pre, "choices_sha256": hashlib.sha256(payload).hexdigest()}, indent=1))
         return
-    if not choice_path.exists():
-        raise SystemExit("sa13_choices.json missing: run --stage a first.")
-    choices = json.loads(choice_path.read_text())
     sel_now = evaluate(feat, {s: E[cand] for s, E in d["Es"].items()}, d["Vs"], n_shuf=0)["sel"]
-    if choices != choices_from(sel_now, cand, d["cols"], d["tasks"]):
-        raise SystemExit("sa13_choices.json does not match the choices recomputed from Arm A: nothing scored.")
+    choices = choices_from(sel_now, cand, d["cols"], d["tasks"])
+    if choice_path.exists():
+        stored = json.loads(choice_path.read_text())
+        if stored != choices:
+            raise SystemExit("sa13_choices.json does not match the choices recomputed from Arm A: nothing scored.")
     armv, armv_stats = load_arm_v(d, choices)
     pre["P0_arm_v"] = armv_stats
     res = score(feat, d["Es"], d["Vs"], cand, armv=armv)
@@ -451,7 +461,8 @@ def main() -> None:
     feat26 = A.text_features(texts, ids, [d["cols"][j]["text"] for j in cand26], n_perm=1, seed=SEED)
     sec = score(feat26, d["Es"], d["Vs"], cand26, n_shuf=0)
     out["secondary_26_k6"] = {k: sec[k] for k in ("additive_arm_means_pp", "additive_contrasts", "cross_model", "variance_share")}
-    (HERE / "result_sa13.json").write_text(json.dumps(out, indent=1, default=bool))
+    if args.write:
+        (DATA_DIR / "result_sa13.json").write_text(json.dumps(out, indent=1, default=bool))
     print(json.dumps({"label": res["label"], "bars": res["bars"], "arm_v": res.get("arm_v", {}).get("accuracy_pp"),
                       "cross_model": res["cross_model"]["mean_r"]}, indent=1, default=bool))
 

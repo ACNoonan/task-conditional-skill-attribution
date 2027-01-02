@@ -14,8 +14,9 @@ Fixes incorporated from blind second-family pre-flight (M1, M2, M6, m8, m10, m11
          qwen4 dropped (no-qwen4 lo > 0); LIBRARY-BEYOND-TEXT-ONE-MODEL if pooled lo > 0 only
       4. LENGTH-OR-WRAPPER if GEN_TEXT - BASEPLUS lo > 0 yet GEN_SKILL - LCTRL6 lo <= 0
       5. PROMPT-TEXT if GEN_TEXT - BASEPLUS lo > 0 AND GEN_SKILL - LCTRL6 lo > 0 AND
-         FULL - GEN_TEXT upper bound <= EQUIV_MARGIN_PP (8.0 pp) AND holds with qwen4 dropped;
-         PROMPT-TEXT-ONE-MODEL if the same holds except qwen4-dropped crosses zero
+         FULL - GEN_TEXT pooled upper bound <= EQUIV_MARGIN_PP (8.0 pp) AND GEN_TEXT - BASEPLUS
+         holds with qwen4 dropped (no-qwen4 lo > 0); PROMPT-TEXT-ONE-MODEL if GEN_TEXT - BASEPLUS
+         crosses zero once qwen4 is dropped (note: no-qwen4 T2 upper bound is reported separately)
       6. PARTIAL-OR-UNBOUNDED if GEN_TEXT - BASEPLUS lo > 0 AND GEN_SKILL - LCTRL6 lo > 0, yet
          FULL - GEN_TEXT upper bound > EQUIV_MARGIN_PP (8.0 pp)
       7. UNRESOLVED otherwise.
@@ -23,8 +24,9 @@ Fixes incorporated from blind second-family pre-flight (M1, M2, M6, m8, m10, m11
   - Zero `assert` statements (safe under `python -O`).
 
 Run:
-  ../../.venv/bin/python analyse_sa17.py --pilot    # check pilot gates before lock
-  ../../.venv/bin/python analyse_sa17.py            # writes result_sa17.json (requires locked: date)
+  uv run --with numpy python plain_prompt/analyse_sa17.py --pilot
+  uv run --with numpy python plain_prompt/analyse_sa17.py
+  uv run --with numpy python plain_prompt/analyse_sa17.py --exploratory-sa15
 """
 from __future__ import annotations
 
@@ -37,9 +39,14 @@ from typing import Any
 
 import numpy as np
 
-import skill_audit as SA
-
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+DATA_DIR = ROOT / "data"
+PREREG_DIR = ROOT / "preregistrations"
+if str(ROOT / "skill_audit") not in sys.path:
+    sys.path.insert(0, str(ROOT / "skill_audit"))
+
+import skill_audit as SA
 ARMS = ["BASEPLUS", "GEN_TEXT", "GEN_SKILL", "LCTRL6", "APP10", "FULL"]
 ARMS_PILOT = ["GEN_TEXT", "GEN_SKILL", "LCTRL6", "APP10"]
 SLUGS = ["qwen4", "gpt6luna", "haiku55", "gemma4"]
@@ -398,36 +405,40 @@ def score_exploratory_sa15(
 
 
 def main() -> None:
-    sub = json.loads((HERE / "sa17_substrate.json").read_text())
+    write_out = "--write" in sys.argv
+    sub = json.loads((DATA_DIR / "sa17_substrate.json").read_text())
     if "--pilot" in sys.argv:
-        rows = _load_jsonl(HERE / "rollouts_sa17_pilot.jsonl")
-        errs = _load_jsonl(HERE / "errors_sa17_pilot.jsonl")
+        rows = _load_jsonl(DATA_DIR / "rollouts_sa17_pilot.jsonl")
+        errs = _load_jsonl(DATA_DIR / "errors_sa17_pilot.jsonl")
         res = score_pilot(rows, [t["scenario_id"] for t in sub["pilot_pool"]], error_rows=errs)
-        (HERE / "result_sa17_pilot.json").write_text(json.dumps(res, indent=1) + "\n")
+        if write_out:
+            (DATA_DIR / "result_sa17_pilot.json").write_text(json.dumps(res, indent=1) + "\n")
         print(json.dumps(res, indent=1))
         return
 
     if "--exploratory-sa15" in sys.argv:
-        exp_rows = _load_jsonl(HERE / "rollouts_sa17_exploratory_sa15.jsonl")
-        sa15_rows = _load_jsonl(HERE / "rollouts_sa15.jsonl")
-        errs = _load_jsonl(HERE / "errors_sa17_exploratory_sa15.jsonl")
+        exp_rows = _load_jsonl(DATA_DIR / "rollouts_sa17_exploratory_sa15.jsonl")
+        sa15_rows = _load_jsonl(DATA_DIR / "rollouts_sa15.jsonl")
+        errs = _load_jsonl(DATA_DIR / "errors_sa17_exploratory_sa15.jsonl")
         res = score_exploratory_sa15(
             exp_rows, sa15_rows, [t["scenario_id"] for t in sub["exploratory_sa15_pool"]], error_rows=errs
         )
-        (HERE / "result_sa17_exploratory_sa15.json").write_text(json.dumps(res, indent=1) + "\n")
+        if write_out:
+            (DATA_DIR / "result_sa17_exploratory_sa15.json").write_text(json.dumps(res, indent=1) + "\n")
         print(json.dumps(res, indent=1))
         return
 
     if "--allow-unlocked" not in sys.argv:
-        _check_card_locked(HERE / "SA-17.md")
-    rollout_path = HERE / "rollouts_sa17.jsonl"
+        _check_card_locked(PREREG_DIR / "SA-17.md")
+    rollout_path = DATA_DIR / "rollouts_sa17.jsonl"
     if not rollout_path.exists():
         raise FileNotFoundError(f"Missing {rollout_path}")
     rows = _load_jsonl(rollout_path)
-    errs = _load_jsonl(HERE / "errors_sa17_main.jsonl")
+    errs = _load_jsonl(DATA_DIR / "errors_sa17_main.jsonl")
     res = score(rows, [t["scenario_id"] for t in sub["scored_pool"]], error_rows=errs)
-    res["substrate_sha256"] = hashlib.sha256((HERE / "sa17_substrate.json").read_bytes()).hexdigest()
-    (HERE / "result_sa17.json").write_text(json.dumps(res, indent=1) + "\n")
+    res["substrate_sha256"] = hashlib.sha256((DATA_DIR / "sa17_substrate.json").read_bytes()).hexdigest()
+    if write_out:
+        (DATA_DIR / "result_sa17.json").write_text(json.dumps(res, indent=1) + "\n")
     print(json.dumps(res, indent=1))
 
 

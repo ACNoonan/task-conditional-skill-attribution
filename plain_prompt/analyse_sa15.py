@@ -15,6 +15,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
+DATA_DIR = HERE.parent / "data"
 ARMS = ["BARE", "BASEPLUS", "LCTRL", "FULL", "APP_MATCH", "APP_MISMATCH"]
 SLUGS = ["qwen4", "gpt6luna", "haiku55", "gemma4"]
 REPS = 2
@@ -112,15 +113,17 @@ def score(rows: list[dict], scenarios: list[str], reps: int = REPS, subsets: dic
 
 
 def main() -> None:
-    sub = json.loads((HERE / "sa15_substrate.json").read_text())
-    rows = [json.loads(l) for l in (HERE / "rollouts_sa15.jsonl").read_text().splitlines() if l.strip()]
+    write_out = "--write" in sys.argv
+    sub = json.loads((DATA_DIR / "sa15_substrate.json").read_text())
+    rows = [json.loads(l) for l in (DATA_DIR / "rollouts_sa15.jsonl").read_text().splitlines() if l.strip()]
     pool = sub["scored_pool"]
     single = sub["single_app_skills"]
     subsets = {"label_count_matches_gold_num_apps": [t["scenario_id"] for t in pool if t["label_count_matches"]],
                "has_non_phone_match_skill": [t["scenario_id"] for t in pool if any(single[j] != "phone" for j in t["app_match"])]}
     res = score(rows, [t["scenario_id"] for t in pool], subsets=subsets)
-    res["substrate_sha256"] = __import__("hashlib").sha256((HERE / "sa15_substrate.json").read_bytes()).hexdigest()
-    (HERE / "result_sa15.json").write_text(json.dumps(res, indent=1))
+    res["substrate_sha256"] = __import__("hashlib").sha256((DATA_DIR / "sa15_substrate.json").read_bytes()).hexdigest()
+    if write_out:
+        (DATA_DIR / "result_sa15.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))
 
 

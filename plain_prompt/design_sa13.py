@@ -99,7 +99,7 @@ if __name__ == "__main__":
     import json
     from pathlib import Path
 
-    sub = json.loads((Path(__file__).parent / "sa10_substrate.json").read_text())
+    sub = json.loads((Path(__file__).resolve().parent.parent / "data" / "sa10_substrate.json").read_text())
     slugs = ["haiku55", "gpt6luna", "qwen4", "gemma4"]
     ids = [t["id"] for t in sub["tasks"]]
     checks = [check_design(design_for(s, t)) for s in slugs for t in ids]

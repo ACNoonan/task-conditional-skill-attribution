@@ -1,7 +1,7 @@
 [project]
 name = "task-conditional-skill-attribution"
-version = "1.0.0"
-description = "Reproducibility package for Task-Conditional Skill Attribution (Noonan, 2026)"
+version = "3.0.0"
+description = "Reproducibility package for What Agent Skill Libraries Actually Measure (Version 3; Noonan, 2027)"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"

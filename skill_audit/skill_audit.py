@@ -430,7 +430,7 @@ def check_selective_winner(
     n_sim: int = 20_000,
     seed: int = 20270101,
 ) -> dict[str, Any]:
-    """ml-toolbox Tool 17 default: widened correlated Wilson CI + m-out-of-N winner bias check.
+    """Widened correlated Wilson CI + m-out-of-N winner bias check.
 
     S: (n_units, K) matrix of unit-level scores in [0, 1] (e.g., 0/1 task outcomes across K arms/skills).
     k: picked column index (defaults to argmax of column means).

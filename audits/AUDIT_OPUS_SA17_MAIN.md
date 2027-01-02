@@ -1,4 +1,3 @@
-Warning: this sign-in ends between 2027-01-08 and 2027-01-11 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
 # SA-17 blind audit report
 
 **The locked verdict is `PROMPT-TEXT`, and I reproduced it from the raw records.** I found no bug that overturns it. It is fragile, though, and the card's prose claims more than its rule tests. The 8 pp equivalence bound fails once `qwen4` is dropped, and the gain itself is concentrated in Gmail tasks.

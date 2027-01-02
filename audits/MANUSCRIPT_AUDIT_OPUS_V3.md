@@ -1,4 +1,3 @@
-Warning: this sign-in ends between 2027-01-08 and 2027-01-11 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
 # Two-reviewer audit of `skill-attribution-paper.tex` (v3)
 
 **Verdict: not ready to publish.** The SA-17 tables are almost clean: 1 wrong endpoint in 72 table entries. The problems are:

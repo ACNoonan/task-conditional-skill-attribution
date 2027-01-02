@@ -13,9 +13,13 @@ and Plain-Prompt Baselines* (Version 3; Zenodo concept DOI `10.5281/zenodo.25642
 ## Layout (organized by claim)
 
 ```
-skill_audit/     Standalone five-check audit battery (skill_audit.py) + committed replay JSON
-plain_prompt/    SA-12, SA-13, SA-15, and SA-17 builders, runners, and frozen scorers
-audits/          Verbatim blind cross-family audit reports (SA-11, SA-13, SA-15, SA-17, v3 paper)
+skill_audit/     Standalone five-check audit battery (skill_audit.py), result_skill_audit.json,
+                 and committed skill_audit_RESULTS.txt
+plain_prompt/    SA-12, SA-13, SA-15, SA-17 offline scorers + committed plain_prompt_RESULTS.txt
+                 (plus archived live runners/substrate builders requiring OpenRouter/AppWorld)
+preregistrations/ Sanitized pre-registration cards (SA-10.md through SA-17.md)
+audits/          Verbatim blind cross-family audit reports (REPORT_SA*.md, PREFLIGHT_OPUS_SA17.md,
+                 AUDIT_OPUS_SA17_{MAIN,OPTB}.md, MANUSCRIPT_AUDIT_OPUS_V3.md) + AUDIT_SA*.md summaries
 audit/           Version 1/2 analytic & simulation audit of ASSAY (H, tau_retire, K vs M)
 panel/           Study 1 (SA-10): OSS-Fuzz 4-model panel tables from 36,480 raw rollouts
 churn_transfer/  Study 1 (SA-10): task-level churn, L-CTRL label shifts, LOMO transfer
@@ -28,5 +32,7 @@ paper/           Self-contained LaTeX source and compiled v3 PDF (15 pages)
 tests/           Stranger-runnable rollout integrity, negative-control, and golden-number tests
 ```
 
-Every claim directory pairs its executable Python script with its committed `*_RESULTS.txt`
-output so a reader can re-run any analysis offline and diff their output against ours.
+Every offline analysis claim directory pairs its executable Python script with committed
+`*_RESULTS.txt` output so a reader can re-run every offline analysis at $0 and diff their
+output against ours. Live runner and substrate-builder scripts (`run_*.py`, `build_*_substrate.py`)
+are archived for provenance and require OpenRouter API access or an AppWorld checkout to re-run.

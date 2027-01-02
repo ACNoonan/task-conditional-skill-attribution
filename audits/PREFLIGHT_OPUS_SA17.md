@@ -1,4 +1,3 @@
-Warning: this sign-in ends between 2027-01-08 and 2027-01-11 (in 7 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
 # SA-17 pre-flight: do not lock, and do not run the pilot yet
 
 There are 7 MAJOR, 12 MINOR and 4 ADVISORY findings. The runner mostly does what the card says. The main problem is the verdict logic: `PROMPT-TEXT` can fire in worlds where its claim is false.

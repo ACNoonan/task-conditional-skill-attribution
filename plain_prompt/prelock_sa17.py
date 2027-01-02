@@ -20,6 +20,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
+DATA_DIR = HERE.parent / "data"
 SLUGS = ["qwen4", "gpt6luna", "haiku55", "gemma4"]
 PAIRS = {
     "sa15_full_minus_baseplus": ("FULL", "BASEPLUS"),
@@ -126,9 +127,9 @@ def simulate_verdict_tree(
 
 
 def main() -> None:
-    sub15 = json.loads((HERE / "sa15_substrate.json").read_text())
+    sub15 = json.loads((DATA_DIR / "sa15_substrate.json").read_text())
     scen15 = [t["scenario_id"] for t in sub15["scored_pool"]]
-    rows15 = [json.loads(l) for l in (HERE / "rollouts_sa15.jsonl").read_text().splitlines() if l.strip()]
+    rows15 = [json.loads(l) for l in (DATA_DIR / "rollouts_sa15.jsonl").read_text().splitlines() if l.strip()]
     rng = np.random.default_rng(SEED)
 
     res: dict = {
@@ -181,9 +182,11 @@ def main() -> None:
             res["verdict_tree_operating_characteristics"][sk][wname] = oc
             print(f"OC[{sk}] {wname}: {oc}", flush=True)
 
-    out_path = HERE / "prelock_sa17.json"
-    out_path.write_text(json.dumps(res, indent=1) + "\n")
-    print(f"Wrote {out_path}")
+    import sys
+    if "--write" in sys.argv:
+        out_path = DATA_DIR / "prelock_sa17.json"
+        out_path.write_text(json.dumps(res, indent=1) + "\n")
+        print(f"Wrote {out_path}")
 
 
 if __name__ == "__main__":

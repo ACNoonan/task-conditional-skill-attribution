@@ -1,4 +1,3 @@
-Warning: this sign-in ends between 2027-01-08 and 2027-01-11 (in 6 days at the earliest). Renewing it does not move those dates. Run claude auth login before then, or use claude setup-token for unattended jobs.
 # SA-17 Option B audit (exploratory)
 
 **The data are clean and the headline numbers reproduce.**

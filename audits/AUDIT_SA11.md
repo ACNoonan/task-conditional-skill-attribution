@@ -1,6 +1,6 @@
 # Audit of `SA-11`'s direct-run claims (2026-12-27)
 
-**Auditor:** `openai/gpt-6.1-terra` through the personal OpenRouter key (fingerprint `359c716cc499`),
+**Auditor:** `openai/gpt-6.1-terra` through the personal OpenRouter key (fingerprint `<redacted>`),
 blind folder with the card's result section, the bet and the owner's name removed. It could not
 rerun episodes. Its report is `REPORT.md`, its code `audit_analysis.py`, its numbers
 `audit_results.txt`. Cost: $0.36 (key usage 187.835 before, 188.195 after). The agent's own $0

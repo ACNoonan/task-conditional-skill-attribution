@@ -14,7 +14,7 @@
 
 Version 3 transparently documents how blind cross-family audits and follow-up experiments (`SA-12`, `SA-13`, `SA-15`, `SA-16`, `SA-17`) overturned every task-specific attribution claim in Version 2 while confirming its aggregate library-versus-decoy lift and noise calibration fix, exposing **five evaluation confounds** across **82,428 clean rollouts** (`79,732` main experimental + `2,696` pilot/screen/loadcheck rollouts; six models from four labs; OSS-Fuzz, AppWorld, and SkillsBench):
 
-1. **Noise-floor inflation & winner's curse (`skill_audit.py` Checks 1 & 5):** Worst-case `1/4` bounds (`E_1`) inflate masking noise `1.35×–3.73×` across all 8 masking runs; free per-task `E_2p` matches Monte Carlo `E_4` within `0.998×–1.013×`. Correlated Wilson winner intervals (`wilson_winner_ci`) and `m`-out-of-`N` bias estimates guard against post-selection inflation.
+1. **Noise-floor inflation & winner's curse (`skill_audit.py` Checks 1 & 5):** Worst-case `1/4` bounds (`E_1`) inflate masking noise `1.35×–3.73×` across all 8 masking runs; free per-task `E_2p` matches Monte Carlo `E_4` within `0.998×–1.013×` (`1.014×` in `SA-11`'s independent MC seed). Correlated Wilson winner intervals (`wilson_winner_ci`) and `m`-out-of-`N` bias estimates guard against post-selection inflation.
 2. **Shared-mask cross-model artifacts (`skill_audit.py` Check 2):** Sharing one mask matrix manufactured phantom placebo correlation `r = 0.380 [0.341, 0.425]` on random columns absent from every prompt in `SA-10` (and fake `+8.15 pp` offline routing headroom in `SA-12`), whereas `SA-11` P2 showed `0.008 [-0.027, 0.041]`. Independent per-`(model, task)` orthogonal designs (`SA-13`) drove placebo correlation to `0.008 [-0.019, 0.035]`.
 3. **Answer and label leakage (`skill_audit.py` Check 3):** In `SA-13`, 16/19 skills named gold OSS-Fuzz labels, an input-blind label-vote rule scored `r = 0.578` at `0.000` placebo, and removing the 63 matching cells dropped agreement from `0.437` to `0.133 [0.092, 0.191]` (blind audit) and `0.065 [0.020, 0.104]` (zero-bleed masked double-centring).
 4. **Under-specified baselines, fixed-set routing, and plain-prompt baselines (`SA-11`, `SA-15`, `SA-17`):**
@@ -34,19 +34,27 @@ uv run --with numpy --with pytest pytest -q
 # 2. Replay the five-check audit battery directly on committed rollouts (data/)
 uv run --with numpy python skill_audit/skill_audit.py --replay --out /tmp/audit_check.json
 
-# 3. Rebuild all 5 v3 figures (vector PDF + PNG)
+# 3. Run standalone offline scorers ($0, no writes to data/)
+uv run --with numpy python -B -O plain_prompt/analyse_sa17.py > /dev/null
+uv run --with numpy python -B -O plain_prompt/analyse_sa17.py --exploratory-sa15 > /dev/null
+uv run --with numpy python -B -O plain_prompt/analyse_sa15.py > /dev/null
+uv run --with numpy python -B -O plain_prompt/analyse_sa12.py --unblind > /dev/null
+uv run --with numpy python -B -O plain_prompt/design_sa13.py > /dev/null
+
+# 4. Rebuild all 5 v3 figures (vector PDF + PNG)
 uv run --with numpy --with matplotlib python figures/build_figures_v3.py
 ```
 
 ## Layout
 
-- `skill_audit/` — Standalone five-check audit library (`skill_audit.py`) and committed `result_skill_audit.json`
-- `plain_prompt/` — `SA-12`, `SA-13`, `SA-15`, and `SA-17` builders, runners, and frozen scorers
-- `audits/` — Verbatim blind cross-family audit reports (`SA-11`, `SA-13`, `SA-15`, `SA-17` pre-flight/main/Option B, and v3 two-reviewer manuscript audit)
+- `skill_audit/` — Standalone five-check audit library (`skill_audit.py`), committed `result_skill_audit.json`, and `skill_audit_RESULTS.txt`
+- `plain_prompt/` — Offline scorers (`analyse_sa12.py`, `analyse_sa13.py`, `analyse_sa15.py`, `analyse_sa17.py`, `design_sa13.py`, `prelock_sa17.py`), `plain_prompt_RESULTS.txt`, and archived live runners/substrate builders (`run_sa15.py`, `run_sa17.py`, `build_sa15_substrate.py`, `build_sa17_substrate.py`, which require OpenRouter/AppWorld to regenerate live rollouts)
+- `preregistrations/` — Sanitized pre-registration cards (`SA-10.md` through `SA-17.md`, including locked `SA-17.md`)
+- `audits/` — Verbatim blind cross-family audit reports (`REPORT_SA11.md`, `REPORT_SA12_PASS1.md`, `REPORT_SA12_PASS2.md`, `REPORT_SA13_PRERUN.md`, `REPORT_SA13_A1.md`, `REPORT_SA15.md`, `PREFLIGHT_OPUS_SA17.md`, `AUDIT_OPUS_SA17_MAIN.md`, `AUDIT_OPUS_SA17_OPTB.md`, `MANUSCRIPT_AUDIT_OPUS_V3.md`) and executive audit summaries (`AUDIT_SA*.md`)
 - `data/` — Locked substrates, result JSONs, and all 82,428 clean rollout records
 - `figures/` — Vector PDF + PNG figure scripts and rendered figures
 - `paper/` — Self-contained v3 LaTeX source and compiled 15-page PDF
-- `tests/` — Clean-checkout offline verification tests
+- `tests/` — Clean-checkout offline verification tests (`test_reproduce.py`, `test_v3_verification.py`)
 
 ## Licence
 

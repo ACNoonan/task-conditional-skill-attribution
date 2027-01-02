@@ -22,7 +22,9 @@ from pathlib import Path
 
 import numpy as np
 
-HERE = Path(__file__).parent
+HERE = Path(__file__).resolve().parent
+DATA_DIR = HERE.parent / "data"
+PREREG_DIR = HERE.parent / "preregistrations"
 SLUGS = ["haiku55", "gpt6luna", "qwen4", "gemma4"]
 BUDGET = 6
 KNN_K = 8          # ASSAY Table 5, as copied by SA-11
@@ -369,7 +371,7 @@ def verdict(con: dict) -> str:
 
 # ----------------------------------------------------------------------------- SA-10 loading
 def load_sa10() -> dict:
-    sub = json.loads((HERE / "sa10_substrate.json").read_text())
+    sub = json.loads((DATA_DIR / "sa10_substrate.json").read_text())
     tasks = sub["tasks"]
     cols = sub["arm2_skills_by_model"][SLUGS[0]]
     L = len(cols)
@@ -379,7 +381,7 @@ def load_sa10() -> dict:
     Ys, n_err = {}, 0
     for slug in SLUGS:
         cache = {}
-        for line in (HERE / f"rollouts_sa10_{slug}.jsonl").read_text().splitlines():
+        for line in (DATA_DIR / f"rollouts_sa10_{slug}.jsonl").read_text().splitlines():
             r = json.loads(line)
             if r["key"].startswith("arm2|"):
                 cache[r["key"]] = r
@@ -400,13 +402,14 @@ def candidates(cols: list[dict], primary: bool) -> np.ndarray:
 
 
 def card_locked() -> bool:
-    m = re.search(r"^locked:[ \t]*(\S+)", (HERE / "SA-12.md").read_text(), re.M)
+    m = re.search(r"^locked:[ \t]*(\S+)", (PREREG_DIR / "SA-12.md").read_text(), re.M)
     return bool(m)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--unblind", action="store_true", help="score the real contrast (needs a locked card)")
+    ap.add_argument("--write", action="store_true", help="write result_sa12.json into data/")
     args = ap.parse_args()
     if not args.unblind or not card_locked():
         raise SystemExit("SA-12 is not locked (or --unblind missing): refusing to score the real contrast.")
@@ -456,7 +459,8 @@ def main() -> None:
     v = evaluate(feat, d["X"], d["Ys"], cand, n_splits=1)["values"]
     out["grep_cap_0.25"] = {k: boot_ci((v[a] - v[b]).mean(axis=0)) for k, (a, b) in
                             {"GREP-STATIC": ("GREP", "STATIC"), "ROUTED-GREP": ("ROUTED", "GREP")}.items()}
-    (HERE / "result_sa12.json").write_text(json.dumps(out, indent=1))
+    if args.write:
+        (DATA_DIR / "result_sa12.json").write_text(json.dumps(out, indent=1))
     print(json.dumps({"label": out["label"], "preconditions": out["preconditions"], **out["primary_19_k6"]}, indent=1))
 
 

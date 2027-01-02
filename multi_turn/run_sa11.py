@@ -9,7 +9,7 @@
 
 Runs the SA-11 multi-turn protocol on AppWorld (data-0.2.0) under ONE fixed Python-REPL
 harness across 6 OpenRouter models (4 independent labs, 2 capability tiers; personal
-OPENROUTER_API_KEY fingerprint 359c716cc499, hard spend cap $85.00):
+OPENROUTER_API_KEY, hard spend cap $85.00):
   Core 4-family panel (Phases 1, 2, 3):
     - qwen4     : qwen/qwen4-35b-a3b
     - gpt6luna  : openai/gpt-6-luna
@@ -61,7 +61,7 @@ CACHE_P3 = HERE / "rollouts_sa11_p3.jsonl"
 CACHE_P3B = HERE / "rollouts_sa11_p3b.jsonl"
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
-KEY_FINGERPRINT = "359c716cc499"
+KEY_FINGERPRINT = os.environ.get("OPENROUTER_KEY_FINGERPRINT", "")  # optional SHA-256[:12] guard for live re-runs
 
 HARD_CAP_USD = 85.00
 SMOKE_CAP_USD = 0.50
@@ -437,7 +437,7 @@ def check_key() -> None:
     if not api_key:
         sys.exit("OPENROUTER_API_KEY missing; run via `keys run -- ...`")
     fp = hashlib.sha256(api_key.encode()).hexdigest()[:12]
-    if fp != KEY_FINGERPRINT:
+    if KEY_FINGERPRINT and fp != KEY_FINGERPRINT:
         raise ValueError(f"Wrong OPENROUTER_API_KEY fingerprint: {fp} != {KEY_FINGERPRINT}")
 
 
